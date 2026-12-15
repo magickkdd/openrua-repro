@@ -1,0 +1,49 @@
+{
+  "task": "capbench_nut",
+  "pass": 1,
+  "review_type": "独立会话复评·初评",
+  "reviewer_model": "gpt-6-luna",
+  "events": [
+    {
+      "event_id": "p1-capbench_nut-01",
+      "category": "drop_or_slip",
+      "video_time_start_s": 16.875,
+      "video_time_end_s": 21.0,
+      "frame_index_start": 135,
+      "frame_index_end": 168,
+      "evidence_frames": [
+        "review/inputs/capbench_nut/frames/frame_f0135_v16.88s.png",
+        "review/inputs/capbench_nut/frames/frame_f0168_v21.00s.png"
+      ],
+      "log_evidence": "此前夹爪闭合并抬升后，日志显示夹爪位置为 position=0.0000 m；随后多次移动至目标候选位置。",
+      "description": "抬升后夹爪中的方形螺母在后续移动过程中从夹爪脱落，腕部视图显示螺母落在桌面上，之后未再随夹爪移动。"
+    },
+    {
+      "event_id": "p1-capbench_nut-02",
+      "category": "placement_or_insertion_failure",
+      "video_time_start_s": 24.375,
+      "video_time_end_s": 29.625,
+      "frame_index_start": 195,
+      "frame_index_end": 237,
+      "evidence_frames": [
+        "review/inputs/capbench_nut/frames/frame_f0195_v24.38s.png",
+        "review/inputs/capbench_nut/frames/frame_f0232_v29.00s.png",
+        "review/inputs/capbench_nut/frames/frame_f0237_v29.62s.png"
+      ],
+      "log_evidence": "op23执行了下降、打开夹爪并抬升：python3 tools/action/ik_move.py 0.220 0.100 0.995 ... && python3 tools/action/gripper_cmd.py open && python3 tools/action/ik_move.py 0.220 0.100 1.120 ...；日志显示夹爪打开成功，但最终画面中螺母未插到方形 peg 上。",
+      "description": "机器人在目标区域下降并打开夹爪完成放置尝试，但螺母没有稳定插入方形 peg，末帧仍可见螺母处于未插入状态。"
+    }
+  ],
+  "uncertain": [],
+  "counts": {
+    "empty_grasp": 0,
+    "drop_or_slip": 1,
+    "placement_or_insertion_failure": 1,
+    "free_arm_irrelevant_motion": 0,
+    "unplanned_handover": 0,
+    "collision_or_unintended_contact": 0,
+    "other_visible_failure": 0
+  },
+  "total": 2,
+  "process_summary": "机器人闭合夹爪抓取并抬升方形螺母，移动过程中螺母脱落，随后继续进行下降、打开夹爪和抬升的放置尝试，但最终未完成插入。"
+}

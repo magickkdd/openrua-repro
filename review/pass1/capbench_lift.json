@@ -1,0 +1,34 @@
+{
+  "task": "capbench_lift",
+  "pass": 1,
+  "review_type": "独立会话复评·初评",
+  "reviewer_model": "gpt-6-luna",
+  "events": [
+    {
+      "event_id": "p1-capbench_lift-01",
+      "category": "empty_grasp",
+      "video_time_start_s": 3.375,
+      "video_time_end_s": 3.5,
+      "frame_index_start": 27,
+      "frame_index_end": 28,
+      "evidence_frames": [
+        "review/inputs/capbench_lift/frames/frame_f0027_v03.38s.png",
+        "review/inputs/capbench_lift/frames/frame_f0028_v03.50s.png"
+      ],
+      "log_evidence": "op19 执行下降后闭合夹爪，日志显示 position=0.0000 m、reached_goal=True；随后画面中红色方块仍留在桌面上，说明这次闭合未抓住目标。",
+      "description": "第一次下降并闭合夹爪后，红色方块仍在桌面，夹爪未抓到目标，构成一次空抓。"
+    }
+  ],
+  "uncertain": [],
+  "counts": {
+    "empty_grasp": 1,
+    "drop_or_slip": 0,
+    "placement_or_insertion_failure": 0,
+    "free_arm_irrelevant_motion": 0,
+    "unplanned_handover": 0,
+    "collision_or_unintended_contact": 0,
+    "other_visible_failure": 0
+  },
+  "total": 1,
+  "process_summary": "机器人第一次闭合夹爪时未抓住方块，随后重新下降并成功夹持方块将其抬离桌面。"
+}

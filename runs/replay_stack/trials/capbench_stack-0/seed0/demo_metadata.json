@@ -1,0 +1,15 @@
+{
+  "label": "replay",
+  "note": "Replay of agent-generated commands.sh; not a live agent run.",
+  "source_trial": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/runs/official_stack/trials/capbench_stack-0/seed0",
+  "replay_trial": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/runs/replay_stack/trials/capbench_stack-0/seed0",
+  "suite": "capbench_stack",
+  "success": false,
+  "speed": 4.0,
+  "fps": 8,
+  "duration_replay_seconds": 41.66,
+  "video_seconds": 10.5,
+  "ops": 13,
+  "camera_frames": 110,
+  "video": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/runs/replay_stack/trials/capbench_stack-0/seed0/demo_replay.mp4"
+}

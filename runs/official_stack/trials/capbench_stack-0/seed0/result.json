@@ -1,0 +1,100 @@
+{
+  "task_suite": "capbench_stack",
+  "task_id": 0,
+  "init_state_id": 0,
+  "task_language": "Pick up the red cube and gently stack it on top of the green cube, then release it.",
+  "success": true,
+  "success_end_state": true,
+  "success_at": {
+    "step": 373,
+    "sim_time_s": 18.750000000000487,
+    "wall_unix": 1797360084.1211243
+  },
+  "steps_total": 437,
+  "success_latched": true,
+  "wall_seconds": 592.052,
+  "agent_wall_seconds": 580.664,
+  "bridge_start_seconds": 3.002,
+  "termination": "agent_finished",
+  "agent_rc": 0,
+  "agent_final_message": "Task complete.\n\n- Identified the robot as a Franka Emika Panda with parallel-jaw gripper.\n- Picked up the red cube and lifted it successfully.\n- Gently placed it centered on the green cube.\n- Released the cube; gripper confirmed fully open.\n- Verified the final stack using fresh views from two cameras.",
+  "operator_meta": {
+    "operator": "agent",
+    "agent": "codex",
+    "provider": "spacetime",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "medium",
+    "num_turns": 38,
+    "turn_completed": 1,
+    "num_commands": 13,
+    "num_file_changes": 0,
+    "num_agent_messages": 9,
+    "usage": {
+      "input_tokens": 390924,
+      "cached_input_tokens": 342937,
+      "output_tokens": 5473
+    },
+    "rollout": {
+      "exists": true,
+      "lines": 115,
+      "token_count_events": 38,
+      "token_usage_records": 0,
+      "usage": {
+        "input_tokens": 390924,
+        "cached_input_tokens": 342937,
+        "output_tokens": 5473,
+        "reasoning_output_tokens": 1332,
+        "total_tokens": 396397
+      }
+    },
+    "max_wall_min": 40.0
+  },
+  "preflight": {
+    "task_info": {
+      "ok": true,
+      "language": "Pick up the red cube and gently stack it on top of the green cube, then release it.",
+      "name": "stack",
+      "id": 1
+    },
+    "checks": {
+      "nodes": {
+        "rc": 0,
+        "missing": [],
+        "count": 6
+      },
+      "topics": {
+        "rc": 0,
+        "missing": [],
+        "count": 36
+      },
+      "actions": {
+        "rc": 0,
+        "missing": [],
+        "count": 5
+      },
+      "services": {
+        "rc": 0,
+        "missing": [],
+        "count": 37
+      },
+      "joint_states_probe": {
+        "rc": 0
+      },
+      "camera_probe": {
+        "rc": 0
+      }
+    },
+    "reset": {
+      "ok": true,
+      "id": 2
+    },
+    "steps_after_reset": {
+      "ok": true,
+      "steps": 0,
+      "success_latched": false,
+      "id": 3
+    }
+  },
+  "native": true,
+  "backend": "native ROS 2 Humble + robosuite 1.5.1 + capx (no Docker)"
+}

@@ -1,0 +1,69 @@
+{
+  "task_suite": "capbench_lift",
+  "task_id": 0,
+  "init_state_id": 0,
+  "task_language": "Pick up the red cube and lift it.",
+  "success": false,
+  "success_end_state": false,
+  "success_at": null,
+  "steps_total": 500,
+  "success_latched": false,
+  "wall_seconds": 66.146,
+  "termination": "replay_finished",
+  "operator_meta": {
+    "operator": "script",
+    "label": "replay",
+    "source_trial": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/runs/official_lift/trials/capbench_lift-0/seed0",
+    "num_ops": 23,
+    "completed_ops": 23,
+    "nonzero_ops": 1
+  },
+  "preflight": {
+    "task_info": {
+      "ok": true,
+      "language": "Pick up the red cube and lift it.",
+      "name": "lift",
+      "id": 1
+    },
+    "checks": {
+      "nodes": {
+        "rc": 0,
+        "missing": [],
+        "count": 6
+      },
+      "topics": {
+        "rc": 0,
+        "missing": [],
+        "count": 36
+      },
+      "actions": {
+        "rc": 0,
+        "missing": [],
+        "count": 5
+      },
+      "services": {
+        "rc": 0,
+        "missing": [],
+        "count": 43
+      },
+      "joint_states_probe": {
+        "rc": 0
+      },
+      "camera_probe": {
+        "rc": 0
+      }
+    },
+    "reset": {
+      "ok": true,
+      "id": 2
+    },
+    "steps_after_reset": {
+      "ok": true,
+      "steps": 0,
+      "success_latched": false,
+      "id": 3
+    }
+  },
+  "native": true,
+  "replay": true
+}

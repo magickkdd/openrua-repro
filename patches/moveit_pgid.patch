@@ -1,0 +1,33 @@
+--- a/openrua/robot/sim/bridge/main.py
++++ b/openrua/robot/sim/bridge/main.py
+@@ -143,7 +143,8 @@
+                   / "moveit.launch.py")
+         moveit_proc = subprocess.Popen(
+             ["bash", "-c",
+-             f"exec ros2 launch {launch} > {args.moveit_log} 2>&1"])
++             f"exec ros2 launch {launch} > {args.moveit_log} 2>&1"],
++            start_new_session=True)
+         # Deterministic readiness: move_group logs this exact line once
+         # its capabilities (compute_ik included) are up. A `ros2 service
+         # list` probe answers from the ros2 daemon's cached graph and
+@@ -174,7 +175,19 @@
+             sim.run_pending(timeout=0.1)
+     finally:
+         if moveit_proc is not None:
+-            moveit_proc.terminate()
++            import os as _os
++            import signal as _signal
++            try:
++                _os.killpg(moveit_proc.pid, _signal.SIGTERM)
++            except Exception:
++                moveit_proc.terminate()
++            try:
++                moveit_proc.wait(timeout=5)
++            except Exception:
++                try:
++                    _os.killpg(moveit_proc.pid, _signal.SIGKILL)
++                except Exception:
++                    moveit_proc.kill()
+         executor.shutdown(timeout_sec=2.0)
+         node.destroy_node()
+         if rclpy.ok():

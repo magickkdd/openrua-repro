@@ -1,0 +1,15 @@
+{
+  "task": "capbench_lift",
+  "pass": 1,
+  "model": "gpt-6-luna",
+  "provider": "spacetime",
+  "wire_api": "responses",
+  "base_url": "https://spacetimeai.cc/v1",
+  "reasoning_effort": "medium",
+  "elapsed_seconds": 178.48,
+  "response_id": "resp_0b3f486addbd438f016b21976a600887d19f44011f09903203",
+  "usage": "ResponseUsage(input_tokens=87379, input_tokens_details=InputTokensDetails(cache_write_tokens=0, cached_tokens=3328, cache_write_tokens_details=InputTokensDetailsCacheWriteTokensDetails(ttl_12h_tokens=0, ttl_30m_tokens=0)), output_tokens=945, output_tokens_details=OutputTokensDetails(reasoning_tokens=612), total_tokens=88324, attribution={'items': {'msg_0b3f486addbd438f016b21976a60fc87d1866cb11349613ee4': {'input_tokens': 83921, 'cached_tokens': 0, 'cache_write_tokens': 0, 'output_tokens': 0, 'content': [{'input_tokens': 56371, 'cached_tokens': 0, 'cache_write_tokens': 0, 'output_tokens': 0}, {'input_tokens': 3061, 'cached_tokens': 0, 'cache_write_tokens': 0, 'output_tokens': 0}, {'input_tokens': 3061, 'cached_tokens': 0, 'cache_write_tokens': 0, 'output_tokens': 0}, {'input_tokens': 3061, 'cached_tokens': 0, 'cache_write_tokens': 0, 'output_tokens': 0}, {'input_tokens': 3061, 'cached_tokens': 0, 'cache_write_tokens': 0, 'output_tokens': 0}, {'input_tokens': 3061, 'cached_tokens': 0, 'cache_write_tokens': 0, 'output_tokens': 0}, {'input_tokens': 3061, 'cached_tokens': 0, 'cache_write_tokens': 0, 'output_tokens': 0}, {'input_tokens': 3061, 'cached_tokens': 0, 'cache_write_tokens': 0, 'output_tokens': 0}, {'input_tokens': 3061, 'cached_tokens': 0, 'cache_write_tokens': 0, 'output_tokens': 0}, {'input_tokens': 3062, 'cached_tokens': 0, 'cache_write_tokens': 0, 'output_tokens': 0}]}, 'msg_0b3f486addbd438f016b21978b7b3c87d1bef782adbef00c60': {'input_tokens': 0, 'cached_tokens': 0, 'cache_write_tokens': 0, 'output_tokens': 333, 'content': [{'input_tokens': 0, 'cached_tokens': 0, 'cache_write_tokens': 0, 'output_tokens': 333}]}, 'rs_0b3f486addbd438f016b219771aa8487d190d225b04d5759be': {'input_tokens': 2, 'cached_tokens': 0, 'cache_write_tokens': 0, 'output_tokens': 516}, 'rs_0b3f486addbd438f016b2197884aa087d1b4e26d8ea83d1c9b': {'input_tokens': 0, 'cached_tokens': 0, 'cache_write_tokens': 0, 'output_tokens': 96}}, 'request_fields': {'instructions': {'input_tokens': 3456, 'cached_tokens': 3328, 'cache_write_tokens': 0, 'output_tokens': 0}}})",
+  "text_chars": 171468,
+  "images": 9,
+  "image_format": "jpeg_2x2_contact_sheets"
+}

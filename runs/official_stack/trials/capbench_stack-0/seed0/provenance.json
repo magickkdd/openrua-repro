@@ -1,0 +1,81 @@
+{
+  "created_at": "2026-12-16T02:43:58+08:00",
+  "method": "OpenRUA zero-abstraction workspace-as-harness (native adaptation, no Docker)",
+  "sources": {
+    "openrua_repo": "https://github.com/terminalworld/OpenRUA",
+    "openrua_version": "0.33.3",
+    "openrua_source": "jsDelivr CDN snapshot of terminalworld/OpenRUA@main (GitHub archive transport failed)",
+    "openrua_capbench_yaml_sha256": "0bdc1a8c4da6295abe3ca15568c9f626a57bc711d0953b5f5d74291df9b00d0e",
+    "capx_commit": "53e9966d7a8e2fa7494676772bccc35280f5c0ed",
+    "robosuite_fork_commit": "97292732ed909ac3ae116579fb768607034a4dbd",
+    "sam3_commit": "6fe87d64a5beb9084923d7a9e002741178635b09",
+    "paper": "https://arxiv.org/abs/2610.02459"
+  },
+  "config": {
+    "task_suite": "capbench_stack",
+    "sha256": "aef19d24f96dde673736146a729aea686c20404d4d172184ad62418a8288eb25",
+    "file": "config.yaml"
+  },
+  "prompt_sha256": "7ba09abc5f938f4064b3e2d71980c60c32512858358611902e5ef68729e3e9a5",
+  "workspace_template_sha256": "030c2a2f672ec113ad3dd9000352b5841cb904ff1b454489ab7e298e80943a15",
+  "provider": {
+    "provider": "spacetime",
+    "base_url": "https://spacetimeai.cc/v1",
+    "wire_api": "responses",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "medium",
+    "api_key_env": "SPACETIME_API_KEY",
+    "web_search": false,
+    "account_connectors": false
+  },
+  "api_key_present": true,
+  "api_key_storage": "environment variable only; not written to config or logs",
+  "native_adaptation": {
+    "docker": "not used",
+    "bridge": "direct Python 3.10 venv (/home/czx/venvs/openrua-bridge) with ROS 2 Humble rclpy + robosuite 1.5.1 fork + capx",
+    "moveit_resources": "ros-humble-moveit-resources-panda-{description,moveit-config} debs unpacked without root into moveit_extract; AMENT_PREFIX_PATH overlay",
+    "openrua_cli": "trimmed non-container CLI modules; official workspace template, capbench config, prompts and bridge code reused",
+    "agent": "Codex CLI 0.116.0 with custom responses provider spacetime, model gpt-6-luna, reasoning effort medium",
+    "api_key_in_agent_shell": "Codex 0.116 shell inherited runner env; key passed only via SPACETIME_API_KEY and all artifacts are scrubbed; native mode has no container isolation"
+  },
+  "versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "mujoco": "3.3.7",
+    "robosuite": "1.5.1",
+    "capx": "0.1.0",
+    "gymnasium": "1.3.0",
+    "viser": "1.0.30",
+    "robot-descriptions": "3.1.0",
+    "yourdfpy": "0.0.60",
+    "trimesh": "4.12.2",
+    "h5py": "3.16.0",
+    "numba": "0.66.0"
+  },
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 4090 D, 535.309.01, 24564 MiB, 16476 MiB",
+    "os": "Ubuntu 22.04.5 LTS",
+    "kernel": "6.2.0-37-generic",
+    "ros_packages_count": "378",
+    "ros-humble-moveit-resources-panda-description": "unknown",
+    "ros-humble-moveit-resources-panda-moveit-config": "unknown"
+  },
+  "run": {
+    "run_id": "official_stack",
+    "ros_domain": 76,
+    "started_at": "2026-12-16T02:34:06+08:00",
+    "finished_at": "2026-12-16T02:43:58+08:00",
+    "wall_seconds": 592.052,
+    "max_wall_min": 40.0,
+    "record_every": 4,
+    "logs": [
+      "transcript.jsonl",
+      "rollout.jsonl",
+      "commands.sh",
+      "ops.jsonl",
+      "preflight.log",
+      "bridge.log",
+      "moveit.log"
+    ]
+  }
+}

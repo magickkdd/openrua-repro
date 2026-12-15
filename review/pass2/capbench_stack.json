@@ -1,0 +1,21 @@
+{
+  "task": "capbench_stack",
+  "pass": 2,
+  "review_type": "独立会话复评·独立复核",
+  "reviewer_model": "gpt-6-luna",
+  "verification": [],
+  "events": [],
+  "uncertain": [],
+  "rejected": [],
+  "counts": {
+    "empty_grasp": 0,
+    "drop_or_slip": 0,
+    "placement_or_insertion_failure": 0,
+    "free_arm_irrelevant_motion": 0,
+    "unplanned_handover": 0,
+    "collision_or_unintended_contact": 0,
+    "other_visible_failure": 0
+  },
+  "total": 0,
+  "process_summary": "机器人成功抓取红色方块并将其移动至绿色方块上方，红色方块随后稳定放置并叠在绿色方块上，夹爪张开后撤离。完整帧序列中未发现抓空、掉落滑脱、放置失败、无关手臂运动、错误交接、碰撞或其他明确可见失败。"
+}

@@ -1,0 +1,105 @@
+=== PREFLIGHT 2026-12-16T02:18:58+08:00 suite=capbench_lift seed=0 ===
+task_info: {"ok": true, "language": "Pick up the red cube and lift it.", "name": "lift", "id": 1}
+--- nodes (rc=0, count=6, missing=[]) ---
+/move_group
+/move_group_private_94748956338592
+/moveit_simple_controller_manager
+/robot_bridge
+/robot_state_publisher
+/transform_listener_impl_562c760032e0
+--- topics (rc=0, count=36, missing=[]) ---
+/agentview/color/camera_info
+/agentview/color/image_raw
+/agentview/depth/image_raw
+/attached_collision_object
+/birdview/color/camera_info
+/birdview/color/image_raw
+/birdview/depth/image_raw
+/clock
+/collision_object
+/display_contacts
+/display_planned_path
+/franka_robot_state_broadcaster/external_wrench
+/frontview/color/camera_info
+/frontview/color/image_raw
+/frontview/depth/image_raw
+/joint_states
+/monitored_planning_scene
+/motion_plan_request
+/parameter_events
+/planning_scene
+/planning_scene_world
+/robot0_eye_in_hand/color/camera_info
+/robot0_eye_in_hand/color/image_raw
+/robot0_eye_in_hand/depth/image_raw
+/robot0_robotview/color/camera_info
+/robot0_robotview/color/image_raw
+/robot0_robotview/depth/image_raw
+/robot_description
+/rosout
+/servo_node/delta_twist_cmds
+/sideview/color/camera_info
+/sideview/color/image_raw
+/sideview/depth/image_raw
+/tf
+/tf_static
+/trajectory_execution_event
+--- actions (rc=0, count=5, missing=[]) ---
+/execute_trajectory
+/franka_gripper/gripper_action
+/move_action
+/panda_arm_controller/follow_joint_trajectory
+/panda_hand_controller/gripper_action
+--- services (rc=0, count=43, missing=[]) ---
+/apply_planning_scene
+/check_state_validity
+/clear_octomap
+/compute_cartesian_path
+/compute_fk
+/compute_ik
+/get_planner_params
+/get_planning_scene
+/load_map
+/move_group/describe_parameters
+/move_group/get_parameter_types
+/move_group/get_parameters
+/move_group/list_parameters
+/move_group/set_parameters
+/move_group/set_parameters_atomically
+/move_group_private_94748956338592/describe_parameters
+/move_group_private_94748956338592/get_parameter_types
+/move_group_private_94748956338592/get_parameters
+/move_group_private_94748956338592/list_parameters
+/move_group_private_94748956338592/set_parameters
+/move_group_private_94748956338592/set_parameters_atomically
+/moveit_simple_controller_manager/describe_parameters
+/moveit_simple_controller_manager/get_parameter_types
+/moveit_simple_controller_manager/get_parameters
+/moveit_simple_controller_manager/list_parameters
+/moveit_simple_controller_manager/set_parameters
+/moveit_simple_controller_manager/set_parameters_atomically
+/plan_kinematic_path
+/query_planner_interface
+/robot_bridge/describe_parameters
+/robot_bridge/get_parameter_types
+/robot_bridge/get_parameters
+/robot_bridge/list_parameters
+/robot_bridge/set_parameters
+/robot_bridge/set_parameters_atomically
+/robot_state_publisher/describe_parameters
+/robot_state_publisher/get_parameter_types
+/robot_state_publisher/get_parameters
+/robot_state_publisher/list_parameters
+/robot_state_publisher/set_parameters
+/robot_state_publisher/set_parameters_atomically
+/save_map
+/set_planner_params
+--- joint_states_probe (rc=0) ---
+array('d', [-0.01796248870513049, 0.188574577020142, 0.010104519491322485, -2.6400184090024847, 0.018324686334907966, 2.9143975557458317, 0.7821674951941632, 0.020833, -0.020833])
+---
+--- camera_probe (rc=0) ---
+640
+---
+reset: {"ok": true, "id": 2}
+steps_after_reset: {"ok": true, "steps": 0, "success_latched": false, "id": 3}
+PREFLIGHT_PASS

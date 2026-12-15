@@ -1,0 +1,104 @@
+# OpenRUA CaP-Bench Native Reproduction (`openrua-repro`)
+
+Native (no-Docker) reproduction of the OpenRUA zero-abstraction **workspace-as-harness** method on three CaP-Bench tasks: **Lift**, **Stack**, and **Nut** - one formal run per task.
+
+- Paper: [arXiv:2610.02459](https://arxiv.org/abs/2610.02459)
+- Official repository: [terminalworld/OpenRUA](https://github.com/terminalworld/OpenRUA) (v0.33.3; upstream main commit `429a0ea029973a9ee91b92a76b669a70ee3ff42d` queried 2026-12-16; `capbench.yaml` sha256 `0bdc1a8c4da6295abe3ca15568c9f626a57bc711d0953b5f5d74291df9b00d0e`)
+- API/model: OpenAI Responses API via `spacetime` (`https://spacetimeai.cc/v1`, `wire_api=responses`), model `gpt-6-luna`, reasoning effort `medium`
+- Full artifact dataset (private): [https://huggingface.co/datasets/A2bao/openrua-repro-artifacts](https://huggingface.co/datasets/A2bao/openrua-repro-artifacts) - mirror used from the workstation: [https://hf-mirror.com/datasets/A2bao/openrua-repro-artifacts](https://hf-mirror.com/datasets/A2bao/openrua-repro-artifacts)
+- Behavior review (independent-session re-review, same model): [review/behavior_review.md](review/behavior_review.md) / [review/behavior_review.json](review/behavior_review.json)
+
+## Results (formal runs, one per task)
+
+| Task | Success | Locked step | Total steps | Wall (s) | OpenRUA turns | Shell commands | Total tokens |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `capbench_lift` | **True** | 410 | 500 | 880.24 | 84 | 23 | 1160880 |
+| `capbench_stack` | **True** | 373 | 437 | 592.052 | 38 | 13 | 396397 |
+| `capbench_nut` | **False** | - | 850 | 852.247 | 52 | 24 | 633806 |
+
+- **2/3 formal runs succeeded.** `capbench_lift` and `capbench_stack` succeeded; `capbench_nut` failed (`success=false`, `success_at=None`) although the executing agent's final message claimed completion. Evaluation uses the environment's original `_check_success()`.
+- **Nut failure**: exact peg xy `(0.228, 0.098)` returned `/compute_ik error_code=-31` (no solution) at z=1.08/1.15/1.20/1.30; the agent released at `(0.220, 0.100, 0.995)` (vs estimated peg top `(0.228, 0.098, 0.95)`), so the `on_peg` + end-effector-retreat predicate never latched. Exact final nut pose is `待核对` in the full report.
+- **Turn-count note**: OpenRUA `turns` is the count of rollout `token_count` events (OpenRUA `codex.py:read_final` unit). Codex top-level `turn.completed`=1; rollout function calls are 41/18/25 and shell commands are 23/13/24 for Lift/Stack/Nut.
+- **Replays**: `commands.sh` shadows of successful Lift and Stack were recorded (`runs/replay_lift`, `runs/replay_stack`), both `success=false` because CaP-Bench's robosuite placement sampler is unseeded per `capbench.yaml`. Stack replay demo: [demo_replay.mp4](runs/replay_stack/trials/capbench_stack-0/seed0/demo_replay.mp4) (labeled **REPLAY**).
+
+## Behavior Review (独立会话复评)
+
+Two fresh independent Responses sessions per task (pass 1 and pass 2), same model `gpt-6-luna`, no main-agent context or self-summary. Videos were reviewed with fixed 1-second interval frames plus before/after/post-action keyframes (34/19/45 unique frames; 9/5/12 contact sheets); pass 2 independently rechecked every count against frame evidence (0 rejected, 0 uncertain).
+
+| Task | empty_grasp | drop_or_slip | placement_or_insertion_failure | free_arm_irrelevant_motion | unplanned_handover | collision_or_unintended_contact | other_visible_failure | Total | uncertain |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `capbench_lift` | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| `capbench_stack` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `capbench_nut` | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 2 | 0 |
+| **Total (3 videos)** | **1** | **1** | **1** | **0** | **0** | **0** | **0** | **3** | **0** |
+
+Scope: actual counts for these three recorded videos only; no extrapolation to the full benchmark and no paper cross-configuration percentages.
+
+## Environment and Versions
+
+- Workstation: Ubuntu 22.04.5 LTS, kernel 6.2.0-37-generic, NVIDIA GeForce RTX 4090 D 24 GB, driver 535.309.01, ROS 2 Humble (378 packages).
+- Bridge runtime: Python 3.10.12 venv `/home/czx/venvs/openrua-bridge` with system ROS 2 `rclpy`; `numpy 1.26.4`, `scipy 1.13.1`, `mujoco 3.3.7`, `robosuite 1.5.1` (CaP-X fork), `capx 0.1.0`, `gymnasium 1.3.0`, `viser 1.0.30`, `robot-descriptions 3.1.0`, `yourdfpy 0.0.60`, `trimesh 4.12.2`, `h5py 3.16.0`, `numba 0.66.0`, `termcolor 3.3.0`, `msgpack 1.2.4`.
+- Host runner: Python 3.11.18 (`/home/czx/venvs/spar-l0`), Codex CLI 0.116.0, OpenAI Python SDK 3.68.0.
+- MoveIt Panda resources: `ros-humble-moveit-resources-panda-description` `2.0.7-1jammy.20261031.124728` and `ros-humble-moveit-resources-panda-moveit-config` `2.0.7-1jammy.20261110.124018`, unpacked without root into `moveit_extract/opt/ros/humble` and loaded via `AMENT_PREFIX_PATH`.
+- Upstream references (large/unmodified repos and simulation assets are **not** included): OpenRUA commit `429a0ea029973a9ee91b92a76b669a70ee3ff42d`; CaP-X commit `53e9966d7a8e2fa7494676772bccc35280f5c0ed`; robosuite fork commit `97292732ed909ac3ae116579fb768607034a4dbd`; sam3 fork commit `6fe87d64a5beb9084923d7a9e002741178635b09`.
+
+## Native Adaptation and Minimal Changes
+
+1. **No Docker**: the bridge runs directly in Python 3.10 + ROS 2 Humble + EGL; MoveIt `move_group` is launched locally via the upstream launch file.
+2. **Source restoration**: OpenRUA was fetched via jsDelivr CDN after GitHub git/codeload transport failures; missing CLI modules were restored and CDN 301 redirect stubs were replaced with real upstream documents (`workspace/docs/30-action.md` 138 B -> 6712 B). Final `native_openrua` has 0 redirect stubs and 0 empty Python files.
+3. **Bridge patch**: `native_openrua/openrua/robot/sim/bridge/main.py` starts MoveIt's `ros2 launch` in its own process group and kills the group on shutdown; see [patches/moveit_pgid.patch](patches/moveit_pgid.patch). CLI command registration was trimmed for native use; see [patches/openrua_cli_trim.patch](patches/openrua_cli_trim.patch). No controller, observation, task, or success-predicate semantics were changed.
+4. **Agent**: Codex CLI 0.116.0 with custom Responses provider `spacetime`, model `gpt-6-luna`, `model_reasoning_effort=medium`, `web_search=disabled`, `features.apps=false`; fresh `CODEX_HOME` per trial.
+5. **Secret handling**: keys are injected only via environment variables (`SPACETIME_API_KEY`); no key is written into configs, READMEs, commits or logs; all artifacts were scanned/scrubbed and final secret scan returned 0 hits.
+6. **Limitations**: native mode has no container isolation or network whitelist; CaP-Bench placement is unseeded, so open-loop replays did not reproduce success; formal runs used a 40-minute wall-clock cap (< paper's 240-minute protocol ceiling); one run per task; not a full benchmark evaluation.
+
+## Repository Layout
+
+```text
+README.md                      # this file
+REPORT.md                      # complete reproduction report
+results.json                   # machine-readable official/replay/demo results
+native_runner.py               # formal trial runner (bridge + preflight + Codex + RPC scoring)
+compose_run_video.py           # per-run video from saved frames + rollout timestamps
+compose_demo.py                # replay demo composer (terminal + cameras)
+run_review_api.py              # independent Responses-API behavior review runner
+run_review_session.py          # Codex-CLI review helper and category/template definitions
+configs/                       # capbench.yaml
+patches/                       # minimal patches + source restoration notes
+native_openrua/                # modified OpenRUA 0.33.3 runtime package used natively
+runs/                          # selected configs/results/commands/videos for official and replay runs
+review/                        # behavior_review.md/json, pass1/pass2 outputs
+```
+
+Full trajectories, transcripts, rollout logs, camera frames, workspaces, complete logs, contact sheets and behavior-review evidence frames are in the Hugging Face dataset: **https://huggingface.co/datasets/A2bao/openrua-repro-artifacts** (private; mirror: https://hf-mirror.com/datasets/A2bao/openrua-repro-artifacts).
+
+## Videos and Result Files
+
+| Task | Run video (GitHub) | Result file (GitHub) | Full artifacts (HF) |
+|---|---|---|---|
+| Lift | [run_video.mp4](runs/official_lift/trials/capbench_lift-0/seed0/run_video.mp4) | [result.json](runs/official_lift/trials/capbench_lift-0/seed0/result.json) | [runs/official_lift](https://huggingface.co/datasets/A2bao/openrua-repro-artifacts/tree/main/runs/official_lift) |
+| Stack | [run_video.mp4](runs/official_stack/trials/capbench_stack-0/seed0/run_video.mp4) | [result.json](runs/official_stack/trials/capbench_stack-0/seed0/result.json) | [runs/official_stack](https://huggingface.co/datasets/A2bao/openrua-repro-artifacts/tree/main/runs/official_stack) |
+| Nut | [run_video.mp4](runs/official_nut/trials/capbench_nut-0/seed0/run_video.mp4) | [result.json](runs/official_nut/trials/capbench_nut-0/seed0/result.json) | [runs/official_nut](https://huggingface.co/datasets/A2bao/openrua-repro-artifacts/tree/main/runs/official_nut) |
+
+Replay demo (labeled REPLAY, `success=false`): [demo_replay.mp4](runs/replay_stack/trials/capbench_stack-0/seed0/demo_replay.mp4).
+Behavior review: [behavior_review.md](review/behavior_review.md) and [behavior_review.json](review/behavior_review.json); full evidence frames/contact sheets are under `review/inputs/` in the HF dataset.
+
+## Reproduction Steps
+
+1. **Native environment**: Ubuntu 22.04 + ROS 2 Humble; create a Python 3.10 venv with system site packages and install the pinned bridge packages + editable CaP-X/robosuite fork (versions above). Unpack the MoveIt Panda debs into `moveit_extract/opt/ros/humble`.
+2. **Upstream checkouts**: place CaP-X at commit `53e9966d7a8e2fa7494676772bccc35280f5c0ed` (with robosuite fork `97292732ed909ac3ae116579fb768607034a4dbd`) under `sources/cap-x/`; `native_openrua/` in this repository contains the modified runtime/workspace template. Apply/verify patches under `patches/`; do not commit API keys.
+3. **Run formal trials** (from repository root; API key read from stdin into `SPACETIME_API_KEY` only):
+```bash
+IFS= read -r SPACETIME_API_KEY
+SPACETIME_API_KEY="${SPACETIME_API_KEY%$'\r'}"
+export SPACETIME_API_KEY
+/home/czx/venvs/spar-l0/bin/python native_runner.py --suite capbench_lift  --run-id official_lift  --seed 0 --max-wall-min 40
+/home/czx/venvs/spar-l0/bin/python native_runner.py --suite capbench_stack --run-id official_stack --seed 0 --max-wall-min 40
+/home/czx/venvs/spar-l0/bin/python native_runner.py --suite capbench_nut   --run-id official_nut   --seed 0 --max-wall-min 40
+```
+4. **Compose run videos** from saved frames + rollout timestamps (no rerun):
+```bash
+/usr/bin/python3.10 compose_run_video.py --trial-dir runs/official_lift/trials/capbench_lift-0/seed0 --fps 8
+/usr/bin/python3.10 compose_run_video.py --trial-dir runs/official_stack/trials/capbench_stack-0/seed0 --fps 8
+/usr/bin/python3.10 compose_run_video.py --trial-dir runs/official_nut/trials/capbench_nut-0/seed0 --fps 8
+```
+5. **Behavior review**: pass1/pass2 outputs and evaluation inputs are under `review/` (full frames/sheets in the HF dataset); `run_review_api.py` runs independent Responses-API sessions with `gpt-6-luna` at `medium` effort.

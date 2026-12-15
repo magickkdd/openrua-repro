@@ -1,0 +1,15 @@
+{
+  "task": "capbench_nut",
+  "pass": 1,
+  "model": "gpt-6-luna",
+  "provider": "spacetime",
+  "wire_api": "responses",
+  "base_url": "https://spacetimeai.cc/v1",
+  "reasoning_effort": "medium",
+  "elapsed_seconds": 346.65,
+  "response_id": "resp_000b8ea92f7771ba016b2198ccb50087d1862c84ce104b2219",
+  "usage": "ResponseUsage(input_tokens=92318, input_tokens_details=InputTokensDetails(cache_write_tokens=0, cached_tokens=91648, cache_write_tokens_details=InputTokensDetailsCacheWriteTokensDetails(ttl_12h_tokens=0, ttl_30m_tokens=0)), output_tokens=2163, output_tokens_details=OutputTokensDetails(reasoning_tokens=1542), total_tokens=94481, attribution={'items': {'msg_000b8ea92f7771ba016b2198ccb5c087d1975678203b6947fc': {'input_tokens': 88860, 'cached_tokens': 88192, 'cache_write_tokens': 0, 'output_tokens': 0, 'content': [{'input_tokens': 52127, 'cached_tokens': 52127, 'cache_write_tokens': 0, 'output_tokens': 0}, {'input_tokens': 3061, 'cached_tokens': 3061, 'cache_write_tokens': 0, 'output_tokens': 0}, {'input_tokens': 3061, 'cached_tokens': 3061, 'cache_write_tokens': 0, 'output_tokens': 0}, {'input_tokens': 3061, 'cached_tokens': 3061, 'cache_write_tokens': 0, 'output_tokens': 0}, {'input_tokens': 3061, 'cached_tokens': 3061, 'cache_write_tokens': 0, 'output_tokens': 0}, {'input_tokens': 3061, 'cached_tokens': 3061, 'cache_write_tokens': 0, 'output_tokens': 0}, {'input_tokens': 3061, 'cached_tokens': 3061, 'cache_write_tokens': 0, 'output_tokens': 0}, {'input_tokens': 3061, 'cached_tokens': 3061, 'cache_write_tokens': 0, 'output_tokens': 0}, {'input_tokens': 3061, 'cached_tokens': 3061, 'cache_write_tokens': 0, 'output_tokens': 0}, {'input_tokens': 3061, 'cached_tokens': 3061, 'cache_write_tokens': 0, 'output_tokens': 0}, {'input_tokens': 3061, 'cached_tokens': 3061, 'cache_write_tokens': 0, 'output_tokens': 0}, {'input_tokens': 3061, 'cached_tokens': 3061, 'cache_write_tokens': 0, 'output_tokens': 0}, {'input_tokens': 3062, 'cached_tokens': 2394, 'cache_write_tokens': 0, 'output_tokens': 0}]}, 'msg_000b8ea92f7771ba016b219914d33087d19ac3efa22cdcf112': {'input_tokens': 0, 'cached_tokens': 0, 'cache_write_tokens': 0, 'output_tokens': 621, 'content': [{'input_tokens': 0, 'cached_tokens': 0, 'cache_write_tokens': 0, 'output_tokens': 621}]}, 'rs_000b8ea92f7771ba016b2198d43a4087d187f9d58664819c80': {'input_tokens': 2, 'cached_tokens': 0, 'cache_write_tokens': 0, 'output_tokens': 516}, 'rs_000b8ea92f7771ba016b2198eaeacc87d1bd649c231c1581dd': {'input_tokens': 0, 'cached_tokens': 0, 'cache_write_tokens': 0, 'output_tokens': 518}, 'rs_000b8ea92f7771ba016b2198ffec6887d1bdb8a588b26f1303': {'input_tokens': 0, 'cached_tokens': 0, 'cache_write_tokens': 0, 'output_tokens': 508}}, 'request_fields': {'instructions': {'input_tokens': 3456, 'cached_tokens': 3456, 'cache_write_tokens': 0, 'output_tokens': 0}}})",
+  "text_chars": 152921,
+  "images": 12,
+  "image_format": "jpeg_2x2_contact_sheets"
+}

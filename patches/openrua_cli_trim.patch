@@ -1,0 +1,13 @@
+--- a/openrua/cli/commands/__init__.py
++++ b/openrua/cli/commands/__init__.py
+@@ -3,7 +3,7 @@
+ Registration order is the ``--help`` order.
+ """
+ 
+-from openrua.cli.commands import (agent, bench, build, clean, config, connect, demo, doctor, down,
+-                                  execute, list, login, probe, ps, up, serve, session, skills, update)
++from openrua.cli.commands import (agent, bench, build, clean, config, demo, doctor, down,
++                                  list, probe, ps, up, session)
+ 
+-COMMANDS = (list, build, update, execute, up, connect, serve, session, agent, down, bench, ps, demo, probe, config, skills, login, clean, doctor)
++COMMANDS = (list, build, up, session, agent, down, bench, ps, demo, probe, config, clean, doctor)
