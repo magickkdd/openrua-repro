@@ -8,6 +8,19 @@ Native (no-Docker) reproduction of the OpenRUA zero-abstraction **workspace-as-h
 - Full artifact dataset (private): [https://huggingface.co/datasets/A2bao/openrua-repro-artifacts](https://huggingface.co/datasets/A2bao/openrua-repro-artifacts) - mirror used from the workstation: [https://hf-mirror.com/datasets/A2bao/openrua-repro-artifacts](https://hf-mirror.com/datasets/A2bao/openrua-repro-artifacts)
 - Behavior review (independent-session re-review, same model): [review/behavior_review.md](review/behavior_review.md) / [review/behavior_review.json](review/behavior_review.json)
 
+## 数据与产物
+
+- Hugging Face（正式）: https://huggingface.co/datasets/A2bao/openrua-repro-artifacts
+- Hugging Face（hf-mirror 镜像）: https://hf-mirror.com/datasets/A2bao/openrua-repro-artifacts
+
+分工：GitHub 保存代码、配置、复现步骤、结果摘要、行为审查报告和 demo 视频；Hugging Face 保存完整运行轨迹、原始日志、相机/证据帧、agent workspace、完整评测产物和审查原始数据（pass1/pass2 原始响应与 metadata）。GitHub 的 `runs/<run>/` 与 `review/` 是精简视图，HF 的 `runs/<run>/` 与 `review/` 是对应同名目录的完整版本；dataset 为私有，需登录 A2bao 账号访问。
+
+| 任务 | GitHub 结果文件 | HF 完整子目录 |
+|---|---|---|
+| Lift | [result.json](runs/official_lift/trials/capbench_lift-0/seed0/result.json) | https://huggingface.co/datasets/A2bao/openrua-repro-artifacts/tree/main/runs/official_lift |
+| Stack | [result.json](runs/official_stack/trials/capbench_stack-0/seed0/result.json) | https://huggingface.co/datasets/A2bao/openrua-repro-artifacts/tree/main/runs/official_stack |
+| Nut | [result.json](runs/official_nut/trials/capbench_nut-0/seed0/result.json) | https://huggingface.co/datasets/A2bao/openrua-repro-artifacts/tree/main/runs/official_nut |
+
 ## Results (formal runs, one per task)
 
 | Task | Success | Locked step | Total steps | Wall (s) | OpenRUA turns | Shell commands | Total tokens |
