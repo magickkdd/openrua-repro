@@ -73,6 +73,7 @@ class _ArmUnit:
 class CommandPorts:
     def __init__(self, node, engine, cfg: dict, on_step, sim=None):
         self._engine = engine
+        self._machine_cfg = cfg
         self._on_step = on_step  # callback: publish sensors after stepping
         self._runner = sim  # Worker: all env access goes through it
 
@@ -249,11 +250,46 @@ class CommandPorts:
     def _on_gripper_goal(self, arm: _ArmUnit, goal_handle):
         close = closes(goal_handle.request.command.position, arm.gripper)
         self.set_gripper(arm, close)
+        command = goal_handle.request.command
+        target = float(command.position)
+        measured = self._gripper_position(arm)
+        effort = float(command.max_effort) if hasattr(command, "max_effort") else 0.0
+        tol = float(arm.gripper.get("position_tolerance", 1e-3))
         goal_handle.succeed()
         result = GripperCommand.Result()
-        result.reached_goal = True
-        result.stalled = False
+        result.position = float(measured)
+        result.effort = effort
+        result.reached_goal = abs(measured - target) <= tol
+        result.stalled = bool(close and measured > float(arm.gripper.get("closed", 0.0)) + tol)
         return result
+
+    def _gripper_position(self, arm: _ArmUnit) -> float:
+        """Read the finger joint named in machine.yaml from the live qpos.
+        The declared joint name is the only unit bridge; no task state or
+        benchmark success logic is consulted.
+        """
+        name = arm.gripper.get("joint")
+        if name:
+            for published, qadr, _dadr in self._joint_map_with_fingers():
+                if published == name:
+                    return float(self._engine.qpos()[qadr])
+        return float(arm.gripper.get("closed" if arm.grip > 0 else "open", 0.0))
+
+    def _joint_map_with_fingers(self):
+        """All engine joints with published names, including finger joints.
+        build_joint_map() intentionally reports arm joints only for FJT;
+        gripper measurement needs the extra finger joint named in the manifest.
+        """
+        prefix_map = self._machine_cfg.get("machine", {}).get("joint_name_map", {"robot0_": "panda_"})
+        out = []
+        for name, qadr, dadr in self._engine.joints():
+            published = name
+            for old, new in prefix_map.items():
+                if name.startswith(old):
+                    published = name.replace(old, new, 1)
+                    break
+            out.append((published, qadr, dadr))
+        return out
 
     # ------------------------------------------------------------ trajectory
     def _on_traj_goal(self, arm: _ArmUnit, goal_handle):

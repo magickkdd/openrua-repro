@@ -1,0 +1,722 @@
+[
+  {
+    "variant": "A",
+    "task": "capbench_lift",
+    "scene_id": "scene_0",
+    "rep": 0,
+    "native_root": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/A_baseline/native_openrua",
+    "scene_sha": "5ad2ee37b81e1786d82bf20e0570b623dd6a0ee7cca2c80edd71f9738c3e3c03",
+    "render_warmup_frames": 64,
+    "render_call_count": -1,
+    "obs": {
+      "ok": true,
+      "cameras": {
+        "agentview": {
+          "rgb_sha256": "043783add64c9cea83ac2e81f108182ad539475453aa1d5f03b0345832b6b7e4",
+          "depth_sha256": "e6bd2ba8ca0aa1f1c9dc4c34f9534925a6f6a266513cd0ea2e3dd3274cd7c259"
+        },
+        "robot0_eye_in_hand": {
+          "rgb_sha256": "f9b35ab06e27abcc4235c27bd9888c80d36567a0bc3ff02aa0ff52cfb45405d1",
+          "depth_sha256": "1bdbac298315eedffe5ea003f4e0e8b2c90a1e2de1fbffb2e7e7d4de311db01c"
+        }
+      },
+      "render_warmup_frames": 8,
+      "render_call_count": -1,
+      "success": false,
+      "joint_state": {
+        "names": [
+          "robot0_joint1",
+          "robot0_joint2",
+          "robot0_joint3",
+          "robot0_joint4",
+          "robot0_joint5",
+          "robot0_joint6",
+          "robot0_joint7",
+          "gripper0_right_finger_joint1",
+          "gripper0_right_finger_joint2",
+          "cube_joint0"
+        ],
+        "positions": [
+          0.005220449173215448,
+          0.2094901935598568,
+          -0.013442263011471571,
+          -2.640066180465888,
+          0.023385893663096662,
+          2.9475755695251022,
+          -2.3622269446967814,
+          0.008392293127291884,
+          -0.008384776121931219,
+          0.028663993424449117
+        ]
+      },
+      "tf": {
+        "error": "ValueError: too many values to unpack (expected 2)"
+      },
+      "camera_info": {
+        "agentview": null,
+        "robot0_eye_in_hand": null
+      },
+      "id": 1001
+    }
+  },
+  {
+    "variant": "A",
+    "task": "capbench_lift",
+    "scene_id": "scene_0",
+    "rep": 1,
+    "native_root": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/A_baseline/native_openrua",
+    "scene_sha": "5ad2ee37b81e1786d82bf20e0570b623dd6a0ee7cca2c80edd71f9738c3e3c03",
+    "render_warmup_frames": 64,
+    "render_call_count": -1,
+    "obs": {
+      "ok": true,
+      "cameras": {
+        "agentview": {
+          "rgb_sha256": "043783add64c9cea83ac2e81f108182ad539475453aa1d5f03b0345832b6b7e4",
+          "depth_sha256": "e6bd2ba8ca0aa1f1c9dc4c34f9534925a6f6a266513cd0ea2e3dd3274cd7c259"
+        },
+        "robot0_eye_in_hand": {
+          "rgb_sha256": "f9b35ab06e27abcc4235c27bd9888c80d36567a0bc3ff02aa0ff52cfb45405d1",
+          "depth_sha256": "1bdbac298315eedffe5ea003f4e0e8b2c90a1e2de1fbffb2e7e7d4de311db01c"
+        }
+      },
+      "render_warmup_frames": 8,
+      "render_call_count": -1,
+      "success": false,
+      "joint_state": {
+        "names": [
+          "robot0_joint1",
+          "robot0_joint2",
+          "robot0_joint3",
+          "robot0_joint4",
+          "robot0_joint5",
+          "robot0_joint6",
+          "robot0_joint7",
+          "gripper0_right_finger_joint1",
+          "gripper0_right_finger_joint2",
+          "cube_joint0"
+        ],
+        "positions": [
+          0.005220449173215448,
+          0.2094901935598568,
+          -0.013442263011471571,
+          -2.640066180465888,
+          0.023385893663096662,
+          2.9475755695251022,
+          -2.3622269446967814,
+          0.008392293127291884,
+          -0.008384776121931219,
+          0.028663993424449117
+        ]
+      },
+      "tf": {
+        "error": "ValueError: too many values to unpack (expected 2)"
+      },
+      "camera_info": {
+        "agentview": null,
+        "robot0_eye_in_hand": null
+      },
+      "id": 1002
+    }
+  },
+  {
+    "variant": "A",
+    "task": "capbench_lift",
+    "scene_id": "scene_1",
+    "rep": 0,
+    "native_root": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/A_baseline/native_openrua",
+    "scene_sha": "5ad2ee37b81e1786d82bf20e0570b623dd6a0ee7cca2c80edd71f9738c3e3c03",
+    "render_warmup_frames": 64,
+    "render_call_count": -1,
+    "obs": {
+      "ok": true,
+      "cameras": {
+        "agentview": {
+          "rgb_sha256": "198ec9a4068d7ac8fa567e8cbf9ceab9295aeca322df63d1826c4e4f7cbf218f",
+          "depth_sha256": "e6bd2ba8ca0aa1f1c9dc4c34f9534925a6f6a266513cd0ea2e3dd3274cd7c259"
+        },
+        "robot0_eye_in_hand": {
+          "rgb_sha256": "f9b35ab06e27abcc4235c27bd9888c80d36567a0bc3ff02aa0ff52cfb45405d1",
+          "depth_sha256": "1bdbac298315eedffe5ea003f4e0e8b2c90a1e2de1fbffb2e7e7d4de311db01c"
+        }
+      },
+      "render_warmup_frames": 8,
+      "render_call_count": -1,
+      "success": false,
+      "joint_state": {
+        "names": [
+          "robot0_joint1",
+          "robot0_joint2",
+          "robot0_joint3",
+          "robot0_joint4",
+          "robot0_joint5",
+          "robot0_joint6",
+          "robot0_joint7",
+          "gripper0_right_finger_joint1",
+          "gripper0_right_finger_joint2",
+          "cube_joint0"
+        ],
+        "positions": [
+          0.005220449173215448,
+          0.2094901935598568,
+          -0.013442263011471571,
+          -2.640066180465888,
+          0.023385893663096662,
+          2.9475755695251022,
+          -2.3622269446967814,
+          0.008392293127291884,
+          -0.008384776121931219,
+          0.028663993424449117
+        ]
+      },
+      "tf": {
+        "error": "ValueError: too many values to unpack (expected 2)"
+      },
+      "camera_info": {
+        "agentview": null,
+        "robot0_eye_in_hand": null
+      },
+      "id": 1011
+    }
+  },
+  {
+    "variant": "A",
+    "task": "capbench_lift",
+    "scene_id": "scene_1",
+    "rep": 1,
+    "native_root": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/A_baseline/native_openrua",
+    "scene_sha": "5ad2ee37b81e1786d82bf20e0570b623dd6a0ee7cca2c80edd71f9738c3e3c03",
+    "render_warmup_frames": 64,
+    "render_call_count": -1,
+    "obs": {
+      "ok": true,
+      "cameras": {
+        "agentview": {
+          "rgb_sha256": "043783add64c9cea83ac2e81f108182ad539475453aa1d5f03b0345832b6b7e4",
+          "depth_sha256": "e6bd2ba8ca0aa1f1c9dc4c34f9534925a6f6a266513cd0ea2e3dd3274cd7c259"
+        },
+        "robot0_eye_in_hand": {
+          "rgb_sha256": "f9b35ab06e27abcc4235c27bd9888c80d36567a0bc3ff02aa0ff52cfb45405d1",
+          "depth_sha256": "1bdbac298315eedffe5ea003f4e0e8b2c90a1e2de1fbffb2e7e7d4de311db01c"
+        }
+      },
+      "render_warmup_frames": 8,
+      "render_call_count": -1,
+      "success": false,
+      "joint_state": {
+        "names": [
+          "robot0_joint1",
+          "robot0_joint2",
+          "robot0_joint3",
+          "robot0_joint4",
+          "robot0_joint5",
+          "robot0_joint6",
+          "robot0_joint7",
+          "gripper0_right_finger_joint1",
+          "gripper0_right_finger_joint2",
+          "cube_joint0"
+        ],
+        "positions": [
+          0.005220449173215448,
+          0.2094901935598568,
+          -0.013442263011471571,
+          -2.640066180465888,
+          0.023385893663096662,
+          2.9475755695251022,
+          -2.3622269446967814,
+          0.008392293127291884,
+          -0.008384776121931219,
+          0.028663993424449117
+        ]
+      },
+      "tf": {
+        "error": "ValueError: too many values to unpack (expected 2)"
+      },
+      "camera_info": {
+        "agentview": null,
+        "robot0_eye_in_hand": null
+      },
+      "id": 1012
+    }
+  },
+  {
+    "variant": "A",
+    "task": "capbench_lift",
+    "scene_id": "scene_2",
+    "rep": 0,
+    "native_root": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/A_baseline/native_openrua",
+    "scene_sha": "5ad2ee37b81e1786d82bf20e0570b623dd6a0ee7cca2c80edd71f9738c3e3c03",
+    "render_warmup_frames": 64,
+    "render_call_count": -1,
+    "obs": {
+      "ok": true,
+      "cameras": {
+        "agentview": {
+          "rgb_sha256": "043783add64c9cea83ac2e81f108182ad539475453aa1d5f03b0345832b6b7e4",
+          "depth_sha256": "e6bd2ba8ca0aa1f1c9dc4c34f9534925a6f6a266513cd0ea2e3dd3274cd7c259"
+        },
+        "robot0_eye_in_hand": {
+          "rgb_sha256": "f9b35ab06e27abcc4235c27bd9888c80d36567a0bc3ff02aa0ff52cfb45405d1",
+          "depth_sha256": "1bdbac298315eedffe5ea003f4e0e8b2c90a1e2de1fbffb2e7e7d4de311db01c"
+        }
+      },
+      "render_warmup_frames": 8,
+      "render_call_count": -1,
+      "success": false,
+      "joint_state": {
+        "names": [
+          "robot0_joint1",
+          "robot0_joint2",
+          "robot0_joint3",
+          "robot0_joint4",
+          "robot0_joint5",
+          "robot0_joint6",
+          "robot0_joint7",
+          "gripper0_right_finger_joint1",
+          "gripper0_right_finger_joint2",
+          "cube_joint0"
+        ],
+        "positions": [
+          0.005220449173215448,
+          0.2094901935598568,
+          -0.013442263011471571,
+          -2.640066180465888,
+          0.023385893663096662,
+          2.9475755695251022,
+          -2.3622269446967814,
+          0.008392293127291884,
+          -0.008384776121931219,
+          0.028663993424449117
+        ]
+      },
+      "tf": {
+        "error": "ValueError: too many values to unpack (expected 2)"
+      },
+      "camera_info": {
+        "agentview": null,
+        "robot0_eye_in_hand": null
+      },
+      "id": 1021
+    }
+  },
+  {
+    "variant": "A",
+    "task": "capbench_lift",
+    "scene_id": "scene_2",
+    "rep": 1,
+    "native_root": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/A_baseline/native_openrua",
+    "scene_sha": "5ad2ee37b81e1786d82bf20e0570b623dd6a0ee7cca2c80edd71f9738c3e3c03",
+    "render_warmup_frames": 64,
+    "render_call_count": -1,
+    "obs": {
+      "ok": true,
+      "cameras": {
+        "agentview": {
+          "rgb_sha256": "043783add64c9cea83ac2e81f108182ad539475453aa1d5f03b0345832b6b7e4",
+          "depth_sha256": "e6bd2ba8ca0aa1f1c9dc4c34f9534925a6f6a266513cd0ea2e3dd3274cd7c259"
+        },
+        "robot0_eye_in_hand": {
+          "rgb_sha256": "f9b35ab06e27abcc4235c27bd9888c80d36567a0bc3ff02aa0ff52cfb45405d1",
+          "depth_sha256": "1bdbac298315eedffe5ea003f4e0e8b2c90a1e2de1fbffb2e7e7d4de311db01c"
+        }
+      },
+      "render_warmup_frames": 8,
+      "render_call_count": -1,
+      "success": false,
+      "joint_state": {
+        "names": [
+          "robot0_joint1",
+          "robot0_joint2",
+          "robot0_joint3",
+          "robot0_joint4",
+          "robot0_joint5",
+          "robot0_joint6",
+          "robot0_joint7",
+          "gripper0_right_finger_joint1",
+          "gripper0_right_finger_joint2",
+          "cube_joint0"
+        ],
+        "positions": [
+          0.005220449173215448,
+          0.2094901935598568,
+          -0.013442263011471571,
+          -2.640066180465888,
+          0.023385893663096662,
+          2.9475755695251022,
+          -2.3622269446967814,
+          0.008392293127291884,
+          -0.008384776121931219,
+          0.028663993424449117
+        ]
+      },
+      "tf": {
+        "error": "ValueError: too many values to unpack (expected 2)"
+      },
+      "camera_info": {
+        "agentview": null,
+        "robot0_eye_in_hand": null
+      },
+      "id": 1022
+    }
+  },
+  {
+    "variant": "B",
+    "task": "capbench_lift",
+    "scene_id": "scene_0",
+    "rep": 0,
+    "native_root": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/native_openrua",
+    "scene_sha": "5ad2ee37b81e1786d82bf20e0570b623dd6a0ee7cca2c80edd71f9738c3e3c03",
+    "render_warmup_frames": 64,
+    "render_call_count": -1,
+    "obs": {
+      "ok": true,
+      "cameras": {
+        "agentview": {
+          "rgb_sha256": "3f75f7ee33e7ed4bd80906ce28375d72119de85c06d9cc201ef583b83b3e3347",
+          "depth_sha256": "a1b43fcf6fdd2f60ddf6785681a57ee6e3d2991bf1b5b8dcb4226bb31b06b08b"
+        },
+        "robot0_eye_in_hand": {
+          "rgb_sha256": "0e2b21a40d659a8a911c48d9c03930675b8958ee512e1b6ae3cbc7067c555fb9",
+          "depth_sha256": "bf2fc999e0eb7530bc2dbcdae9624597c97ff3d11abd35ad8c5ad88f14e38340"
+        }
+      },
+      "render_warmup_frames": 8,
+      "render_call_count": -1,
+      "success": false,
+      "joint_state": {
+        "names": [
+          "robot0_joint1",
+          "robot0_joint2",
+          "robot0_joint3",
+          "robot0_joint4",
+          "robot0_joint5",
+          "robot0_joint6",
+          "robot0_joint7",
+          "gripper0_right_finger_joint1",
+          "gripper0_right_finger_joint2",
+          "cube_joint0"
+        ],
+        "positions": [
+          0.005220449173215448,
+          0.2094901935598568,
+          -0.013442263011471571,
+          -2.640066180465888,
+          0.023385893663096662,
+          2.9475755695251022,
+          -2.3622269446967814,
+          0.008392293127291884,
+          -0.008384776121931219,
+          0.028663993424449117
+        ]
+      },
+      "tf": {
+        "error": "ValueError: too many values to unpack (expected 2)"
+      },
+      "camera_info": {
+        "agentview": null,
+        "robot0_eye_in_hand": null
+      },
+      "id": 1001
+    }
+  },
+  {
+    "variant": "B",
+    "task": "capbench_lift",
+    "scene_id": "scene_0",
+    "rep": 1,
+    "native_root": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/native_openrua",
+    "scene_sha": "5ad2ee37b81e1786d82bf20e0570b623dd6a0ee7cca2c80edd71f9738c3e3c03",
+    "render_warmup_frames": 64,
+    "render_call_count": -1,
+    "obs": {
+      "ok": true,
+      "cameras": {
+        "agentview": {
+          "rgb_sha256": "3f75f7ee33e7ed4bd80906ce28375d72119de85c06d9cc201ef583b83b3e3347",
+          "depth_sha256": "a1b43fcf6fdd2f60ddf6785681a57ee6e3d2991bf1b5b8dcb4226bb31b06b08b"
+        },
+        "robot0_eye_in_hand": {
+          "rgb_sha256": "0e2b21a40d659a8a911c48d9c03930675b8958ee512e1b6ae3cbc7067c555fb9",
+          "depth_sha256": "bf2fc999e0eb7530bc2dbcdae9624597c97ff3d11abd35ad8c5ad88f14e38340"
+        }
+      },
+      "render_warmup_frames": 8,
+      "render_call_count": -1,
+      "success": false,
+      "joint_state": {
+        "names": [
+          "robot0_joint1",
+          "robot0_joint2",
+          "robot0_joint3",
+          "robot0_joint4",
+          "robot0_joint5",
+          "robot0_joint6",
+          "robot0_joint7",
+          "gripper0_right_finger_joint1",
+          "gripper0_right_finger_joint2",
+          "cube_joint0"
+        ],
+        "positions": [
+          0.005220449173215448,
+          0.2094901935598568,
+          -0.013442263011471571,
+          -2.640066180465888,
+          0.023385893663096662,
+          2.9475755695251022,
+          -2.3622269446967814,
+          0.008392293127291884,
+          -0.008384776121931219,
+          0.028663993424449117
+        ]
+      },
+      "tf": {
+        "error": "ValueError: too many values to unpack (expected 2)"
+      },
+      "camera_info": {
+        "agentview": null,
+        "robot0_eye_in_hand": null
+      },
+      "id": 1002
+    }
+  },
+  {
+    "variant": "B",
+    "task": "capbench_lift",
+    "scene_id": "scene_1",
+    "rep": 0,
+    "native_root": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/native_openrua",
+    "scene_sha": "5ad2ee37b81e1786d82bf20e0570b623dd6a0ee7cca2c80edd71f9738c3e3c03",
+    "render_warmup_frames": 64,
+    "render_call_count": -1,
+    "obs": {
+      "ok": true,
+      "cameras": {
+        "agentview": {
+          "rgb_sha256": "3f75f7ee33e7ed4bd80906ce28375d72119de85c06d9cc201ef583b83b3e3347",
+          "depth_sha256": "a1b43fcf6fdd2f60ddf6785681a57ee6e3d2991bf1b5b8dcb4226bb31b06b08b"
+        },
+        "robot0_eye_in_hand": {
+          "rgb_sha256": "0e2b21a40d659a8a911c48d9c03930675b8958ee512e1b6ae3cbc7067c555fb9",
+          "depth_sha256": "bf2fc999e0eb7530bc2dbcdae9624597c97ff3d11abd35ad8c5ad88f14e38340"
+        }
+      },
+      "render_warmup_frames": 8,
+      "render_call_count": -1,
+      "success": false,
+      "joint_state": {
+        "names": [
+          "robot0_joint1",
+          "robot0_joint2",
+          "robot0_joint3",
+          "robot0_joint4",
+          "robot0_joint5",
+          "robot0_joint6",
+          "robot0_joint7",
+          "gripper0_right_finger_joint1",
+          "gripper0_right_finger_joint2",
+          "cube_joint0"
+        ],
+        "positions": [
+          0.005220449173215448,
+          0.2094901935598568,
+          -0.013442263011471571,
+          -2.640066180465888,
+          0.023385893663096662,
+          2.9475755695251022,
+          -2.3622269446967814,
+          0.008392293127291884,
+          -0.008384776121931219,
+          0.028663993424449117
+        ]
+      },
+      "tf": {
+        "error": "ValueError: too many values to unpack (expected 2)"
+      },
+      "camera_info": {
+        "agentview": null,
+        "robot0_eye_in_hand": null
+      },
+      "id": 1011
+    }
+  },
+  {
+    "variant": "B",
+    "task": "capbench_lift",
+    "scene_id": "scene_1",
+    "rep": 1,
+    "native_root": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/native_openrua",
+    "scene_sha": "5ad2ee37b81e1786d82bf20e0570b623dd6a0ee7cca2c80edd71f9738c3e3c03",
+    "render_warmup_frames": 64,
+    "render_call_count": -1,
+    "obs": {
+      "ok": true,
+      "cameras": {
+        "agentview": {
+          "rgb_sha256": "3f75f7ee33e7ed4bd80906ce28375d72119de85c06d9cc201ef583b83b3e3347",
+          "depth_sha256": "a1b43fcf6fdd2f60ddf6785681a57ee6e3d2991bf1b5b8dcb4226bb31b06b08b"
+        },
+        "robot0_eye_in_hand": {
+          "rgb_sha256": "0e2b21a40d659a8a911c48d9c03930675b8958ee512e1b6ae3cbc7067c555fb9",
+          "depth_sha256": "bf2fc999e0eb7530bc2dbcdae9624597c97ff3d11abd35ad8c5ad88f14e38340"
+        }
+      },
+      "render_warmup_frames": 8,
+      "render_call_count": -1,
+      "success": false,
+      "joint_state": {
+        "names": [
+          "robot0_joint1",
+          "robot0_joint2",
+          "robot0_joint3",
+          "robot0_joint4",
+          "robot0_joint5",
+          "robot0_joint6",
+          "robot0_joint7",
+          "gripper0_right_finger_joint1",
+          "gripper0_right_finger_joint2",
+          "cube_joint0"
+        ],
+        "positions": [
+          0.005220449173215448,
+          0.2094901935598568,
+          -0.013442263011471571,
+          -2.640066180465888,
+          0.023385893663096662,
+          2.9475755695251022,
+          -2.3622269446967814,
+          0.008392293127291884,
+          -0.008384776121931219,
+          0.028663993424449117
+        ]
+      },
+      "tf": {
+        "error": "ValueError: too many values to unpack (expected 2)"
+      },
+      "camera_info": {
+        "agentview": null,
+        "robot0_eye_in_hand": null
+      },
+      "id": 1012
+    }
+  },
+  {
+    "variant": "B",
+    "task": "capbench_lift",
+    "scene_id": "scene_2",
+    "rep": 0,
+    "native_root": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/native_openrua",
+    "scene_sha": "5ad2ee37b81e1786d82bf20e0570b623dd6a0ee7cca2c80edd71f9738c3e3c03",
+    "render_warmup_frames": 64,
+    "render_call_count": -1,
+    "obs": {
+      "ok": true,
+      "cameras": {
+        "agentview": {
+          "rgb_sha256": "3f75f7ee33e7ed4bd80906ce28375d72119de85c06d9cc201ef583b83b3e3347",
+          "depth_sha256": "a1b43fcf6fdd2f60ddf6785681a57ee6e3d2991bf1b5b8dcb4226bb31b06b08b"
+        },
+        "robot0_eye_in_hand": {
+          "rgb_sha256": "0e2b21a40d659a8a911c48d9c03930675b8958ee512e1b6ae3cbc7067c555fb9",
+          "depth_sha256": "bf2fc999e0eb7530bc2dbcdae9624597c97ff3d11abd35ad8c5ad88f14e38340"
+        }
+      },
+      "render_warmup_frames": 8,
+      "render_call_count": -1,
+      "success": false,
+      "joint_state": {
+        "names": [
+          "robot0_joint1",
+          "robot0_joint2",
+          "robot0_joint3",
+          "robot0_joint4",
+          "robot0_joint5",
+          "robot0_joint6",
+          "robot0_joint7",
+          "gripper0_right_finger_joint1",
+          "gripper0_right_finger_joint2",
+          "cube_joint0"
+        ],
+        "positions": [
+          0.005220449173215448,
+          0.2094901935598568,
+          -0.013442263011471571,
+          -2.640066180465888,
+          0.023385893663096662,
+          2.9475755695251022,
+          -2.3622269446967814,
+          0.008392293127291884,
+          -0.008384776121931219,
+          0.028663993424449117
+        ]
+      },
+      "tf": {
+        "error": "ValueError: too many values to unpack (expected 2)"
+      },
+      "camera_info": {
+        "agentview": null,
+        "robot0_eye_in_hand": null
+      },
+      "id": 1021
+    }
+  },
+  {
+    "variant": "B",
+    "task": "capbench_lift",
+    "scene_id": "scene_2",
+    "rep": 1,
+    "native_root": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/native_openrua",
+    "scene_sha": "5ad2ee37b81e1786d82bf20e0570b623dd6a0ee7cca2c80edd71f9738c3e3c03",
+    "render_warmup_frames": 64,
+    "render_call_count": -1,
+    "obs": {
+      "ok": true,
+      "cameras": {
+        "agentview": {
+          "rgb_sha256": "3f75f7ee33e7ed4bd80906ce28375d72119de85c06d9cc201ef583b83b3e3347",
+          "depth_sha256": "a1b43fcf6fdd2f60ddf6785681a57ee6e3d2991bf1b5b8dcb4226bb31b06b08b"
+        },
+        "robot0_eye_in_hand": {
+          "rgb_sha256": "0e2b21a40d659a8a911c48d9c03930675b8958ee512e1b6ae3cbc7067c555fb9",
+          "depth_sha256": "bf2fc999e0eb7530bc2dbcdae9624597c97ff3d11abd35ad8c5ad88f14e38340"
+        }
+      },
+      "render_warmup_frames": 8,
+      "render_call_count": -1,
+      "success": false,
+      "joint_state": {
+        "names": [
+          "robot0_joint1",
+          "robot0_joint2",
+          "robot0_joint3",
+          "robot0_joint4",
+          "robot0_joint5",
+          "robot0_joint6",
+          "robot0_joint7",
+          "gripper0_right_finger_joint1",
+          "gripper0_right_finger_joint2",
+          "cube_joint0"
+        ],
+        "positions": [
+          0.005220449173215448,
+          0.2094901935598568,
+          -0.013442263011471571,
+          -2.640066180465888,
+          0.023385893663096662,
+          2.9475755695251022,
+          -2.3622269446967814,
+          0.008392293127291884,
+          -0.008384776121931219,
+          0.028663993424449117
+        ]
+      },
+      "tf": {
+        "error": "ValueError: too many values to unpack (expected 2)"
+      },
+      "camera_info": {
+        "agentview": null,
+        "robot0_eye_in_hand": null
+      },
+      "id": 1022
+    }
+  }
+]

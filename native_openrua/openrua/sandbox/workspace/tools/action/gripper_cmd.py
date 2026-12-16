@@ -22,6 +22,7 @@ import rclpy
 import yaml
 from control_msgs.action import GripperCommand
 from rclpy.action import ActionClient
+from sensor_msgs.msg import JointState
 
 
 def main() -> None:
@@ -32,8 +33,12 @@ def main() -> None:
     ap.add_argument("--effort", type=float, default=None,
                     help="GripperCommand max_effort (default: the entry's max_effort)")
     args = ap.parse_args()
-    root = Path(__file__).resolve().parents[2]
-    m = yaml.safe_load((root / "machine.yaml").read_text())
+    cwd_manifest = (Path.cwd() / "machine.yaml").resolve()
+    template_manifest = (Path(__file__).resolve().parents[2] / "machine.yaml").resolve()
+    manifest = cwd_manifest if cwd_manifest.exists() else template_manifest
+    if not manifest.exists():
+        raise SystemExit(f"machine.yaml not found; tried {cwd_manifest} and {template_manifest}")
+    m = yaml.safe_load(manifest.read_text())
     grippers = [a for a in m["actuators"] if a["kind"] == "gripper"]
     if not grippers:
         raise SystemExit("this machine has no gripper (see machine.yaml)")
@@ -49,6 +54,12 @@ def main() -> None:
         position = float(args.target)
     rclpy.init()
     node = rclpy.create_node("gripper_cmd")
+    joint_name = entry.get("joint")
+    measured = {"value": None}
+    if joint_name:
+        node.create_subscription(
+            JointState, "/joint_states",
+            lambda msg: _sample_joint(msg, joint_name, measured), 10)
     client = ActionClient(node, GripperCommand, entry["port"])
     if not client.wait_for_server(timeout_sec=10.0):
         raise SystemExit(f"no action server at {entry['port']}")
@@ -80,11 +91,31 @@ def main() -> None:
         raise SystemExit(128 + stop[0])
     if not res_fut.done():
         raise SystemExit("no result within 120 s")
+    # Drain queued /joint_states so the measured reading is from the
+    # settled gripper state, not from before the command.
+    for _ in range(5):
+        rclpy.spin_once(node, timeout_sec=0.05)
     res = res_fut.result().result
     unit = entry.get("unit", "")
-    print(f"position={res.position:.4f} {unit} reached_goal={res.reached_goal} "
-          f"stalled={res.stalled} (status {res_fut.result().status})")
+    m = measured["value"]
+    line = (f"commanded_per_finger_m={position:.4f} "
+            f"action_position={res.position:.4f} {unit} "
+            f"reached_goal={res.reached_goal} stalled={res.stalled} "
+            f"(status {res_fut.result().status})")
+    if m is not None:
+        gap = 2.0 * m
+        line += (f" measured_per_finger_m={m:.4f} gap_m={gap:.4f}")
+    else:
+        line += " measured_per_finger_m=null gap_m=null"
+    print(line)
+    print("NOTE: finger width is only one grasp signal; it does NOT prove the object is still held. "
+          "Recheck with cameras / TF / wrench.")
     rclpy.shutdown()
+
+
+def _sample_joint(msg: JointState, name: str, out: dict) -> None:
+    if name in msg.name:
+        out["value"] = float(msg.position[msg.name.index(name)])
 
 
 if __name__ == "__main__":

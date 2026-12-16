@@ -2,6 +2,18 @@
 
 Cross-cutting habits that save turns and time.
 
+## P0. Start with the guarded plan
+
+The first physical motion command in a task should be:
+
+```bash
+python3 tools/action/guarded_move.py plan.json
+```
+
+Read the JSONL receipt before planning the next step. A plan failure or
+`GUARD_ABORT` is an execution failure, not evidence that the task object is
+held; take a new camera/TF/joint-state measurement first.
+
 ## P1. Act → verify, every time
 
 Verification is re-reading sensors after the command completes, never
@@ -56,3 +68,21 @@ retreat, verify with a fresh frame.
   (pipes buffer output invisibly), then poll the file with short
   commands. Build service/action clients once and reuse them; every
   rebuild costs seconds.
+
+
+## P5. Guarded motion default
+
+REQUIRED: do not use ad-hoc IK → FJT → open loops for task motion. Always write a plan.json and run `guarded_move.py`, even for a short approach, lift, release or bimanual step: it does multi-seed IK, post-motion
+TF check, small-step motion, force/gap guards, and in-process two-arm
+synchronization. On a two-arm machine, do not launch two clients with
+shell `&` and treat them as synchronized; use one `sync_delta` step with
+both arms so every chunk is sent before waiting and any guard stops both.
+
+## P6. Never plan from a fake gripper receipt
+
+Raw action `position` may be a command echo. Use `gripper_cmd.py`'s
+`measured_per_finger_m` / `gap_m` and recheck with a fresh camera frame
+before assuming an object is held. If a motion or release step fails,
+stop and re-measure: do not continue planning from the pre-action state.
+
+If the agent needs to grasp or release, include the measurement/chunk guards in the same guarded plan: measure width with public `/joint_states` (or `gripper_cmd.py` diagnostics), write `guards.min_gap_m` from that reading, and let `guarded_move.py` stop with `GUARD_ABORT` instead of continuing from a stale state. If a required sensor (e.g. wrench) is absent from `machine.yaml`, say so in the receipt; do not fabricate a value.

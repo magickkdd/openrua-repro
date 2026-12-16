@@ -27,6 +27,12 @@ after the world is restored (the ROS graph re-aligns itself there).
 
 from __future__ import annotations
 
+import base64
+import hashlib
+import json
+import numpy as np
+import mujoco
+
 import json
 import sys
 import threading
@@ -242,6 +248,109 @@ class Monitor:
 
         return self._sim.submit(job)
 
+    def scene_snapshot(self, _req: dict) -> dict:
+        """Evaluator-only full MuJoCo physics state.
+
+        This verb is on the privileged control channel, never exposed to
+        the agent workspace. It captures qpos/qvel/act/time and other
+        full-physics fields in one MuJoCo state vector.
+        """
+        def job():
+            data = self._engine._data
+            model = self._engine._model
+            sig = mujoco.mjtState.mjSTATE_FULLPHYSICS
+            size = mujoco.mj_stateSize(model, sig)
+            state = np.zeros(size, dtype=np.float64)
+            mujoco.mj_getState(model, data, state, sig)
+            raw = state.tobytes()
+            return {"state_b64": base64.b64encode(raw).decode("ascii"),
+                    "sha256": hashlib.sha256(raw).hexdigest(),
+                    "size": int(size),
+                    "signature": int(sig)}
+        return self._sim.submit(job)
+
+    def scene_restore(self, req: dict) -> dict:
+        """Restore a saved full MuJoCo state on the privileged channel."""
+        state_bytes = base64.b64decode(req["state_b64"].encode("ascii"))
+        expected = req.get("sha256")
+        digest = hashlib.sha256(state_bytes).hexdigest()
+        if expected is not None and digest != expected:
+            return {"ok": False, "error": "sha256_mismatch"}
+        sig = int(req.get("signature", mujoco.mjtState.mjSTATE_FULLPHYSICS))
+        arr = np.frombuffer(state_bytes, dtype=np.float64).copy()
+        def job():
+            model = self._engine._model
+            data = self._engine._data
+            if arr.size != mujoco.mj_stateSize(model, sig):
+                return {"ok": False, "error": "size_mismatch"}
+            mujoco.mj_setState(model, data, arr, sig)
+            mujoco.mj_forward(model, data)
+            self._latched = False
+            self._steps = 0
+            # Deterministic render cache sync: discard N renders before the
+            # evaluator records the post-restore observable frame. Defaults
+            # are protocol-level, not task-specific; scene spec may override.
+            warmup = int(req.get("render_warmup_frames", 8))
+            for _ in range(warmup):
+                for cam, w, h in (self._record.cameras if self._record else []):
+                    self._engine.render(cam, w, h)
+            self.on_reset()
+            if self._record is not None:
+                self._record_frame()
+            return {"ok": True, "sha256": digest, "size": int(arr.size),
+                    "render_warmup_frames": warmup,
+                    "render_call_count": int(getattr(self._engine, "render_call_count", -1))}
+        return self._sim.submit(job)
+
+    def scene_observe(self, req: dict) -> dict:
+        """Evaluator-only observable-state fingerprint for paired-scene checks.
+
+        Never exposed to the agent workspace. Reports deterministic hashes
+        of public RGB/depth camera streams plus joint/TF/camera-info samples.
+        `success` is read only by the evaluator and is always reported with
+        the original loader predicate.
+        """
+        import hashlib
+        from sensor_msgs.msg import JointState, CameraInfo
+        from geometry_msgs.msg import TransformStamped
+        cams = req.get("cameras", ["agentview", "robot0_eye_in_hand"])
+        n = int(req.get("warmup_frames", 8))
+        def job():
+            out = {"cameras": {}, "render_warmup_frames": n,
+                   "render_call_count": int(getattr(self._engine, "render_call_count", -1)),
+                   "success": bool(self._loader.success(self._env))}
+            for cam in cams:
+                px, depth = self._engine.render(cam, 640, 480, depth=True)
+                rgb = hashlib.sha256(np.asarray(px).tobytes()).hexdigest()
+                dep = hashlib.sha256(np.asarray(depth).tobytes()).hexdigest()
+                out["cameras"][cam] = {"rgb_sha256": rgb, "depth_sha256": dep}
+            js = JointState()
+            # Read the engine's public joint facts directly (same source the
+            # ROS publisher uses), so this fingerprint is deterministic.
+            qpos, qvel, qfrc = self._engine.qpos(), self._engine.qvel(), self._engine.effort()
+            names_pos = []
+            vals = []
+            for name, qadr, dadr in self._engine.joints():
+                names_pos.append(name); vals.append(float(qpos[qadr]))
+            out["joint_state"] = {"names": names_pos, "positions": vals}
+            out["tf"] = {}
+            try:
+                for frame in ("world", "panda_link0", "panda_hand"):
+                    pos, quat = self._engine.body_pose(frame)
+                    out["tf"][frame] = {"pos": [float(v) for v in pos],
+                                        "quat": [float(v) for v in quat]}
+            except Exception as exc:
+                out["tf"]["error"] = f"{type(exc).__name__}: {exc}"
+            out["camera_info"] = {}
+            cam_cfg = (self._cfg.get("machine", {}).get("cameras", {})
+                       if hasattr(self, "_cfg") else {})
+            for cam in cams:
+                K = cam_cfg.get("intrinsics") or cam_cfg.get("K")
+                out["camera_info"][cam] = (
+                    [float(v) for v in np.asarray(K).flatten()] if K is not None else None)
+            return out
+        return self._sim.submit(job)
+
     def handlers(self) -> dict:
         """The truth-verb table, ready for the control channel."""
         return {
@@ -251,4 +360,7 @@ class Monitor:
             "steps": self.steps,
             "objects": self.objects,
             "hand": self.hand,
+            "scene_snapshot": self.scene_snapshot,
+            "scene_restore": self.scene_restore,
+            "scene_observe": self.scene_observe,
         }

@@ -42,23 +42,22 @@ PROVIDER = {
     "account_connectors": False,
 }
 
-CODEX_CONFIG = """\
-model = "gpt-6-luna"
-model_reasoning_effort = "medium"
-model_provider = "spacetime"
-
-[model_providers.spacetime]
-name = "spacetime"
-base_url = "https://spacetimeai.cc/v1"
-wire_api = "responses"
-env_key = "SPACETIME_API_KEY"
-
-[profiles.spacetime]
-model = "gpt-6-luna"
-model_provider = "spacetime"
-model_reasoning_effort = "medium"
-
-"""
+def codex_config(provider: dict | None = None) -> str:
+    p = provider or PROVIDER
+    return (
+        f"model = \"{p['model']}\"\n"
+        f"model_reasoning_effort = \"{p['reasoning_effort']}\"\n"
+        f"model_provider = \"{p['provider']}\"\n\n"
+        f"[model_providers.{p['provider']}]\n"
+        f"name = \"{p['provider']}\"\n"
+        f"base_url = \"{p['base_url']}\"\n"
+        f"wire_api = \"{p['wire_api']}\"\n"
+        f"env_key = \"{p['api_key_env']}\"\n\n"
+        f"[profiles.{p['provider']}]\n"
+        f"model = \"{p['model']}\"\n"
+        f"model_provider = \"{p['provider']}\"\n"
+        f"model_reasoning_effort = \"{p['reasoning_effort']}\"\n\n"
+    )
 
 
 def now_iso() -> str:
@@ -89,7 +88,8 @@ def sourced_ros_env() -> dict:
     return env
 
 
-def make_envs(domain: int, codex_home: Path | None = None) -> tuple[dict, dict]:
+def make_envs(domain: int, codex_home: Path | None = None,
+              visualize: bool = False) -> tuple[dict, dict]:
     base = sourced_ros_env()
     base["ROS_DOMAIN_ID"] = str(domain)
     base["ROS_LOCALHOST_ONLY"] = "1"
@@ -97,8 +97,14 @@ def make_envs(domain: int, codex_home: Path | None = None) -> tuple[dict, dict]:
     bridge_env = dict(base)
     bridge_env["AMENT_PREFIX_PATH"] = f"{MOVEIT}:{base.get('AMENT_PREFIX_PATH', '')}".strip(":")
     bridge_env["PYTHONPATH"] = f"{NATIVE}:{CAPX}:{base.get('PYTHONPATH', '')}".strip(":")
-    bridge_env["MUJOCO_GL"] = "egl"
-    bridge_env["PYOPENGL_PLATFORM"] = "egl"
+    if visualize:
+        bridge_env.pop("PYOPENGL_PLATFORM", None)
+        bridge_env["MUJOCO_GL"] = "glfw"
+        if os.environ.get("DISPLAY"):
+            bridge_env["DISPLAY"] = os.environ["DISPLAY"]
+    else:
+        bridge_env["MUJOCO_GL"] = "egl"
+        bridge_env["PYOPENGL_PLATFORM"] = "egl"
 
     agent_env = dict(base)
     if codex_home is not None:
@@ -171,7 +177,8 @@ def wait_robot_ready(proc, log_path: Path, timeout: float = 240.0) -> None:
 
 
 def start_bridge(suite: str, cfg_path: Path, trial_dir: Path, domain: int, env: dict,
-                 record: bool = True, record_every: int = 4, timeout: float = 240.0):
+                 record: bool = True, record_every: int = 4, timeout: float = 240.0,
+                 visualize: bool = False):
     log_path = trial_dir / "bridge.log"
     log_f = open(log_path, "w")
     cmd = [
@@ -181,6 +188,8 @@ def start_bridge(suite: str, cfg_path: Path, trial_dir: Path, domain: int, env: 
         "--task-id", "0",
         "--moveit-log", str(trial_dir / "moveit.log"),
     ]
+    if visualize:
+        cmd.append("--visualize")
     if record:
         cmd += [
             "--record", str(trial_dir / "frames"),
@@ -260,17 +269,39 @@ def run_preflight(proc, cfg: dict, suite: str, trial_dir: Path, env: dict, seed:
     if not info.get("ok") or info.get("language") != expected_lang:
         raise RuntimeError(f"task_info mismatch: {info}")
 
+    machine = cfg.get("machine", {})
+    arms = machine.get("arms") or [{}]
+    ports = [machine.get("ports") or {}] + [a.get("ports") or {} for a in arms]
+    planning = machine.get("planning") or {}
+    cameras = (machine.get("cameras") or {}).get("record") or ["agentview"]
+
+    required_nodes = ["/robot_bridge"]
+    if planning.get("moveit"):
+        required_nodes.extend(["/move_group", "/robot_state_publisher"])
+    required_topics = ["/joint_states", "/clock"]
+    for cam in cameras:
+        required_topics.extend([f"/{cam}/color/image_raw", f"/{cam}/depth/image_raw"])
+    required_actions = [planning["move_action"]] if planning.get("move_action") else []
+    required_services = [planning["ik_service"]] if planning.get("ik_service") else []
+    for port in ports:
+        if port.get("twist"):
+            required_topics.append(port["twist"])
+        if port.get("wrench"):
+            required_topics.append(port["wrench"])
+        if port.get("trajectory"):
+            required_actions.append(port["trajectory"])
+        if port.get("gripper") and (len(arms) > 1 or machine.get("ports", {}).get("gripper")):
+            required_actions.append(port["gripper"])
+    required_topics = list(dict.fromkeys(required_topics))
+    required_actions = list(dict.fromkeys(required_actions))
+    required_services = list(dict.fromkeys(required_services))
+    camera_probe_topic = f"/{cameras[0]}/color/image_raw"
+
     checks = {
-        "nodes": (["ros2", "node", "list", "--no-daemon"], ["/move_group", "/robot_bridge", "/robot_state_publisher"]),
-        "topics": (["ros2", "topic", "list", "--no-daemon"], [
-            "/joint_states", "/clock", "/agentview/color/image_raw", "/agentview/depth/image_raw",
-            "/robot0_eye_in_hand/color/image_raw", "/franka_robot_state_broadcaster/external_wrench",
-            "/servo_node/delta_twist_cmds",
-        ]),
-        "actions": (["ros2", "action", "list"], [
-            "/panda_arm_controller/follow_joint_trajectory", "/franka_gripper/gripper_action", "/move_action",
-        ]),
-        "services": (["ros2", "service", "list", "--no-daemon"], ["/compute_ik"]),
+        "nodes": (["ros2", "node", "list", "--no-daemon"], required_nodes),
+        "topics": (["ros2", "topic", "list", "--no-daemon"], required_topics),
+        "actions": (["ros2", "action", "list"], required_actions),
+        "services": (["ros2", "service", "list", "--no-daemon"], required_services),
     }
     results = {}
     for name, (cmd, required) in checks.items():
@@ -295,7 +326,7 @@ def run_preflight(proc, cfg: dict, suite: str, trial_dir: Path, env: dict, seed:
 
     for label, cmd in [
         ("joint_states_probe", ["ros2", "topic", "echo", "--once", "--no-daemon", "--field", "position", "/joint_states"]),
-        ("camera_probe", ["ros2", "topic", "echo", "--once", "--no-daemon", "--field", "width", "/agentview/color/image_raw"]),
+        ("camera_probe", ["ros2", "topic", "echo", "--once", "--no-daemon", "--field", "width", camera_probe_topic]),
     ]:
         ok = False
         for _ in range(3):
@@ -442,25 +473,26 @@ def write_commands_and_ops(trial_dir: Path, parsed: dict) -> None:
         for op in ops:
             f.write(json.dumps(op) + "\n")
 
-def write_codex_config(codex_home: Path) -> Path:
+def write_codex_config(codex_home: Path, provider: dict | None = None) -> Path:
     codex_home.mkdir(parents=True, exist_ok=True)
     cfg = codex_home / "config.toml"
-    cfg.write_text(CODEX_CONFIG)
+    cfg.write_text(codex_config(provider))
     return cfg
 
 
 def run_agent(trial_dir: Path, workspace: Path, task_language: str, max_wall_min: float,
-              env: dict, codex_home: Path) -> dict:
+              env: dict, codex_home: Path, provider: dict | None = None) -> dict:
+    p = provider or PROVIDER
     prompt = prompt_for(task_language)
     (trial_dir / "prompt.txt").write_text(prompt)
     transcript = trial_dir / "transcript.jsonl"
     stderr_path = trial_dir / "agent_stderr.log"
     cmd = [
-        "codex", "exec", "--profile", "spacetime", "--json",
+        "codex", "exec", "--profile", p["provider"], "--json",
         "--skip-git-repo-check", "--dangerously-bypass-approvals-and-sandbox",
-        "-C", str(workspace), "--model", PROVIDER["model"],
-        "-c", f'model_reasoning_effort="{PROVIDER["reasoning_effort"]}"',
-        "-c", 'model_provider="spacetime"',
+        "-C", str(workspace), "--model", p["model"],
+        "-c", f'model_reasoning_effort="{p["reasoning_effort"]}"',
+        "-c", f'model_provider="{p["provider"]}"',
         "-c", 'web_search="disabled"',
         "-c", "features.apps=false",
         "-c", "check_for_update_on_startup=false",
@@ -665,6 +697,7 @@ def write_provenance(trial_dir: Path, cfg: dict, suite: str, prompt_text: str,
             "openrua_version": "0.33.3",
             "openrua_source": "jsDelivr CDN snapshot of terminalworld/OpenRUA@main (GitHub archive transport failed)",
             "openrua_capbench_yaml_sha256": sha256_file(NATIVE / "openrua/configs/benchmarks/capbench.yaml"),
+            "native_root": str(NATIVE),
             "capx_commit": git_head(CAPX),
             "robosuite_fork_commit": git_head(CAPX / "capx/third_party/robosuite"),
             "sam3_commit": git_head(CAPX / "capx/third_party/sam3"),
@@ -682,7 +715,7 @@ def write_provenance(trial_dir: Path, cfg: dict, suite: str, prompt_text: str,
             "bridge": "direct Python 3.10 venv (/home/czx/venvs/openrua-bridge) with ROS 2 Humble rclpy + robosuite 1.5.1 fork + capx",
             "moveit_resources": "ros-humble-moveit-resources-panda-{description,moveit-config} debs unpacked without root into moveit_extract; AMENT_PREFIX_PATH overlay",
             "openrua_cli": "trimmed non-container CLI modules; official workspace template, capbench config, prompts and bridge code reused",
-            "agent": "Codex CLI 0.116.0 with custom responses provider spacetime, model gpt-6-luna, reasoning effort medium",
+            "agent": f"Codex CLI 0.116.0 with custom {provider['wire_api']} provider {provider['provider']}, model {provider['model']}, reasoning effort {provider['reasoning_effort']}",
             "api_key_in_agent_shell": "Codex 0.116 shell inherited runner env; key passed only via SPACETIME_API_KEY and all artifacts are scrubbed; native mode has no container isolation",
         },
         "versions": bridge_versions(),
@@ -722,6 +755,17 @@ def run_trial(args) -> int:
     if not secret:
         print("ERROR: SPACETIME_API_KEY is not present in the environment", file=sys.stderr)
         return 2
+    if args.visualize and not os.environ.get("DISPLAY"):
+        print("ERROR: --visualize requires DISPLAY (enable MobaXterm X11 Forwarding)", file=sys.stderr)
+        return 2
+    provider = {
+        **PROVIDER,
+        "provider": args.provider,
+        "base_url": args.base_url,
+        "wire_api": args.wire_api,
+        "model": args.model,
+        "reasoning_effort": args.reasoning_effort,
+    }
     suite = args.suite
     out_root = Path(args.out_root) if args.out_root else (ROOT / "runs")
     run_dir = out_root / args.run_id
@@ -730,7 +774,7 @@ def run_trial(args) -> int:
     workspace = trial_dir / "workspace"
     codex_home = trial_dir / "codex-home"
     codex_home.mkdir(parents=True, exist_ok=True)
-    write_codex_config(codex_home)
+    write_codex_config(codex_home, provider)
 
     cfg = compose_config(suite)
     write_config_files(trial_dir, cfg)
@@ -740,7 +784,7 @@ def run_trial(args) -> int:
     (trial_dir / "prompt.txt").write_text(prompt_text)
 
     domain = args.ros_domain or (60 + (os.getpid() % 100))
-    bridge_env, agent_env = make_envs(domain, codex_home)
+    bridge_env, agent_env = make_envs(domain, codex_home, visualize=args.visualize)
 
     started = now_iso()
     t_start = time.time()
@@ -753,10 +797,27 @@ def run_trial(args) -> int:
         proc, log_f, bridge_start_s = start_bridge(
             suite, trial_dir / "config.yaml", trial_dir, domain, bridge_env,
             record=not args.no_record, record_every=args.record_every,
+            visualize=args.visualize,
         )
         preflight_info = run_preflight(proc, cfg, suite, trial_dir, agent_env, args.seed)
+        scene_info = {}
+        if args.scene_spec:
+            spec = json.loads(Path(args.scene_spec).read_text())
+            scene_info["spec"] = str(Path(args.scene_spec).resolve())
+            scene_info["restore"] = rpc(proc, {"id": 18, "cmd": "scene_restore",
+                                               **spec}, timeout=180)
+            if not scene_info["restore"].get("ok"):
+                raise RuntimeError(f"scene restore failed: {scene_info['restore']}")
+        if args.save_scene:
+            shot = rpc(proc, {"id": 19, "cmd": "scene_snapshot"}, timeout=180)
+            target = Path(args.save_scene).resolve()
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(json.dumps(shot, ensure_ascii=False, indent=2))
+            scene_info["saved"] = str(target)
+            scene_info["sha256"] = shot.get("sha256")
         agent_info = run_agent(
             trial_dir, workspace, task_language, args.max_wall_min, agent_env, codex_home,
+            provider=provider,
         )
         success_resp = rpc(proc, {"id": 20, "cmd": "success"}, timeout=120)
         steps_resp = rpc(proc, {"id": 21, "cmd": "steps"}, timeout=60)
@@ -787,9 +848,9 @@ def run_trial(args) -> int:
         "operator_meta": {
             "operator": "agent",
             "agent": "codex",
-            "provider": PROVIDER["provider"],
-            "model": PROVIDER["model"],
-            "reasoning_effort": PROVIDER["reasoning_effort"],
+            "provider": provider["provider"],
+            "model": provider["model"],
+            "reasoning_effort": provider["reasoning_effort"],
             "num_turns": num_turns,
             "turn_completed": parsed.get("turn_completed", 0),
             "num_commands": len(parsed.get("commands", [])),
@@ -812,9 +873,12 @@ def run_trial(args) -> int:
         "wall_seconds": round(wall_total, 3),
         "max_wall_min": args.max_wall_min,
         "record_every": None if args.no_record else args.record_every,
+        "visualize": bool(args.visualize),
+        "scene": scene_info,
+        "mujoco_gl": bridge_env.get("MUJOCO_GL"),
         "logs": ["transcript.jsonl", "rollout.jsonl", "commands.sh", "ops.jsonl", "preflight.log", "bridge.log", "moveit.log"],
     }
-    write_provenance(trial_dir, cfg, suite, prompt_text, ws_hash, PROVIDER, extra)
+    write_provenance(trial_dir, cfg, suite, prompt_text, ws_hash, provider, extra)
     write_summary(trial_dir, result, {})
     scrub_tree(trial_dir, secret)
     scrub_tree(run_dir, secret)
@@ -832,6 +896,17 @@ def run_replay(args) -> int:
     if not (source_trial / "commands.sh").is_file():
         print(f"ERROR: {source_trial}/commands.sh not found", file=sys.stderr)
         return 2
+    if args.visualize and not os.environ.get("DISPLAY"):
+        print("ERROR: --visualize requires DISPLAY (enable MobaXterm X11 Forwarding)", file=sys.stderr)
+        return 2
+    provider = {
+        **PROVIDER,
+        "provider": args.provider,
+        "base_url": args.base_url,
+        "wire_api": args.wire_api,
+        "model": args.model,
+        "reasoning_effort": args.reasoning_effort,
+    }
     suite = args.suite
     out_root = Path(args.out_root) if args.out_root else (ROOT / "runs")
     run_dir = out_root / args.run_id
@@ -851,7 +926,7 @@ def run_replay(args) -> int:
     }, ensure_ascii=False, indent=2))
 
     domain = args.ros_domain or (160 + (os.getpid() % 50))
-    bridge_env, agent_env = make_envs(domain, None)
+    bridge_env, agent_env = make_envs(domain, None, visualize=args.visualize)
     agent_env.pop("SPACETIME_API_KEY", None)
 
     started = now_iso()
@@ -864,6 +939,7 @@ def run_replay(args) -> int:
         proc, log_f, bridge_start_s = start_bridge(
             suite, trial_dir / "config.yaml", trial_dir, domain, bridge_env,
             record=not args.no_record, record_every=args.record_every,
+            visualize=args.visualize,
         )
         preflight_info = run_preflight(proc, cfg, suite, trial_dir, agent_env, 0)
         shell = LocalShell(workspace, agent_env)
@@ -922,8 +998,10 @@ def run_replay(args) -> int:
         "finished_at": now_iso(), "wall_seconds": round(wall_total, 3),
         "label": "replay", "source_trial": str(source_trial),
         "record_every": None if args.no_record else args.record_every,
+        "visualize": bool(args.visualize),
+        "mujoco_gl": bridge_env.get("MUJOCO_GL"),
     }
-    write_provenance(trial_dir, cfg, suite, prompt_text, ws_hash, PROVIDER, extra)
+    write_provenance(trial_dir, cfg, suite, prompt_text, ws_hash, provider, extra)
     write_summary(trial_dir, result, {})
     scrub_tree(trial_dir, secret)
     scrub_tree(run_dir, secret)
@@ -935,7 +1013,10 @@ def run_replay(args) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--suite", required=True, choices=["capbench_lift", "capbench_stack", "capbench_nut"])
+    ap.add_argument("--suite", required=True, choices=[
+        "capbench_lift", "capbench_stack", "capbench_nut", "capbench_restack",
+        "capbench_wipe", "capbench_twoarm_lift", "capbench_handover",
+    ])
     ap.add_argument("--run-id", required=True)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--max-wall-min", type=float, default=10.0)
@@ -945,7 +1026,23 @@ def main() -> int:
     ap.add_argument("--out-root", default=None)
     ap.add_argument("--replay-from", default=None)
     ap.add_argument("--op-timeout", type=float, default=120.0)
+    ap.add_argument("--provider", default=PROVIDER["provider"])
+    ap.add_argument("--base-url", default=PROVIDER["base_url"])
+    ap.add_argument("--wire-api", default=PROVIDER["wire_api"])
+    ap.add_argument("--model", default=PROVIDER["model"])
+    ap.add_argument("--reasoning-effort", default=PROVIDER["reasoning_effort"])
+    ap.add_argument("--native-root", default=None,
+                    help="override native_openrua package root for A/B isolation")
+    ap.add_argument("--scene-spec", default=None,
+                    help="evaluator-only scene snapshot JSON to restore before the agent starts")
+    ap.add_argument("--save-scene", default=None,
+                    help="save evaluator-only scene snapshot JSON after preflight reset")
+    ap.add_argument("--visualize", action="store_true",
+                    help="open a real MuJoCo window on $DISPLAY and sync it after each sim step")
     args = ap.parse_args()
+    global NATIVE
+    if args.native_root:
+        NATIVE = Path(args.native_root).resolve()
     if args.replay_from:
         return run_replay(args)
     return run_trial(args)

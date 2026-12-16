@@ -5,6 +5,22 @@ Ways to move, coarse to fine, keyed by actuator `kind` in `machine.yaml`
 entries; check what THIS machine has). Every section: what → port →
 CLI → rclpy → tool → notes.
 
+## Required task-motion entry point
+
+For a task action, start with a public-sensor observation and write an
+agent-owned `plan.json`. Execute it with:
+
+```bash
+python3 tools/action/guarded_move.py plan.json
+```
+
+Do not begin the task with `ik_move.py`, `fjt_send.py`, shell background
+clients, or a raw gripper action. Those commands are diagnostic/recovery
+interfaces. The guarded tool is the only path that produces an auditable
+IK/FJT/FK receipt, applies the chosen guards, stops after failure, and saves
+checkpoint images. Continue or retry only after reading
+`guarded_move_receipts/receipt.jsonl`.
+
 ## A. Joint trajectory (kind `joint_trajectory` (the workhorse))
 
 - **What**: track a joint-space trajectory; the primary way to move.
@@ -132,3 +148,35 @@ CLI → rclpy → tool → notes.
   happened from `/joint_states`.
 - This machine's own planner observations are under `notes.planning`
   in machine.yaml.
+
+
+## F. Trusted motion path (guarded client)
+
+REQUIRED for task motion: use `tools/lib/robot_client.py` and
+`tools/action/guarded_move.py` instead of raw one-shot calls:
+
+```
+python3 tools/action/guarded_move.py plan.json
+```
+
+The agent writes `plan.json` from live RGB-D, TF, joint state and any published wrench;
+it chooses targets, seeds, tolerances, guards and checkpoint cameras.
+The tool runs all ROS clients in one process, tries multiple IK seeds,
+checks the published hand TF after motion, moves in small steps, and
+applies agent-chosen force/position guards. A failed IK, unfinished
+trajectory, FK miss or guard violation stops the sequence and marks the
+reason in `guarded_move_receipts/receipt.jsonl`; release steps are blocked
+unless the previous motion completed. `DONE`/`GUARD_ABORT` describe tool
+stages only, never task success.
+
+## G. Gripper feedback is one signal, not proof
+
+Do not treat the raw `GripperCommand` result's `position` as measured
+finger width. `tools/action/gripper_cmd.py` prints the commanded per-finger
+position, the action result and, from `/joint_states`, the measured
+per-finger position and `gap_m`. A closed width only shows the fingers
+stopped; the object may still be absent or may slip later. Re-grasp checks
+must combine width with wrist/agentview frames and, when available,
+wrench and TF motion.
+
+IK/FK convention: pass the target pose in `planning.planning_frame`. `guarded_move.py` sends `ik_link_name = machine.frames.hand` and an empty `frame_id` to `/compute_ik`, matching `ik_move.py`; the FK check compares the published world→hand TF for that same link. Do not mix a `panda_link8`-origin IK target with a `panda_hand`-origin TF target: they differ by a fixed rotation and produce a ~0.785 rad spurious orientation error.
