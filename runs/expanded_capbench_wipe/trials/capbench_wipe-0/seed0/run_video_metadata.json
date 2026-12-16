@@ -1,0 +1,21 @@
+{
+  "video_type": "live_run_recording (composed from saved frames + rollout logs; no rerun)",
+  "task": "capbench_wipe",
+  "model": "gpt-6-luna",
+  "provider": "spacetime",
+  "reasoning_effort": "medium",
+  "result": "success",
+  "success": true,
+  "success_locked_step": 1847,
+  "steps_total": 2240,
+  "wall_seconds": 870.205,
+  "OpenRUA_turns": 62,
+  "shell_commands": 23,
+  "fps": 8,
+  "video_frames": 577,
+  "video_seconds": 72.125,
+  "camera_frames": 561,
+  "command_timeline": 25,
+  "source_trial": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/runs/expanded_capbench_wipe/trials/capbench_wipe-0/seed0",
+  "video": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/runs/expanded_capbench_wipe/trials/capbench_wipe-0/seed0/run_video.mp4"
+}

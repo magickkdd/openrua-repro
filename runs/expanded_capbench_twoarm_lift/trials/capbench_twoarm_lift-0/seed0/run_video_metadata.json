@@ -1,0 +1,21 @@
+{
+  "video_type": "live_run_recording (composed from saved frames + rollout logs; no rerun)",
+  "task": "capbench_twoarm_lift",
+  "model": "gpt-6-luna",
+  "provider": "spacetime",
+  "reasoning_effort": "medium",
+  "result": "failure",
+  "success": false,
+  "success_locked_step": "-",
+  "steps_total": 1706,
+  "wall_seconds": 1973.092,
+  "OpenRUA_turns": 104,
+  "shell_commands": 27,
+  "fps": 8,
+  "video_frames": 443,
+  "video_seconds": 55.375,
+  "camera_frames": 427,
+  "command_timeline": 28,
+  "source_trial": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/runs/expanded_capbench_twoarm_lift/trials/capbench_twoarm_lift-0/seed0",
+  "video": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/runs/expanded_capbench_twoarm_lift/trials/capbench_twoarm_lift-0/seed0/run_video.mp4"
+}

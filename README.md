@@ -1,6 +1,6 @@
 # OpenRUA CaP-Bench Native Reproduction (`openrua-repro`)
 
-Native (no-Docker) reproduction of the OpenRUA zero-abstraction **workspace-as-harness** method on three CaP-Bench tasks: **Lift**, **Stack**, and **Nut** - one formal run per task.
+Native (no-Docker) reproduction of the OpenRUA zero-abstraction **workspace-as-harness** method on seven CaP-Bench tasks: **Lift**, **Stack**, **Nut** (quick round, reused) plus **Restack**, **Wipe**, **Two-arm Lift**, **Handover** (expanded round) - one formal run per task, seed 0.
 
 - Paper: [arXiv:2610.02459](https://arxiv.org/abs/2610.02459)
 - Official repository: [terminalworld/OpenRUA](https://github.com/terminalworld/OpenRUA) (v0.33.3; upstream main commit `429a0ea029973a9ee91b92a76b669a70ee3ff42d` queried 2026-12-16; `capbench.yaml` sha256 `0bdc1a8c4da6295abe3ca15568c9f626a57bc711d0953b5f5d74291df9b00d0e`)
@@ -20,32 +20,48 @@ Native (no-Docker) reproduction of the OpenRUA zero-abstraction **workspace-as-h
 | Lift | [result.json](runs/official_lift/trials/capbench_lift-0/seed0/result.json) | https://huggingface.co/datasets/A2bao/openrua-repro-artifacts/tree/main/runs/official_lift |
 | Stack | [result.json](runs/official_stack/trials/capbench_stack-0/seed0/result.json) | https://huggingface.co/datasets/A2bao/openrua-repro-artifacts/tree/main/runs/official_stack |
 | Nut | [result.json](runs/official_nut/trials/capbench_nut-0/seed0/result.json) | https://huggingface.co/datasets/A2bao/openrua-repro-artifacts/tree/main/runs/official_nut |
+| Restack | [result.json](runs/expanded_capbench_restack/trials/capbench_restack-0/seed0/result.json) | https://huggingface.co/datasets/A2bao/openrua-repro-artifacts/tree/main/runs/expanded_capbench_restack |
+| Wipe | [result.json](runs/expanded_capbench_wipe/trials/capbench_wipe-0/seed0/result.json) | https://huggingface.co/datasets/A2bao/openrua-repro-artifacts/tree/main/runs/expanded_capbench_wipe |
+| Two-arm Lift | [result.json](runs/expanded_capbench_twoarm_lift/trials/capbench_twoarm_lift-0/seed0/result.json) | https://huggingface.co/datasets/A2bao/openrua-repro-artifacts/tree/main/runs/expanded_capbench_twoarm_lift |
+| Handover | [result.json](runs/expanded_capbench_handover/trials/capbench_handover-0/seed0/result.json) | https://huggingface.co/datasets/A2bao/openrua-repro-artifacts/tree/main/runs/expanded_capbench_handover |
 
 ## Results (formal runs, one per task)
+
+The three quick-version runs (`runs/official_*`) were reused as-is; the four expanded runs (`runs/expanded_*`) were added afterwards without rerunning the old ones. All seven use seed 0, `gpt-6-luna` via the `spacetime` Responses endpoint (`medium`), the same harness and `--max-wall-min 40` / `--record-every 4`.
 
 | Task | Success | Locked step | Total steps | Wall (s) | OpenRUA turns | Shell commands | Total tokens |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | `capbench_lift` | **True** | 410 | 500 | 880.24 | 84 | 23 | 1160880 |
 | `capbench_stack` | **True** | 373 | 437 | 592.052 | 38 | 13 | 396397 |
 | `capbench_nut` | **False** | - | 850 | 852.247 | 52 | 24 | 633806 |
+| `capbench_restack` | **False** | - | 2690 | 1981.547 | 131 | 33 | 2337674 |
+| `capbench_wipe` | **True** | 1847 | 2240 | 870.205 | 62 | 23 | 887724 |
+| `capbench_twoarm_lift` | **False** | - | 1706 | 1973.092 | 104 | 27 | 1968950 |
+| `capbench_handover` | **False** | - | 20 | 2409.631 | 99 | 33 | 2137372 |
+| **Total (7 runs)** | **3/7** | - | 8443 | 9559.0 | 570 | 176 | 9522803 |
 
-- **2/3 formal runs succeeded.** `capbench_lift` and `capbench_stack` succeeded; `capbench_nut` failed (`success=false`, `success_at=None`) although the executing agent's final message claimed completion. Evaluation uses the environment's original `_check_success()`.
-- **Nut failure**: exact peg xy `(0.228, 0.098)` returned `/compute_ik error_code=-31` (no solution) at z=1.08/1.15/1.20/1.30; the agent released at `(0.220, 0.100, 0.995)` (vs estimated peg top `(0.228, 0.098, 0.95)`), so the `on_peg` + end-effector-retreat predicate never latched. Exact final nut pose is `待核对` in the full report.
-- **Turn-count note**: OpenRUA `turns` is the count of rollout `token_count` events (OpenRUA `codex.py:read_final` unit). Codex top-level `turn.completed`=1; rollout function calls are 41/18/25 and shell commands are 23/13/24 for Lift/Stack/Nut.
-- **Replays**: `commands.sh` shadows of successful Lift and Stack were recorded (`runs/replay_lift`, `runs/replay_stack`), both `success=false` because CaP-Bench's robosuite placement sampler is unseeded per `capbench.yaml`. Stack replay demo: [demo_replay.mp4](runs/replay_stack/trials/capbench_stack-0/seed0/demo_replay.mp4) (labeled **REPLAY**).
+- **3/7 runs succeeded** (`lift`, `stack`, `wipe`); `nut`, `restack`, `twoarm_lift`, `handover` failed under each environment's original `_check_success()`.
+- Success rate 3/7 = 42.9%, Wilson 95% CI 15.8%-75.0% (n=1 per task, so the interval is wide and not an estimate for the full benchmark).
+- Episode wall time min 592.1 s / median 880.2 s / max 2409.6 s; per-turn model-request latency median 24.9 s; total tokens 9,522,803.
+- Expanded-round failures: `restack` made four separate release attempts that never stacked the red cube on the green one; `twoarm_lift` lost the pot during synchronized lifting and hit the 40-minute agent budget with the grippers closed empty; `handover` spent the whole 40-minute budget on perception/servo setup, reached only 20 simulation steps and never completed a handover (`termination=wall_clock`).
+- Machine-readable tables: [expanded_eval/summary.md](expanded_eval/summary.md), [expanded_eval/episodes.csv](expanded_eval/episodes.csv), [expanded_eval/task_summary.csv](expanded_eval/task_summary.csv), [expanded_eval/task_summary.json](expanded_eval/task_summary.json), [expanded_eval/turn_metrics.csv](expanded_eval/turn_metrics.csv). Simulator execution time is estimated as `steps_total x 0.05 s`; per-turn simulator time is marked `不可得`.
 
 ## Behavior Review (独立会话复评)
 
-Two fresh independent Responses sessions per task (pass 1 and pass 2), same model `gpt-6-luna`, no main-agent context or self-summary. Videos were reviewed with fixed 1-second interval frames plus before/after/post-action keyframes (34/19/45 unique frames; 9/5/12 contact sheets); pass 2 independently rechecked every count against frame evidence (0 rejected, 0 uncertain).
+Two fresh independent Responses sessions per newly recorded video (pass 1 and pass 2, `gpt-6-luna` / `medium`, no main-agent context or self-summary). The three quick-round counts are reused unchanged from `review/behavior_review.json`; the four expanded videos were reviewed with fixed 1-second frames plus before/after keyframes of every command (136 / 94 / 104 / 6 frames).
 
 | Task | empty_grasp | drop_or_slip | placement_or_insertion_failure | free_arm_irrelevant_motion | unplanned_handover | collision_or_unintended_contact | other_visible_failure | Total | uncertain |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `capbench_lift` | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
 | `capbench_stack` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `capbench_nut` | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 2 | 0 |
-| **Total (3 videos)** | **1** | **1** | **1** | **0** | **0** | **0** | **0** | **3** | **0** |
+| `capbench_restack` | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 4 | 0 |
+| `capbench_wipe` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `capbench_twoarm_lift` | 0 | 1 | 0 | 0 | 0 | 1 | 0 | 2 | 0 |
+| `capbench_handover` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| **Total (7 videos)** | **1** | **2** | **5** | **0** | **0** | **1** | **0** | **9** | **0** |
 
-Scope: actual counts for these three recorded videos only; no extrapolation to the full benchmark and no paper cross-configuration percentages.
+Full report with per-event timestamps and evidence frames: [expanded_eval/review/behavior_review.md](expanded_eval/review/behavior_review.md) / [expanded_eval/review/behavior_review.json](expanded_eval/review/behavior_review.json). Scope: actual counts for these seven recorded videos only; no extrapolation to the full benchmark and no paper cross-configuration percentages.
 
 ## Environment and Versions
 
@@ -80,6 +96,7 @@ patches/                       # minimal patches + source restoration notes
 native_openrua/                # modified OpenRUA 0.33.3 runtime package used natively
 runs/                          # selected configs/results/commands/videos for official and replay runs
 review/                        # behavior_review.md/json, pass1/pass2 outputs
+expanded_eval/                 # 7-run summary tables and expanded behavior review
 ```
 
 Full trajectories, transcripts, rollout logs, camera frames, workspaces, complete logs, contact sheets and behavior-review evidence frames are in the Hugging Face dataset: **https://huggingface.co/datasets/A2bao/openrua-repro-artifacts** (private; mirror: https://hf-mirror.com/datasets/A2bao/openrua-repro-artifacts).
@@ -91,9 +108,12 @@ Full trajectories, transcripts, rollout logs, camera frames, workspaces, complet
 | Lift | [run_video.mp4](runs/official_lift/trials/capbench_lift-0/seed0/run_video.mp4) | [result.json](runs/official_lift/trials/capbench_lift-0/seed0/result.json) | [runs/official_lift](https://huggingface.co/datasets/A2bao/openrua-repro-artifacts/tree/main/runs/official_lift) |
 | Stack | [run_video.mp4](runs/official_stack/trials/capbench_stack-0/seed0/run_video.mp4) | [result.json](runs/official_stack/trials/capbench_stack-0/seed0/result.json) | [runs/official_stack](https://huggingface.co/datasets/A2bao/openrua-repro-artifacts/tree/main/runs/official_stack) |
 | Nut | [run_video.mp4](runs/official_nut/trials/capbench_nut-0/seed0/run_video.mp4) | [result.json](runs/official_nut/trials/capbench_nut-0/seed0/result.json) | [runs/official_nut](https://huggingface.co/datasets/A2bao/openrua-repro-artifacts/tree/main/runs/official_nut) |
+| Restack | [run_video.mp4](runs/expanded_capbench_restack/trials/capbench_restack-0/seed0/run_video.mp4) | [result.json](runs/expanded_capbench_restack/trials/capbench_restack-0/seed0/result.json) | [runs/expanded_capbench_restack](https://huggingface.co/datasets/A2bao/openrua-repro-artifacts/tree/main/runs/expanded_capbench_restack) |
+| Wipe | [run_video.mp4](runs/expanded_capbench_wipe/trials/capbench_wipe-0/seed0/run_video.mp4) | [result.json](runs/expanded_capbench_wipe/trials/capbench_wipe-0/seed0/result.json) | [runs/expanded_capbench_wipe](https://huggingface.co/datasets/A2bao/openrua-repro-artifacts/tree/main/runs/expanded_capbench_wipe) |
+| Two-arm Lift | [run_video.mp4](runs/expanded_capbench_twoarm_lift/trials/capbench_twoarm_lift-0/seed0/run_video.mp4) | [result.json](runs/expanded_capbench_twoarm_lift/trials/capbench_twoarm_lift-0/seed0/result.json) | [runs/expanded_capbench_twoarm_lift](https://huggingface.co/datasets/A2bao/openrua-repro-artifacts/tree/main/runs/expanded_capbench_twoarm_lift) |
+| Handover | [run_video.mp4](runs/expanded_capbench_handover/trials/capbench_handover-0/seed0/run_video.mp4) | [result.json](runs/expanded_capbench_handover/trials/capbench_handover-0/seed0/result.json) | [runs/expanded_capbench_handover](https://huggingface.co/datasets/A2bao/openrua-repro-artifacts/tree/main/runs/expanded_capbench_handover) |
 
-Replay demo (labeled REPLAY, `success=false`): [demo_replay.mp4](runs/replay_stack/trials/capbench_stack-0/seed0/demo_replay.mp4).
-Behavior review: [behavior_review.md](review/behavior_review.md) and [behavior_review.json](review/behavior_review.json); full evidence frames/contact sheets are under `review/inputs/` in the HF dataset.
+Expanded review inputs (frames, contact sheets, decision logs) and the pass1/pass2 raw responses live in the HF dataset under `expanded_eval/`. All videos are composed from saved live-run frames plus rollout timestamps (no rerun); the handover run recorded only 6 samples before hitting the wall-clock cap.
 
 ## Reproduction Steps
 
@@ -108,10 +128,24 @@ export SPACETIME_API_KEY
 /home/czx/venvs/spar-l0/bin/python native_runner.py --suite capbench_stack --run-id official_stack --seed 0 --max-wall-min 40
 /home/czx/venvs/spar-l0/bin/python native_runner.py --suite capbench_nut   --run-id official_nut   --seed 0 --max-wall-min 40
 ```
+Expanded round (new tasks only; old runs above are not repeated):
+```bash
+/home/czx/venvs/spar-l0/bin/python native_runner.py --suite capbench_restack      --run-id expanded_capbench_restack      --seed 0 --max-wall-min 40 --record-every 4
+/home/czx/venvs/spar-l0/bin/python native_runner.py --suite capbench_wipe         --run-id expanded_capbench_wipe         --seed 0 --max-wall-min 40 --record-every 4
+/home/czx/venvs/spar-l0/bin/python native_runner.py --suite capbench_twoarm_lift  --run-id expanded_capbench_twoarm_lift  --seed 0 --max-wall-min 40 --record-every 4
+/home/czx/venvs/spar-l0/bin/python native_runner.py --suite capbench_handover     --run-id expanded_capbench_handover     --seed 0 --max-wall-min 40 --record-every 4
+```
 4. **Compose run videos** from saved frames + rollout timestamps (no rerun):
 ```bash
 /usr/bin/python3.10 compose_run_video.py --trial-dir runs/official_lift/trials/capbench_lift-0/seed0 --fps 8
 /usr/bin/python3.10 compose_run_video.py --trial-dir runs/official_stack/trials/capbench_stack-0/seed0 --fps 8
 /usr/bin/python3.10 compose_run_video.py --trial-dir runs/official_nut/trials/capbench_nut-0/seed0 --fps 8
 ```
-5. **Behavior review**: pass1/pass2 outputs and evaluation inputs are under `review/` (full frames/sheets in the HF dataset); `run_review_api.py` runs independent Responses-API sessions with `gpt-6-luna` at `medium` effort.
+5. **Behavior review**: pass1/pass2 outputs and evaluation inputs are under `review/` (full frames/sheets in the HF dataset); `run_review_api.py` runs independent Responses-API sessions with `gpt-6-luna` at `medium` effort. For the expanded round:
+```bash
+/usr/bin/python3.10 compose_run_video.py --trial-dir runs/expanded_capbench_restack/trials/capbench_restack-0/seed0 --fps 8
+/usr/bin/python3.10 prepare_review_inputs_expanded.py --trial-dir runs/expanded_capbench_restack/trials/capbench_restack-0/seed0 --task capbench_restack --fps 8
+/home/czx/venvs/spar-l0/bin/python run_review_api.py --task capbench_restack --pass 1 --input-root expanded_eval/review_inputs --out-root expanded_eval/review
+/home/czx/venvs/spar-l0/bin/python run_review_api.py --task capbench_restack --pass 2 --input-root expanded_eval/review_inputs --out-root expanded_eval/review
+/home/czx/venvs/spar-l0/bin/python build_expanded_review.py && /home/czx/venvs/spar-l0/bin/python build_expanded_eval.py
+```
