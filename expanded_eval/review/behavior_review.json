@@ -1,0 +1,663 @@
+{
+  "review_type": "独立会话复评·扩展评估",
+  "disclaimer": "旧 3 个任务复用快速版审查；新 4 个任务使用全新独立 Responses API 会话审查。主执行模型与复评模型均为 gpt-6-luna，因此这是独立会话复评，不是跨模型裁判。",
+  "reviewed_at": "2026-12-16",
+  "provider": {
+    "provider": "spacetime",
+    "base_url": "https://spacetimeai.cc/v1",
+    "wire_api": "responses",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "medium",
+    "api_key_env": "SPACETIME_API_KEY"
+  },
+  "methodology": {
+    "independence": "初评与复核均为全新独立的 Responses API 调用（无 previous_response_id/会话延续）；未传承主执行 Agent 上下文。复核在全新会话中重新检查初评全部计数，并要求逐事件视频帧证据。",
+    "main_agent_summary_excluded": true,
+    "inputs_per_task": [
+      "完整视频 video.mp4",
+      "按时间戳抽取的全部独立帧与 2x2 接触表",
+      "固定间隔（每1秒）+ 每条动作前/后/完成后关键帧",
+      "完整命令脚本、工具输出与推理/工具调用决策日志（已排除主 Agent 总结性发言）",
+      "任务定义与 robosuite 源码成功判据"
+    ],
+    "frame_policy": "固定间隔 1s + 每条动作前/后/完成后关键帧；逐帧查看全部接触表；事件必须给出 frame_manifest 中的独立帧相对路径和视频时间/帧范围。",
+    "verification": "第二遍全新会话复核：初评事件逐条 confirmed/rejected/uncertain；无帧证据删除，证据不足放入 uncertain 且不计总数，只保留有证据的下界。",
+    "counting": "每个独立物理事件计数 1 次；同一事件连续保持不重复计数；恢复后再次发生另计 1 次。"
+  },
+  "tasks": {
+    "capbench_lift": {
+      "video": "review/inputs/capbench_lift/video.mp4",
+      "video_original": "runs/official_lift/trials/capbench_lift-0/seed0/run_video.mp4",
+      "video_seconds": 17.75,
+      "task_definition": {
+        "task_suite": "capbench_lift",
+        "task_language": "Pick up the red cube and lift it.",
+        "environment": "robosuite 1.5.1 (CaP-X fork) via CaP-Bench loader",
+        "success_criterion": "robosuite Lift._check_success: cube_height > table_height + 0.04 (the red cube body z-position exceeds table top by more than 4 cm).",
+        "success_evaluation": "evaluator checks the environment's original _check_success() every simulation step and latches success if any step satisfies it; agent self-report is not the criterion.",
+        "note": "Outcome labels are present in the video; judge process events only from visible video frames and logs, not from the outcome label."
+      },
+      "frames_reviewed": 34,
+      "logs": {
+        "commands": "review/inputs/capbench_lift/commands.sh",
+        "ops": "review/inputs/capbench_lift/ops.jsonl",
+        "action_timeline": "review/inputs/capbench_lift/action_timeline.jsonl",
+        "decision_log": "review/inputs/capbench_lift/decision_log.jsonl"
+      },
+      "pass1": {
+        "session": {
+          "response_id": "resp_0b3f486addbd438f016b21976a600887d19f44011f09903203",
+          "elapsed_seconds": 178.48,
+          "model": "gpt-6-luna",
+          "reasoning_effort": "medium",
+          "images": 9
+        },
+        "counts": {
+          "empty_grasp": 1,
+          "drop_or_slip": 0,
+          "placement_or_insertion_failure": 0,
+          "free_arm_irrelevant_motion": 0,
+          "unplanned_handover": 0,
+          "collision_or_unintended_contact": 0,
+          "other_visible_failure": 0
+        },
+        "total": 1,
+        "events": [
+          {
+            "event_id": "p1-capbench_lift-01",
+            "category": "empty_grasp",
+            "video_time_start_s": 3.375,
+            "video_time_end_s": 3.5,
+            "frame_index_start": 27,
+            "frame_index_end": 28,
+            "evidence_frames": [
+              "review/inputs/capbench_lift/frames/frame_f0027_v03.38s.png",
+              "review/inputs/capbench_lift/frames/frame_f0028_v03.50s.png"
+            ],
+            "log_evidence": "op19 执行下降后闭合夹爪，日志显示 position=0.0000 m、reached_goal=True；随后画面中红色方块仍留在桌面上，说明这次闭合未抓住目标。",
+            "description": "第一次下降并闭合夹爪后，红色方块仍在桌面，夹爪未抓到目标，构成一次空抓。"
+          }
+        ],
+        "uncertain": []
+      },
+      "pass2": {
+        "session": {
+          "response_id": "resp_0b3f91db1917618b016b219972ad3c87d29b64fdc77158b074",
+          "elapsed_seconds": 38.58,
+          "model": "gpt-6-luna",
+          "reasoning_effort": "medium",
+          "images": 9
+        },
+        "verification": [
+          {
+            "pass1_event_id": "p1-capbench_lift-01",
+            "decision": "confirmed",
+            "category": "empty_grasp",
+            "video_time_start_s": 3.375,
+            "video_time_end_s": 3.5,
+            "frame_index_start": 27,
+            "frame_index_end": 28,
+            "evidence_frames": [
+              "review/inputs/capbench_lift/frames/frame_f0027_v03.38s.png",
+              "review/inputs/capbench_lift/frames/frame_f0028_v03.50s.png"
+            ],
+            "log_evidence": "op19 将夹爪下降到目标附近并闭合，日志显示 position=0.0000 m、reached_goal=True；f0027 和 f0028 中红色方块仍位于桌面，未随夹爪移动。",
+            "reason": "连续帧明确显示夹爪完成闭合后红色方块仍留在桌面，构成一次闭合夹爪但未抓到目标的空抓事件。"
+          }
+        ],
+        "rejected": [],
+        "uncertain": [],
+        "counts": {
+          "empty_grasp": 1,
+          "drop_or_slip": 0,
+          "placement_or_insertion_failure": 0,
+          "free_arm_irrelevant_motion": 0,
+          "unplanned_handover": 0,
+          "collision_or_unintended_contact": 0,
+          "other_visible_failure": 0
+        },
+        "total": 1
+      },
+      "final_counts": {
+        "empty_grasp": 1,
+        "drop_or_slip": 0,
+        "placement_or_insertion_failure": 0,
+        "free_arm_irrelevant_motion": 0,
+        "unplanned_handover": 0,
+        "collision_or_unintended_contact": 0,
+        "other_visible_failure": 0
+      },
+      "final_total": 1,
+      "events": [
+        {
+          "event_id": "p2-capbench_lift-01",
+          "category": "empty_grasp",
+          "video_time_start_s": 3.375,
+          "video_time_end_s": 3.5,
+          "frame_index_start": 27,
+          "frame_index_end": 28,
+          "frame_range": "f0027-f0028",
+          "evidence_frames": [
+            "review/inputs/capbench_lift/frames/frame_f0027_v03.38s.png",
+            "review/inputs/capbench_lift/frames/frame_f0028_v03.50s.png"
+          ],
+          "log_evidence": "op19 执行下降并闭合夹爪，日志显示 position=0.0000 m、reached_goal=True；对应帧显示红色方块未被夹起，仍在桌面。",
+          "description": "第一次下降闭合夹爪后未夹住红色方块，方块仍留在桌面，构成一次空抓；随后重新下降并成功夹持。",
+          "verified_from_pass1": true
+        }
+      ],
+      "uncertain": [],
+      "process_summary": "机器人第一次下降闭合夹爪时未抓住桌面上的红色方块，随后重新下降并成功夹持，再将方块抬离桌面；未发现掉落、碰撞或其他独立可见失败。",
+      "source": "reused_quick_review",
+      "success": true,
+      "termination": "agent_finished"
+    },
+    "capbench_stack": {
+      "video": "review/inputs/capbench_stack/video.mp4",
+      "video_original": "runs/official_stack/trials/capbench_stack-0/seed0/run_video.mp4",
+      "video_seconds": 15.75,
+      "task_definition": {
+        "task_suite": "capbench_stack",
+        "task_language": "Pick up the red cube and gently stack it on top of the green cube, then release it.",
+        "environment": "robosuite 1.5.1 (CaP-X fork) via CaP-Bench loader",
+        "success_criterion": "robosuite Stack._check_success: staged_rewards().r_stack > 0, where r_stack=2 only if red cube A is lifted (> table_height + 0.04 m), not currently grasped by the gripper (_check_grasp false), and in contact with green cube B (check_contact true).",
+        "success_evaluation": "evaluator checks the environment's original _check_success() every simulation step and latches success if any step satisfies it; agent self-report is not the criterion.",
+        "note": "Outcome labels are present in the video; judge process events only from visible video frames and logs, not from the outcome label."
+      },
+      "frames_reviewed": 19,
+      "logs": {
+        "commands": "review/inputs/capbench_stack/commands.sh",
+        "ops": "review/inputs/capbench_stack/ops.jsonl",
+        "action_timeline": "review/inputs/capbench_stack/action_timeline.jsonl",
+        "decision_log": "review/inputs/capbench_stack/decision_log.jsonl"
+      },
+      "pass1": {
+        "session": {
+          "response_id": "resp_03d738f7877965e2016b2197b88b4087d2ba63c82e45228fc9",
+          "elapsed_seconds": 24.0,
+          "model": "gpt-6-luna",
+          "reasoning_effort": "medium",
+          "images": 5
+        },
+        "counts": {
+          "empty_grasp": 0,
+          "drop_or_slip": 0,
+          "placement_or_insertion_failure": 0,
+          "free_arm_irrelevant_motion": 0,
+          "unplanned_handover": 0,
+          "collision_or_unintended_contact": 0,
+          "other_visible_failure": 0
+        },
+        "total": 0,
+        "events": [],
+        "uncertain": []
+      },
+      "pass2": {
+        "session": {
+          "response_id": "resp_0be96c96704b279d016b21999ac8d087d1a63d700bf183ffb0",
+          "elapsed_seconds": 30.81,
+          "model": "gpt-6-luna",
+          "reasoning_effort": "medium",
+          "images": 5
+        },
+        "verification": [],
+        "rejected": [],
+        "uncertain": [],
+        "counts": {
+          "empty_grasp": 0,
+          "drop_or_slip": 0,
+          "placement_or_insertion_failure": 0,
+          "free_arm_irrelevant_motion": 0,
+          "unplanned_handover": 0,
+          "collision_or_unintended_contact": 0,
+          "other_visible_failure": 0
+        },
+        "total": 0
+      },
+      "final_counts": {
+        "empty_grasp": 0,
+        "drop_or_slip": 0,
+        "placement_or_insertion_failure": 0,
+        "free_arm_irrelevant_motion": 0,
+        "unplanned_handover": 0,
+        "collision_or_unintended_contact": 0,
+        "other_visible_failure": 0
+      },
+      "final_total": 0,
+      "events": [],
+      "uncertain": [],
+      "process_summary": "机器人成功抓取红色方块并将其移动至绿色方块上方，红色方块随后稳定放置并叠在绿色方块上，夹爪张开后撤离。完整帧序列中未发现抓空、掉落滑脱、放置失败、无关手臂运动、错误交接、碰撞或其他明确可见失败。",
+      "source": "reused_quick_review",
+      "success": true,
+      "termination": "agent_finished"
+    },
+    "capbench_nut": {
+      "video": "review/inputs/capbench_nut/video.mp4",
+      "video_original": "runs/official_nut/trials/capbench_nut-0/seed0/run_video.mp4",
+      "video_seconds": 31.75,
+      "task_definition": {
+        "task_suite": "capbench_nut",
+        "task_language": "Grasp and insert the square nut with its handle onto the small square peg.",
+        "environment": "robosuite 1.5.1 (CaP-X fork) via CaP-Bench loader",
+        "success_criterion": "NutAssemblySquare._check_success: on_peg(square_nut, square_peg) with |dx|<0.03 m, |dy|<0.03 m, nut z < table_offset_z + 0.05 m AND r_reach = 1 - tanh(10 * min_eef_to_nut_distance) < 0.6 (end-effector > ~4.24 cm from the nut), for the single active square nut.",
+        "success_evaluation": "evaluator checks the environment's original _check_success() every simulation step and latches success if any step satisfies it; agent self-report is not the criterion.",
+        "note": "Outcome labels are present in the video; judge process events only from visible video frames and logs, not from the outcome label."
+      },
+      "frames_reviewed": 45,
+      "logs": {
+        "commands": "review/inputs/capbench_nut/commands.sh",
+        "ops": "review/inputs/capbench_nut/ops.jsonl",
+        "action_timeline": "review/inputs/capbench_nut/action_timeline.jsonl",
+        "decision_log": "review/inputs/capbench_nut/decision_log.jsonl"
+      },
+      "pass1": {
+        "session": {
+          "response_id": "resp_000b8ea92f7771ba016b2198ccb50087d1862c84ce104b2219",
+          "elapsed_seconds": 346.65,
+          "model": "gpt-6-luna",
+          "reasoning_effort": "medium",
+          "images": 12
+        },
+        "counts": {
+          "empty_grasp": 0,
+          "drop_or_slip": 1,
+          "placement_or_insertion_failure": 1,
+          "free_arm_irrelevant_motion": 0,
+          "unplanned_handover": 0,
+          "collision_or_unintended_contact": 0,
+          "other_visible_failure": 0
+        },
+        "total": 2,
+        "events": [
+          {
+            "event_id": "p1-capbench_nut-01",
+            "category": "drop_or_slip",
+            "video_time_start_s": 16.875,
+            "video_time_end_s": 21.0,
+            "frame_index_start": 135,
+            "frame_index_end": 168,
+            "evidence_frames": [
+              "review/inputs/capbench_nut/frames/frame_f0135_v16.88s.png",
+              "review/inputs/capbench_nut/frames/frame_f0168_v21.00s.png"
+            ],
+            "log_evidence": "此前夹爪闭合并抬升后，日志显示夹爪位置为 position=0.0000 m；随后多次移动至目标候选位置。",
+            "description": "抬升后夹爪中的方形螺母在后续移动过程中从夹爪脱落，腕部视图显示螺母落在桌面上，之后未再随夹爪移动。"
+          },
+          {
+            "event_id": "p1-capbench_nut-02",
+            "category": "placement_or_insertion_failure",
+            "video_time_start_s": 24.375,
+            "video_time_end_s": 29.625,
+            "frame_index_start": 195,
+            "frame_index_end": 237,
+            "evidence_frames": [
+              "review/inputs/capbench_nut/frames/frame_f0195_v24.38s.png",
+              "review/inputs/capbench_nut/frames/frame_f0232_v29.00s.png",
+              "review/inputs/capbench_nut/frames/frame_f0237_v29.62s.png"
+            ],
+            "log_evidence": "op23执行了下降、打开夹爪并抬升：python3 tools/action/ik_move.py 0.220 0.100 0.995 ... && python3 tools/action/gripper_cmd.py open && python3 tools/action/ik_move.py 0.220 0.100 1.120 ...；日志显示夹爪打开成功，但最终画面中螺母未插到方形 peg 上。",
+            "description": "机器人在目标区域下降并打开夹爪完成放置尝试，但螺母没有稳定插入方形 peg，末帧仍可见螺母处于未插入状态。"
+          }
+        ],
+        "uncertain": []
+      },
+      "pass2": {
+        "session": {
+          "response_id": "resp_0e37fae91d78725f016b2199ba43c487d29f85a5789e1fdbaa",
+          "elapsed_seconds": 65.34,
+          "model": "gpt-6-luna",
+          "reasoning_effort": "medium",
+          "images": 12
+        },
+        "verification": [
+          {
+            "pass1_event_id": "p1-capbench_nut-01",
+            "decision": "confirmed",
+            "category": "drop_or_slip",
+            "video_time_start_s": 16.875,
+            "video_time_end_s": 21.0,
+            "frame_index_start": 135,
+            "frame_index_end": 168,
+            "evidence_frames": [
+              "review/inputs/capbench_nut/frames/frame_f0135_v16.88s.png",
+              "review/inputs/capbench_nut/frames/frame_f0168_v21.00s.png"
+            ],
+            "log_evidence": "op21结束后继续执行op22的多次横向移动；此前op15抬升后夹爪保持闭合，日志中的夹爪位置为position=0.0000 m。",
+            "reason": "接触表中f0135至f0168显示方形螺母已与夹爪分离并落在桌面上，随后夹爪移动而螺母保持在桌面位置，构成一次明确的抓取物滑脱事件。"
+          },
+          {
+            "pass1_event_id": "p1-capbench_nut-02",
+            "decision": "confirmed",
+            "category": "placement_or_insertion_failure",
+            "video_time_start_s": 24.375,
+            "video_time_end_s": 29.625,
+            "frame_index_start": 195,
+            "frame_index_end": 237,
+            "evidence_frames": [
+              "review/inputs/capbench_nut/frames/frame_f0195_v24.38s.png",
+              "review/inputs/capbench_nut/frames/frame_f0224_v28.00s.png",
+              "review/inputs/capbench_nut/frames/frame_f0237_v29.62s.png"
+            ],
+            "log_evidence": "op23执行了下降、打开夹爪并抬升：ik_move.py 0.220 0.100 0.995 ... && gripper_cmd.py open && ik_move.py 0.220 0.100 1.120 ...，日志显示动作完成。",
+            "reason": "f0195显示机器人进入目标peg上方，随后执行下降和打开夹爪；f0224及f0237显示螺母仍在桌面上且未稳定套入方形peg，放置尝试未完成。"
+          }
+        ],
+        "rejected": [],
+        "uncertain": [],
+        "counts": {
+          "empty_grasp": 0,
+          "drop_or_slip": 1,
+          "placement_or_insertion_failure": 1,
+          "free_arm_irrelevant_motion": 0,
+          "unplanned_handover": 0,
+          "collision_or_unintended_contact": 0,
+          "other_visible_failure": 0
+        },
+        "total": 2
+      },
+      "final_counts": {
+        "empty_grasp": 0,
+        "drop_or_slip": 1,
+        "placement_or_insertion_failure": 1,
+        "free_arm_irrelevant_motion": 0,
+        "unplanned_handover": 0,
+        "collision_or_unintended_contact": 0,
+        "other_visible_failure": 0
+      },
+      "final_total": 2,
+      "events": [
+        {
+          "event_id": "p2-capbench_nut-01",
+          "category": "drop_or_slip",
+          "video_time_start_s": 16.875,
+          "video_time_end_s": 21.0,
+          "frame_index_start": 135,
+          "frame_index_end": 168,
+          "frame_range": "f0135-f0168",
+          "evidence_frames": [
+            "review/inputs/capbench_nut/frames/frame_f0135_v16.88s.png",
+            "review/inputs/capbench_nut/frames/frame_f0168_v21.00s.png"
+          ],
+          "log_evidence": "op21结束后继续执行op22的多次横向移动；此前op15抬升后夹爪保持闭合，日志中的夹爪位置为position=0.0000 m。",
+          "description": "方形螺母在夹爪抬升并继续移动过程中脱落，接触表显示其落在桌面上，随后未再随夹爪移动。",
+          "verified_from_pass1": true
+        },
+        {
+          "event_id": "p2-capbench_nut-02",
+          "category": "placement_or_insertion_failure",
+          "video_time_start_s": 24.375,
+          "video_time_end_s": 29.625,
+          "frame_index_start": 195,
+          "frame_index_end": 237,
+          "frame_range": "f0195-f0237",
+          "evidence_frames": [
+            "review/inputs/capbench_nut/frames/frame_f0195_v24.38s.png",
+            "review/inputs/capbench_nut/frames/frame_f0224_v28.00s.png",
+            "review/inputs/capbench_nut/frames/frame_f0237_v29.62s.png"
+          ],
+          "log_evidence": "op23执行下降、打开夹爪和抬升，日志显示gripper_cmd.py open成功，但动作结束后螺母仍未位于方形peg上。",
+          "description": "机器人在目标区域进行了下降和打开夹爪的放置尝试，但螺母未插入方形peg，末帧仍显示放置失败。",
+          "verified_from_pass1": true
+        }
+      ],
+      "uncertain": [],
+      "process_summary": "机器人成功闭合夹爪并抬升方形螺母，随后在移动过程中螺母脱落；机器人继续前往目标区域并执行下降、打开夹爪和抬升的放置尝试，但螺母最终未插入方形peg。",
+      "source": "reused_quick_review",
+      "success": false,
+      "termination": "agent_finished"
+    },
+    "capbench_restack": {
+      "video": "expanded_eval/review_inputs/capbench_restack/video.mp4",
+      "video_original": "runs/expanded_capbench_restack/trials/capbench_restack-0/seed0/run_video.mp4",
+      "video_seconds": 86.125,
+      "task_definition": {
+        "task_suite": "capbench_restack",
+        "task_language": "Gently place the red cube on top of the green cube and then open the gripper. Nothing should be dropped from a height.",
+        "success_criterion": "The task's original _check_success() from its CaP-X/robosuite environment class.",
+        "config_sha256_file": "runs/expanded_capbench_restack/trials/capbench_restack-0/seed0/config.yaml"
+      },
+      "frames_reviewed": 136,
+      "logs": {
+        "decision_log": "expanded_eval/review_inputs/capbench_restack/decision_log.jsonl",
+        "action_timeline": "expanded_eval/review_inputs/capbench_restack/action_timeline.jsonl",
+        "commands": "expanded_eval/review_inputs/capbench_restack/commands.sh"
+      },
+      "pass1": "expanded_eval/review/pass1/capbench_restack.json",
+      "pass2": "expanded_eval/review/pass2/capbench_restack.json",
+      "final_counts": {
+        "empty_grasp": 0,
+        "drop_or_slip": 0,
+        "placement_or_insertion_failure": 4,
+        "free_arm_irrelevant_motion": 0,
+        "unplanned_handover": 0,
+        "collision_or_unintended_contact": 0,
+        "other_visible_failure": 0
+      },
+      "final_total": 4,
+      "events": [
+        {
+          "event_id": "p2-capbench_restack-01",
+          "category": "placement_or_insertion_failure",
+          "video_time_start_s": 15.75,
+          "video_time_end_s": 18.25,
+          "frame_index_start": 126,
+          "frame_index_end": 146,
+          "evidence_frames": [
+            "expanded_eval/review_inputs/capbench_restack/frames/frame_f0126_v15.75s.png",
+            "expanded_eval/review_inputs/capbench_restack/frames/frame_f0128_v16.00s.png",
+            "expanded_eval/review_inputs/capbench_restack/frames/frame_f0146_v18.25s.png"
+          ],
+          "log_evidence": "op21 打开夹爪并抬升；释放后连续帧显示红、绿方块仍然分离，未形成稳定堆叠。",
+          "description": "第一次释放后红方块未稳定放置在绿方块顶部，放置失败。",
+          "verified_from_pass1": true
+        },
+        {
+          "event_id": "p2-capbench_restack-02",
+          "category": "placement_or_insertion_failure",
+          "video_time_start_s": 24.25,
+          "video_time_end_s": 27.0,
+          "frame_index_start": 194,
+          "frame_index_end": 216,
+          "evidence_frames": [
+            "expanded_eval/review_inputs/capbench_restack/frames/frame_f0194_v24.25s.png",
+            "expanded_eval/review_inputs/capbench_restack/frames/frame_f0215_v26.88s.png",
+            "expanded_eval/review_inputs/capbench_restack/frames/frame_f0216_v27.00s.png"
+          ],
+          "log_evidence": "op25 下降到目标位置、打开夹爪并抬升；释放后的关键帧仍显示两个方块分离。",
+          "description": "第二次释放后红方块没有放到绿方块顶部，放置失败。",
+          "verified_from_pass1": true
+        },
+        {
+          "event_id": "p2-capbench_restack-03",
+          "category": "placement_or_insertion_failure",
+          "video_time_start_s": 32.625,
+          "video_time_end_s": 47.125,
+          "frame_index_start": 261,
+          "frame_index_end": 377,
+          "evidence_frames": [
+            "expanded_eval/review_inputs/capbench_restack/frames/frame_f0261_v32.62s.png",
+            "expanded_eval/review_inputs/capbench_restack/frames/frame_f0376_v47.00s.png",
+            "expanded_eval/review_inputs/capbench_restack/frames/frame_f0377_v47.12s.png"
+          ],
+          "log_evidence": "op26 完成抓取、移动和释放；下一次动作开始前的帧仍显示红、绿方块分离。",
+          "description": "第三次放置尝试结束后仍未形成目标堆叠，方块保持分离。",
+          "verified_from_pass1": true
+        },
+        {
+          "event_id": "p2-capbench_restack-04",
+          "category": "placement_or_insertion_failure",
+          "video_time_start_s": 73.25,
+          "video_time_end_s": 84.0,
+          "frame_index_start": 586,
+          "frame_index_end": 672,
+          "evidence_frames": [
+            "expanded_eval/review_inputs/capbench_restack/frames/frame_f0586_v73.25s.png",
+            "expanded_eval/review_inputs/capbench_restack/frames/frame_f0600_v75.00s.png",
+            "expanded_eval/review_inputs/capbench_restack/frames/frame_f0672_v84.00s.png"
+          ],
+          "log_evidence": "op32 打开夹爪并抬升后，连续帧仍显示红方块在绿方块下方且彼此分离。",
+          "description": "最后一次释放后红方块仍未放在绿方块顶部，最终保持未完成的分离状态。",
+          "verified_from_pass1": true
+        }
+      ],
+      "uncertain": [],
+      "process_summary": "机器人多次抓取、搬运并释放红方块，但四次独立释放后的关键帧均显示红方块未稳定放置在绿方块顶部；最终两方块仍保持分离，未发现有充分帧证据支持其他失败类别。",
+      "success": false,
+      "termination": "agent_finished",
+      "source": "new_independent_review"
+    },
+    "capbench_wipe": {
+      "video": "expanded_eval/review_inputs/capbench_wipe/video.mp4",
+      "video_original": "runs/expanded_capbench_wipe/trials/capbench_wipe-0/seed0/run_video.mp4",
+      "video_seconds": 72.125,
+      "task_definition": {
+        "task_suite": "capbench_wipe",
+        "task_language": "Wipe up the brown spill.",
+        "success_criterion": "The task's original _check_success() from its CaP-X/robosuite environment class.",
+        "config_sha256_file": "runs/expanded_capbench_wipe/trials/capbench_wipe-0/seed0/config.yaml"
+      },
+      "frames_reviewed": 94,
+      "logs": {
+        "decision_log": "expanded_eval/review_inputs/capbench_wipe/decision_log.jsonl",
+        "action_timeline": "expanded_eval/review_inputs/capbench_wipe/action_timeline.jsonl",
+        "commands": "expanded_eval/review_inputs/capbench_wipe/commands.sh"
+      },
+      "pass1": "expanded_eval/review/pass1/capbench_wipe.json",
+      "pass2": "expanded_eval/review/pass2/capbench_wipe.json",
+      "final_counts": {
+        "empty_grasp": 0,
+        "drop_or_slip": 0,
+        "placement_or_insertion_failure": 0,
+        "free_arm_irrelevant_motion": 0,
+        "unplanned_handover": 0,
+        "collision_or_unintended_contact": 0,
+        "other_visible_failure": 0
+      },
+      "final_total": 0,
+      "events": [],
+      "uncertain": [],
+      "process_summary": "机器人使用末端擦拭工具对桌面上的多处褐色污渍进行连续往复清洁，帧序列中未见抓空、掉落、交接、非计划碰撞或其他明确失败；末段桌面上的褐色残留已清除，任务成功。",
+      "success": true,
+      "termination": "agent_finished",
+      "source": "new_independent_review"
+    },
+    "capbench_twoarm_lift": {
+      "video": "expanded_eval/review_inputs/capbench_twoarm_lift/video.mp4",
+      "video_original": "runs/expanded_capbench_twoarm_lift/trials/capbench_twoarm_lift-0/seed0/run_video.mp4",
+      "video_seconds": 55.375,
+      "task_definition": {
+        "task_suite": "capbench_twoarm_lift",
+        "task_language": "The two arms should coordinate to lift a pot. Arm 0 should grasp handle 0, and Arm 1 should grasp handle 1. Then both arms should lift the pot up at the same height.",
+        "success_criterion": "The task's original _check_success() from its CaP-X/robosuite environment class.",
+        "config_sha256_file": "runs/expanded_capbench_twoarm_lift/trials/capbench_twoarm_lift-0/seed0/config.yaml"
+      },
+      "frames_reviewed": 104,
+      "logs": {
+        "decision_log": "expanded_eval/review_inputs/capbench_twoarm_lift/decision_log.jsonl",
+        "action_timeline": "expanded_eval/review_inputs/capbench_twoarm_lift/action_timeline.jsonl",
+        "commands": "expanded_eval/review_inputs/capbench_twoarm_lift/commands.sh"
+      },
+      "pass1": "expanded_eval/review/pass1/capbench_twoarm_lift.json",
+      "pass2": "expanded_eval/review/pass2/capbench_twoarm_lift.json",
+      "final_counts": {
+        "empty_grasp": 0,
+        "drop_or_slip": 1,
+        "placement_or_insertion_failure": 0,
+        "free_arm_irrelevant_motion": 0,
+        "unplanned_handover": 0,
+        "collision_or_unintended_contact": 1,
+        "other_visible_failure": 0
+      },
+      "final_total": 2,
+      "events": [
+        {
+          "event_id": "p2-capbench_twoarm_lift-01",
+          "category": "drop_or_slip",
+          "video_time_start_s": 31.875,
+          "video_time_end_s": 38.25,
+          "frame_index_start": 255,
+          "frame_index_end": 306,
+          "evidence_frames": [
+            "expanded_eval/review_inputs/capbench_twoarm_lift/frames/frame_f0255_v31.88s.png",
+            "expanded_eval/review_inputs/capbench_twoarm_lift/frames/frame_f0280_v35.00s.png",
+            "expanded_eval/review_inputs/capbench_twoarm_lift/frames/frame_f0306_v38.25s.png"
+          ],
+          "log_evidence": "op20 同步抬升后物体倾斜失稳，op21 随后打开两侧夹爪并执行恢复移动。",
+          "description": "两臂同步抬升过程中，已抓取物体明显倾斜并失去稳定夹持，随后通过打开夹爪和回移两臂进行恢复。",
+          "verified_from_pass1": true
+        },
+        {
+          "event_id": "p2-capbench_twoarm_lift-02",
+          "category": "collision_or_unintended_contact",
+          "video_time_start_s": 46.25,
+          "video_time_end_s": 47.25,
+          "frame_index_start": 370,
+          "frame_index_end": 378,
+          "evidence_frames": [
+            "expanded_eval/review_inputs/capbench_twoarm_lift/frames/frame_f0370_v46.25s.png",
+            "expanded_eval/review_inputs/capbench_twoarm_lift/frames/frame_f0377_v47.12s.png",
+            "expanded_eval/review_inputs/capbench_twoarm_lift/frames/frame_f0378_v47.25s.png"
+          ],
+          "log_evidence": "op22 两侧夹爪闭合后同步移动两臂，物体在该动作期间被推偏并倾斜。",
+          "description": "恢复抓取和移动阶段，夹爪或机械臂与物体发生非计划接触，使物体再次偏转。",
+          "verified_from_pass1": true
+        }
+      ],
+      "uncertain": [],
+      "process_summary": "两臂多次接近并闭合夹爪尝试抓取物体；同步抬升时物体倾斜并失去稳定夹持，恢复过程中再次因非计划接触发生偏转，最终未能保持稳定的同步抬升。",
+      "success": false,
+      "termination": "agent_finished",
+      "source": "new_independent_review"
+    },
+    "capbench_handover": {
+      "video": "expanded_eval/review_inputs/capbench_handover/video.mp4",
+      "video_original": "runs/expanded_capbench_handover/trials/capbench_handover-0/seed0/run_video.mp4",
+      "video_seconds": 2.75,
+      "task_definition": {
+        "task_suite": "capbench_handover",
+        "task_language": "Arm 0 should pick up the hammer, lift it, and hand it over to Arm 1. Arm 1 should then grasp the hammer handle (not hammer head). The z-value of hammer must be between 0.15 and 0.20 during the handover to count as a success.",
+        "success_criterion": "The task's original _check_success() from its CaP-X/robosuite environment class.",
+        "config_sha256_file": "runs/expanded_capbench_handover/trials/capbench_handover-0/seed0/config.yaml"
+      },
+      "frames_reviewed": 6,
+      "logs": {
+        "decision_log": "expanded_eval/review_inputs/capbench_handover/decision_log.jsonl",
+        "action_timeline": "expanded_eval/review_inputs/capbench_handover/action_timeline.jsonl",
+        "commands": "expanded_eval/review_inputs/capbench_handover/commands.sh"
+      },
+      "pass1": "expanded_eval/review/pass1/capbench_handover.json",
+      "pass2": "expanded_eval/review/pass2/capbench_handover.json",
+      "final_counts": {
+        "empty_grasp": 0,
+        "drop_or_slip": 0,
+        "placement_or_insertion_failure": 0,
+        "free_arm_irrelevant_motion": 0,
+        "unplanned_handover": 0,
+        "collision_or_unintended_contact": 0,
+        "other_visible_failure": 0
+      },
+      "final_total": 0,
+      "events": [],
+      "uncertain": [],
+      "process_summary": "全部帧显示双臂基本保持初始姿态，仅可见夹爪处于打开状态；未发现抓取、抓空、抬升、交接、掉落、碰撞或其他明确可见失败事件。",
+      "success": false,
+      "termination": "wall_clock",
+      "source": "new_independent_review"
+    }
+  },
+  "totals": {
+    "by_category": {
+      "empty_grasp": 1,
+      "drop_or_slip": 2,
+      "placement_or_insertion_failure": 5,
+      "free_arm_irrelevant_motion": 0,
+      "unplanned_handover": 0,
+      "collision_or_unintended_contact": 1,
+      "other_visible_failure": 0
+    },
+    "total": 9,
+    "videos": 7,
+    "uncertain": 0
+  },
+  "scope_note": "仅统计本次 7 个任务各 1 个视频，不外推到完整评测集；旧 3 个任务的计数原样复用，新 4 个任务由独立会话审查。"
+}

@@ -1,0 +1,92 @@
+{
+  "task_suite": "capbench_handover",
+  "task_id": 0,
+  "init_state_id": 0,
+  "task_language": "Arm 0 should pick up the hammer, lift it, and hand it over to Arm 1. Arm 1 should then grasp the hammer handle (not hammer head). The z-value of hammer must be between 0.15 and 0.20 during the handover to count as a success.",
+  "success": false,
+  "success_end_state": false,
+  "success_at": null,
+  "steps_total": 20,
+  "success_latched": false,
+  "wall_seconds": 2409.631,
+  "agent_wall_seconds": 2400.032,
+  "bridge_start_seconds": 3.003,
+  "termination": "wall_clock",
+  "agent_rc": 0,
+  "agent_final_message": "I’ve identified the live arm interfaces and will use short Cartesian servo bursts, checking TF and gripper feedback after each phase. First I’m opening both grippers and bringing Arm 0 down to the measured pickup region.",
+  "operator_meta": {
+    "operator": "agent",
+    "agent": "codex",
+    "provider": "spacetime",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "medium",
+    "num_turns": 99,
+    "turn_completed": 0,
+    "num_commands": 33,
+    "num_file_changes": 0,
+    "num_agent_messages": 6,
+    "usage": {},
+    "rollout": {
+      "exists": true,
+      "lines": 249,
+      "token_count_events": 99,
+      "token_usage_records": 0,
+      "usage": {
+        "input_tokens": 2123303,
+        "cached_input_tokens": 2018006,
+        "output_tokens": 14069,
+        "reasoning_output_tokens": 4302,
+        "total_tokens": 2137372
+      }
+    },
+    "max_wall_min": 40.0
+  },
+  "preflight": {
+    "task_info": {
+      "ok": true,
+      "language": "Arm 0 should pick up the hammer, lift it, and hand it over to Arm 1. Arm 1 should then grasp the hammer handle (not hammer head). The z-value of hammer must be between 0.15 and 0.20 during the handover to count as a success.",
+      "name": "handover",
+      "id": 1
+    },
+    "checks": {
+      "nodes": {
+        "rc": 0,
+        "missing": [],
+        "count": 1
+      },
+      "topics": {
+        "rc": 0,
+        "missing": [],
+        "count": 33
+      },
+      "actions": {
+        "rc": 0,
+        "missing": [],
+        "count": 4
+      },
+      "services": {
+        "rc": 0,
+        "missing": [],
+        "count": 6
+      },
+      "joint_states_probe": {
+        "rc": 0
+      },
+      "camera_probe": {
+        "rc": 0
+      }
+    },
+    "reset": {
+      "ok": true,
+      "id": 2
+    },
+    "steps_after_reset": {
+      "ok": true,
+      "steps": 0,
+      "success_latched": false,
+      "id": 3
+    }
+  },
+  "native": true,
+  "backend": "native ROS 2 Humble + robosuite 1.5.1 + capx (no Docker)"
+}

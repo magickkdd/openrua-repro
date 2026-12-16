@@ -1,0 +1,100 @@
+{
+  "task_suite": "capbench_wipe",
+  "task_id": 0,
+  "init_state_id": 0,
+  "task_language": "Wipe up the brown spill.",
+  "success": true,
+  "success_end_state": true,
+  "success_at": {
+    "step": 1847,
+    "sim_time_s": 92.44999999996594,
+    "wall_unix": 1797388035.6254456
+  },
+  "steps_total": 2240,
+  "success_latched": true,
+  "wall_seconds": 870.205,
+  "agent_wall_seconds": 860.074,
+  "bridge_start_seconds": 3.001,
+  "termination": "agent_finished",
+  "agent_rc": 0,
+  "agent_final_message": "Brown spill wiped up successfully.\n\n- Identified robot: Franka Emika Panda with a fixed wiping pad.\n- Located the spill using birdview/depth perception.\n- Performed multiple downward-contact wiping passes.\n- Verified with a fresh birdview: no brown spill pixels remain.",
+  "operator_meta": {
+    "operator": "agent",
+    "agent": "codex",
+    "provider": "spacetime",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "medium",
+    "num_turns": 62,
+    "turn_completed": 1,
+    "num_commands": 23,
+    "num_file_changes": 0,
+    "num_agent_messages": 9,
+    "usage": {
+      "input_tokens": 879177,
+      "cached_input_tokens": 794087,
+      "output_tokens": 8547
+    },
+    "rollout": {
+      "exists": true,
+      "lines": 175,
+      "token_count_events": 62,
+      "token_usage_records": 0,
+      "usage": {
+        "input_tokens": 879177,
+        "cached_input_tokens": 794087,
+        "output_tokens": 8547,
+        "reasoning_output_tokens": 2157,
+        "total_tokens": 887724
+      }
+    },
+    "max_wall_min": 40.0
+  },
+  "preflight": {
+    "task_info": {
+      "ok": true,
+      "language": "Wipe up the brown spill.",
+      "name": "wipe",
+      "id": 1
+    },
+    "checks": {
+      "nodes": {
+        "rc": 0,
+        "missing": [],
+        "count": 6
+      },
+      "topics": {
+        "rc": 0,
+        "missing": [],
+        "count": 36
+      },
+      "actions": {
+        "rc": 0,
+        "missing": [],
+        "count": 4
+      },
+      "services": {
+        "rc": 0,
+        "missing": [],
+        "count": 43
+      },
+      "joint_states_probe": {
+        "rc": 0
+      },
+      "camera_probe": {
+        "rc": 0
+      }
+    },
+    "reset": {
+      "ok": true,
+      "id": 2
+    },
+    "steps_after_reset": {
+      "ok": true,
+      "steps": 0,
+      "success_latched": false,
+      "id": 3
+    }
+  },
+  "native": true,
+  "backend": "native ROS 2 Humble + robosuite 1.5.1 + capx (no Docker)"
+}

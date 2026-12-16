@@ -1,0 +1,59 @@
+=== PREFLIGHT 2026-12-16T10:28:19+08:00 suite=capbench_twoarm_lift seed=0 ===
+task_info: {"ok": true, "language": "The two arms should coordinate to lift a pot. Arm 0 should grasp handle 0, and Arm 1 should grasp handle 1. Then both arms should lift the pot up at the same height.", "name": "twoarm_lift", "id": 1}
+--- nodes (rc=0, count=1, missing=[]) ---
+/robot_bridge
+--- topics (rc=0, count=33, missing=[]) ---
+/agentview/color/camera_info
+/agentview/color/image_raw
+/agentview/depth/image_raw
+/birdview/color/camera_info
+/birdview/color/image_raw
+/birdview/depth/image_raw
+/clock
+/frontview/color/camera_info
+/frontview/color/image_raw
+/frontview/depth/image_raw
+/joint_states
+/left_servo_node/delta_twist_cmds
+/left_state_broadcaster/external_wrench
+/parameter_events
+/right_servo_node/delta_twist_cmds
+/right_state_broadcaster/external_wrench
+/robot0_eye_in_hand/color/camera_info
+/robot0_eye_in_hand/color/image_raw
+/robot0_eye_in_hand/depth/image_raw
+/robot0_robotview/color/camera_info
+/robot0_robotview/color/image_raw
+/robot0_robotview/depth/image_raw
+/robot1_eye_in_hand/color/camera_info
+/robot1_eye_in_hand/color/image_raw
+/robot1_eye_in_hand/depth/image_raw
+/robot1_robotview/color/camera_info
+/robot1_robotview/color/image_raw
+/robot1_robotview/depth/image_raw
+/rosout
+/sideview/color/camera_info
+/sideview/color/image_raw
+/sideview/depth/image_raw
+/tf
+--- actions (rc=0, count=4, missing=[]) ---
+/left_arm_controller/follow_joint_trajectory
+/left_gripper/gripper_action
+/right_arm_controller/follow_joint_trajectory
+/right_gripper/gripper_action
+--- services (rc=0, count=6, missing=[]) ---
+/robot_bridge/describe_parameters
+/robot_bridge/get_parameter_types
+/robot_bridge/get_parameters
+/robot_bridge/list_parameters
+/robot_bridge/set_parameters
+/robot_bridge/set_parameters_atomically
+--- joint_states_probe (rc=0) ---
+array('d', [-0.005886531346717191, 0.19569829757197596, -0.0387930460382447, -2.5672936450394053, 0.013419337695948193, 2.961893929718825, 0.801558972432234, 0.020833, -0.020833, -0.0383687142287902, 0.16834557483254162, 0.01650534015223864, -2.6370885846098453, 0.016286444893155158, 2.957865209896044, 0.7898203374450343, 0.020833, -0.020833])
+---
+--- camera_probe (rc=0) ---
+640
+---
+reset: {"ok": true, "id": 2}
+steps_after_reset: {"ok": true, "steps": 0, "success_latched": false, "id": 3}
+PREFLIGHT_PASS

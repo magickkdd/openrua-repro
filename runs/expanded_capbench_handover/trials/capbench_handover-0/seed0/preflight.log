@@ -1,0 +1,59 @@
+=== PREFLIGHT 2026-12-16T11:01:13+08:00 suite=capbench_handover seed=0 ===
+task_info: {"ok": true, "language": "Arm 0 should pick up the hammer, lift it, and hand it over to Arm 1. Arm 1 should then grasp the hammer handle (not hammer head). The z-value of hammer must be between 0.15 and 0.20 during the handover to count as a success.", "name": "handover", "id": 1}
+--- nodes (rc=0, count=1, missing=[]) ---
+/robot_bridge
+--- topics (rc=0, count=33, missing=[]) ---
+/agentview/color/camera_info
+/agentview/color/image_raw
+/agentview/depth/image_raw
+/birdview/color/camera_info
+/birdview/color/image_raw
+/birdview/depth/image_raw
+/clock
+/frontview/color/camera_info
+/frontview/color/image_raw
+/frontview/depth/image_raw
+/joint_states
+/left_servo_node/delta_twist_cmds
+/left_state_broadcaster/external_wrench
+/parameter_events
+/right_servo_node/delta_twist_cmds
+/right_state_broadcaster/external_wrench
+/robot0_eye_in_hand/color/camera_info
+/robot0_eye_in_hand/color/image_raw
+/robot0_eye_in_hand/depth/image_raw
+/robot0_robotview/color/camera_info
+/robot0_robotview/color/image_raw
+/robot0_robotview/depth/image_raw
+/robot1_eye_in_hand/color/camera_info
+/robot1_eye_in_hand/color/image_raw
+/robot1_eye_in_hand/depth/image_raw
+/robot1_robotview/color/camera_info
+/robot1_robotview/color/image_raw
+/robot1_robotview/depth/image_raw
+/rosout
+/sideview/color/camera_info
+/sideview/color/image_raw
+/sideview/depth/image_raw
+/tf
+--- actions (rc=0, count=4, missing=[]) ---
+/left_arm_controller/follow_joint_trajectory
+/left_gripper/gripper_action
+/right_arm_controller/follow_joint_trajectory
+/right_gripper/gripper_action
+--- services (rc=0, count=6, missing=[]) ---
+/robot_bridge/describe_parameters
+/robot_bridge/get_parameter_types
+/robot_bridge/get_parameters
+/robot_bridge/list_parameters
+/robot_bridge/set_parameters
+/robot_bridge/set_parameters_atomically
+--- joint_states_probe (rc=0) ---
+array('d', [-0.01818851577044917, 0.17322374303289648, 0.025123414605104696, -2.608570358501409, 0.02722705018589472, 2.918948462815672, 0.7875290120549979, 0.020833, -0.020833, 0.006882015142803148, 0.20643438581639215, 0.007442518261044516, -2.621607335058649, 0.014003568359325867, 2.9151456675673852, 0.8078878627665738, 0.020833, -0.020833])
+---
+--- camera_probe (rc=0) ---
+640
+---
+reset: {"ok": true, "id": 2}
+steps_after_reset: {"ok": true, "steps": 0, "success_latched": false, "id": 3}
+PREFLIGHT_PASS
