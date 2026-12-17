@@ -104,6 +104,48 @@ The 5 Nut scenes were paired within one bridge process (A=legacy, B=trusted). Al
 This is engineering evidence, not a claim of improved task success. The full 46-run formal A/B was not completed (provider outages); the paired-scene infrastructure is documented locally in `artifacts/p1c_final_v2/REPORT.md` and is not committed here.
 
 
+## P3 Results (RGB-D measurement + checkpoint compare)
+
+Four previously-failing tasks were run once each with the P2+P3 workspace (`gripper_mode=trusted`, `scene_0`, `gpt-6-luna` via spacetime Responses, effort `medium`, 40-minute wall-clock cap). The workspace adds `tools/skill_runner.py` (batch skill runner, P2), `tools/perception/rgbd_measure.py` (RGB-D measurement, P3) and `tools/perception/checkpoint_compare.py` (before/after comparison, P3); `guarded_move.py` stays the motion entry point. Success predicates, evaluator and task configuration were not changed.
+
+### Four-task results
+
+| Task | Result | Steps | Turns | Wall (s) | Tokens | guarded_move executions | guarded receipt rows |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `capbench_nut` | Fail | 710 | 109 | 718 | 2,087,200 | 14 | 1 |
+| `capbench_restack` | Fail | 300 | 44 | 272 | 598,461 | 3 | 2 |
+| `capbench_twoarm_lift` | Fail | 153 | 70 | 521 | 1,395,290 | 5 | 2 |
+| `capbench_handover` | Fail | 0 | 12 | 56 | 89,423 | 0 | 0 |
+
+All four runs had `readback_match=true`, a consistent model hash, a clean workspace-leak check and no infra failure. Receipts for nut / restack / twoarm_lift are `DONE` stages with no `GUARD_ABORT`; `capbench_handover` stopped before any motion (0 steps, 0 guarded_move executions).
+
+### P3 actual call counts (`ops.jsonl` executed commands, not text mentions)
+
+| Task | `rgbd_measure.py` | `checkpoint_compare.py` | `guarded_move.py` | `skill_runner.py` |
+|---|---:|---:|---:|---:|
+| `capbench_nut` | 11 | 0 | 14 | 0 |
+| `capbench_restack` | 10 | 0 | 3 | 0 |
+| `capbench_twoarm_lift` | 8 | 0 | 5 | 0 |
+| `capbench_handover` | 0 | 0 | 0 | 0 |
+
+`skill_runner.py` was present in the workspace and read by the agent, but **never executed** in these four runs; `checkpoint_compare.py` was likewise never executed. P2 (batch skill runner) therefore has no behavioural evidence from this round; the observed motion effect comes from P3's `rgbd_measure.py` combined with `guarded_move.py`.
+
+### Comparison with the P1 B-only group (`p1_results/b_only`)
+
+| Task | P1 B-only: steps / turns / wall | P3: steps / turns / wall |
+|---|---|---|
+| `capbench_restack` | 0 / 26 / 200 s | 300 / 44 / 272 s |
+| `capbench_twoarm_lift` | 0 / 26 / 140 s | 153 / 70 / 521 s |
+| `capbench_handover` | 0 / 16 / 87 s | 0 / 12 / 56 s |
+
+With P1 alone the agent stopped at perception (0 `guarded_move` executions, 0 steps). With P3's `rgbd_measure.py`, `capbench_restack` and `capbench_twoarm_lift` went from 0 steps to real physical motion (300 and 153 steps) and produced guarded receipts plus checkpoint images. All four tasks still failed the task objective, so this is evidence that the perception-to-motion path closed, not of improved task success. `capbench_nut` was not part of the three-task B-only round and has no B-only row.
+
+### Files
+
+- `p3_results/` - `p23_all_results.json`, `run.log`, `driver.log`; for each task `result.json`, `transcript.jsonl`, `ops.jsonl`, `rollout.jsonl` and 2-3 checkpoint images. `capbench_handover` never moved, so its two workspace camera snapshots (agentview.png, birdview.png) are included instead of guarded checkpoints.
+- `native_openrua/openrua/sandbox/workspace/tools/skill_runner.py`, `tools/perception/rgbd_measure.py`, `tools/perception/checkpoint_compare.py` and updated `docs/30-action.md`, `docs/40-patterns.md`, `tools/README.md` - the P3 workspace state used for these runs.
+
+
 ## Environment and Versions
 
 - Workstation: Ubuntu 22.04.5 LTS, kernel 6.2.0-37-generic, NVIDIA GeForce RTX 4090 D 24 GB, driver 535.309.01, ROS 2 Humble (378 packages).
@@ -138,6 +180,7 @@ native_openrua/                # modified OpenRUA 0.33.3 runtime package used na
 runs/                          # selected configs/results/commands/videos for official and replay runs
 review/                        # behavior_review.md/json, pass1/pass2 outputs
 expanded_eval/                 # 7-run summary tables and expanded behavior review
+p3_results/                    # P3 four-task runs (result/transcript/ops/rollout + checkpoints)
 ```
 
 Full trajectories, transcripts, rollout logs, camera frames, workspaces, complete logs, contact sheets and behavior-review evidence frames are in the Hugging Face dataset: **https://huggingface.co/datasets/A2bao/openrua-repro-artifacts** (private; mirror: https://hf-mirror.com/datasets/A2bao/openrua-repro-artifacts).

@@ -1,0 +1,202 @@
+[
+  {
+    "episode": "capbench_nut_s0_B_p23",
+    "suite": "capbench_nut",
+    "scene_id": "scene_0",
+    "mode": "trusted",
+    "scene_sha256": "c6a143e96a146cb3f2edd93601c5e63b8e965e05c11e335e09a20f19939eec6b",
+    "model_sha256_spec": "4995af9a07780a75e8c9bac8d3b233196fd082f6209e266dc725da3ac5a0df58",
+    "model_sha256_obs": "4995af9a07780a75e8c9bac8d3b233196fd082f6209e266dc725da3ac5a0df58",
+    "readback_sha256": "c6a143e96a146cb3f2edd93601c5e63b8e965e05c11e335e09a20f19939eec6b",
+    "readback_match": true,
+    "success": false,
+    "success_end_state": false,
+    "steps_total": 710,
+    "wall_seconds": 718.252,
+    "agent_wall_seconds": 718.234,
+    "termination": "agent_finished",
+    "num_turns": 109,
+    "num_commands": 35,
+    "tokens": {
+      "input_tokens": 2076843,
+      "cached_input_tokens": 2022097,
+      "output_tokens": 10357,
+      "reasoning_output_tokens": 5191,
+      "total_tokens": 2087200
+    },
+    "first_motion_seconds": null,
+    "guarded": {
+      "present": true,
+      "rows": 1,
+      "statuses": [
+        "DONE"
+      ],
+      "guard_stops": []
+    },
+    "tools": {
+      "guarded_move_calls": 17,
+      "skill_runner_calls": 2,
+      "rgbd_measure_calls": 15,
+      "checkpoint_compare_calls": 1,
+      "ik_move_calls": 4,
+      "gripper_cmd_calls": 1
+    },
+    "workspace_leak": {
+      "clean": true,
+      "hits": []
+    },
+    "infra_failed": false,
+    "infra_attempts": 0,
+    "jitter_s": 87.1
+  },
+  {
+    "episode": "capbench_restack_s0_B_p23",
+    "suite": "capbench_restack",
+    "scene_id": "scene_0",
+    "mode": "trusted",
+    "scene_sha256": "bbb7bf7f97157241b22224c15fe14c0677d18e5ee8dc05b1f6a5c8ecc05f222f",
+    "model_sha256_spec": "6fdf55bb2ffb5e192b21c391b60fcf4df7cac7a35e6bb971e473c49f5f48d70a",
+    "model_sha256_obs": "6fdf55bb2ffb5e192b21c391b60fcf4df7cac7a35e6bb971e473c49f5f48d70a",
+    "readback_sha256": "bbb7bf7f97157241b22224c15fe14c0677d18e5ee8dc05b1f6a5c8ecc05f222f",
+    "readback_match": true,
+    "success": false,
+    "success_end_state": false,
+    "steps_total": 300,
+    "wall_seconds": 272.48,
+    "agent_wall_seconds": 272.469,
+    "termination": "agent_finished",
+    "num_turns": 44,
+    "num_commands": 17,
+    "tokens": {
+      "input_tokens": 593117,
+      "cached_input_tokens": 552382,
+      "output_tokens": 5344,
+      "reasoning_output_tokens": 2220,
+      "total_tokens": 598461
+    },
+    "first_motion_seconds": null,
+    "guarded": {
+      "present": true,
+      "rows": 2,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "guard_stops": []
+    },
+    "tools": {
+      "guarded_move_calls": 12,
+      "skill_runner_calls": 3,
+      "rgbd_measure_calls": 16,
+      "checkpoint_compare_calls": 1,
+      "ik_move_calls": 4,
+      "gripper_cmd_calls": 3
+    },
+    "workspace_leak": {
+      "clean": true,
+      "hits": []
+    },
+    "infra_failed": false,
+    "infra_attempts": 0,
+    "jitter_s": 100.1
+  },
+  {
+    "episode": "capbench_twoarm_lift_s0_B_p23",
+    "suite": "capbench_twoarm_lift",
+    "scene_id": "scene_0",
+    "mode": "trusted",
+    "scene_sha256": "de4d0b9967a8e2c41ab2561e8a7ea1752d1de56be7160376d88b46d2ff5d8f80",
+    "model_sha256_spec": "b740cc53785fb20f54241e446f231e0001f42ec8239154d30dbb7cb69bac3165",
+    "model_sha256_obs": "b740cc53785fb20f54241e446f231e0001f42ec8239154d30dbb7cb69bac3165",
+    "readback_sha256": "de4d0b9967a8e2c41ab2561e8a7ea1752d1de56be7160376d88b46d2ff5d8f80",
+    "readback_match": true,
+    "success": false,
+    "success_end_state": false,
+    "steps_total": 153,
+    "wall_seconds": 521.497,
+    "agent_wall_seconds": 521.481,
+    "termination": "agent_finished",
+    "num_turns": 70,
+    "num_commands": 25,
+    "tokens": {
+      "input_tokens": 1381521,
+      "cached_input_tokens": 1319494,
+      "output_tokens": 13769,
+      "reasoning_output_tokens": 8942,
+      "total_tokens": 1395290
+    },
+    "first_motion_seconds": null,
+    "guarded": {
+      "present": true,
+      "rows": 2,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "guard_stops": []
+    },
+    "tools": {
+      "guarded_move_calls": 16,
+      "skill_runner_calls": 2,
+      "rgbd_measure_calls": 13,
+      "checkpoint_compare_calls": 1,
+      "ik_move_calls": 4,
+      "gripper_cmd_calls": 4
+    },
+    "workspace_leak": {
+      "clean": true,
+      "hits": []
+    },
+    "infra_failed": false,
+    "infra_attempts": 0,
+    "jitter_s": 63.4
+  },
+  {
+    "episode": "capbench_handover_s0_B_p23",
+    "suite": "capbench_handover",
+    "scene_id": "scene_0",
+    "mode": "trusted",
+    "scene_sha256": "2ad88cb7616e740343032ede0ada92c88b9e398fb24c018476916395d0055839",
+    "model_sha256_spec": "eb51bfda349152632193ff0855e9c9688f3ad77c2cf57d7d915697f0514253bc",
+    "model_sha256_obs": "eb51bfda349152632193ff0855e9c9688f3ad77c2cf57d7d915697f0514253bc",
+    "readback_sha256": "2ad88cb7616e740343032ede0ada92c88b9e398fb24c018476916395d0055839",
+    "readback_match": true,
+    "success": false,
+    "success_end_state": false,
+    "steps_total": 0,
+    "wall_seconds": 55.564,
+    "agent_wall_seconds": 55.555,
+    "termination": "agent_finished",
+    "num_turns": 12,
+    "num_commands": 5,
+    "tokens": {
+      "input_tokens": 88473,
+      "cached_input_tokens": 65735,
+      "output_tokens": 950,
+      "reasoning_output_tokens": 375,
+      "total_tokens": 89423
+    },
+    "first_motion_seconds": null,
+    "guarded": {
+      "present": false,
+      "rows": 0,
+      "statuses": [],
+      "guard_stops": []
+    },
+    "tools": {
+      "guarded_move_calls": 3,
+      "skill_runner_calls": 1,
+      "rgbd_measure_calls": 4,
+      "checkpoint_compare_calls": 1,
+      "ik_move_calls": 4,
+      "gripper_cmd_calls": 4
+    },
+    "workspace_leak": {
+      "clean": true,
+      "hits": []
+    },
+    "infra_failed": false,
+    "infra_attempts": 0,
+    "jitter_s": 38.1
+  }
+]

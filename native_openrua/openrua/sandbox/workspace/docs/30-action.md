@@ -180,3 +180,27 @@ must combine width with wrist/agentview frames and, when available,
 wrench and TF motion.
 
 IK/FK convention: pass the target pose in `planning.planning_frame`. `guarded_move.py` sends `ik_link_name = machine.frames.hand` and an empty `frame_id` to `/compute_ik`, matching `ik_move.py`; the FK check compares the published world→hand TF for that same link. Do not mix a `panda_link8`-origin IK target with a `panda_hand`-origin TF target: they differ by a fixed rotation and produce a ~0.785 rad spurious orientation error.
+
+## P2/P3. Batch loops and RGB-D geometry (optional tools)
+
+For tasks where a single guarded plan is not enough, you may use the
+batch skill runner:
+
+```bash
+python3 tools/skill_runner.py skill.json
+```
+
+It keeps one ROS client for a whole sequence (perceive -> short move ->
+readback -> correct), enforces `max_wall_s` and `max_motion_stages`,
+supports a cancel file, and writes checkpoints. It returns tool-stage
+statuses; it never reports task success.
+
+For target geometry, write an `rgbd_measure.py` spec (camera, ROI, HSV
+range, z-range, optional plane removal) and read the 3D centroid, extent,
+point count, valid-depth ratio and reprojection overlay. To check what
+changed between two frames, run `checkpoint_compare.py` on the same
+camera; it tracks the named targets, measures relative displacement, and
+returns `uncertain` when a target is occluded or ambiguous.
+
+These are measurement and batching tools, not success detectors. When the
+task needs motion, still write a `plan.json` and use `guarded_move.py`.

@@ -86,3 +86,21 @@ before assuming an object is held. If a motion or release step fails,
 stop and re-measure: do not continue planning from the pre-action state.
 
 If the agent needs to grasp or release, include the measurement/chunk guards in the same guarded plan: measure width with public `/joint_states` (or `gripper_cmd.py` diagnostics), write `guards.min_gap_m` from that reading, and let `guarded_move.py` stop with `GUARD_ABORT` instead of continuing from a stale state. If a required sensor (e.g. wrench) is absent from `machine.yaml`, say so in the receipt; do not fabricate a value.
+
+## P7. Batch a skill, measure geometry, compare checkpoints
+
+When a task needs several perceive-move-readback corrections, put the
+sequence in one skill JSON and run `tools/skill_runner.py`. It reuses one
+ROS client/cache, enforces wall-clock and motion-stage budgets, honors a
+cancel file and saves checkpoints. It never reports task success.
+
+Measure candidate objects with `tools/perception/rgbd_measure.py`: give
+the camera, ROI, HSV and optional z-range/plane-removal, then read the 3D
+centroid, extent, point count, valid-depth ratio and overlay. Compare a
+before/after frame with `tools/perception/checkpoint_compare.py` on the
+same camera; it tracks the named targets, measures relative displacement,
+and returns `uncertain` when a target is occluded or ambiguous.
+
+These are aids, not proofs. Do not use a point count or a color mask as
+evidence the task is done; use `guarded_move.py` for motion and verify
+with fresh geometry plus the evaluator's own predicate.

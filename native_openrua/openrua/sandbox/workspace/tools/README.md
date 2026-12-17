@@ -35,3 +35,35 @@ or write your own programs using the native ROS interfaces (see docs).
 REQUIRED: for any physical motion that affects the task, write a plan.json and use `guarded_move.py`. Do not use `ik_move.py` or `fjt_send.py` as the primary execution path; they are diagnostic fallbacks. Use `gripper_cmd.py` only to measure/check finger width or as a release step inside a guarded plan. `lib/robot_client.py` + `guarded_move.py` are the default path. The raw `GripperCommand.position` is a command echo on some bridges; use the `/joint_states` finger joint (`gripper_cmd.py` prints `measured_per_finger_m` / `gap_m`) as one grasp signal, and always recheck with camera/TF/wrench.
 
 Gripper width convention: `machine.yaml` gripper `open`/`closed` and `unit` refer to each finger joint (e.g. `panda_right_finger_joint1`). With symmetric parallel jaws, `gap_m = 2 * measured_per_finger_m` is the nominal tip separation. A width reading between open and closed is necessary evidence that the fingers stopped on something; it is NOT sufficient proof of a secure grasp. Combine with a fresh camera frame and, if the machine publishes a wrench topic, contact/torque change. If no wrench actuator is in `machine.yaml`, force guards are unavailable — record that, do not invent contact data.
+
+## Batch skill runner and RGB-D measurement (P2/P3)
+
+For a task that needs several perceive-move-readback rounds without paying
+connection cost every step, write one skill JSON and run:
+
+```bash
+python3 tools/skill_runner.py skill.json
+```
+
+It reuses a single ROS client and sensor cache, enforces `max_wall_s` and
+`max_motion_stages`, honors a cancel file, saves checkpoints, and reports
+tool-stage statuses only. To measure geometry from RGB-D, first write a
+measurement spec:
+
+```bash
+python3 tools/perception/rgbd_measure.py --spec spec.json --out overlay.png --json measure.json
+```
+
+`rgbd_measure.py` returns each target's 3D centroid, world extent, point
+count, valid-depth ratio, pixel bbox and a reprojection overlay. To see
+what changed between two frames, run:
+
+```bash
+python3 tools/perception/checkpoint_compare.py --before before.json --after after.json
+```
+
+It tracks the named targets, measures relative displacement and reports
+`uncertain` when a target is occluded, missing, or otherwise ambiguous.
+These tools never decide task success; they only produce geometry and
+tool-stage statuses. `guarded_move.py` remains the required task-motion
+entry point.

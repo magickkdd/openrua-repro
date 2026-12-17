@@ -1,0 +1,8 @@
+{"episode": "capbench_nut_s0_B_p23", "jitter_s": 87.1}
+{"episode": "capbench_nut_s0_B_p23", "success": false, "steps_total": 710, "num_turns": 109, "wall_seconds": 718.252}
+{"episode": "capbench_restack_s0_B_p23", "jitter_s": 100.1}
+{"episode": "capbench_restack_s0_B_p23", "success": false, "steps_total": 300, "num_turns": 44, "wall_seconds": 272.48}
+{"episode": "capbench_twoarm_lift_s0_B_p23", "jitter_s": 63.4}
+{"episode": "capbench_twoarm_lift_s0_B_p23", "success": false, "steps_total": 153, "num_turns": 70, "wall_seconds": 521.497}
+{"episode": "capbench_handover_s0_B_p23", "jitter_s": 38.1}
+{"episode": "capbench_handover_s0_B_p23", "success": false, "steps_total": 0, "num_turns": 12, "wall_seconds": 55.564}
