@@ -1,0 +1,79 @@
+{
+  "total_episodes": 11,
+  "valid": 5,
+  "infra_failed": 6,
+  "valid_rows": [
+    {
+      "episode": "capbench_nut_s2_A",
+      "mode": "legacy",
+      "success": false,
+      "steps": 0,
+      "turns": 24,
+      "wall": 661.24
+    },
+    {
+      "episode": "capbench_nut_s3_A",
+      "mode": "legacy",
+      "success": false,
+      "steps": 0,
+      "turns": 27,
+      "wall": 748.772
+    },
+    {
+      "episode": "capbench_nut_s0_B",
+      "mode": "trusted",
+      "success": false,
+      "steps": 350,
+      "turns": 86,
+      "wall": 2400.041
+    },
+    {
+      "episode": "capbench_nut_s1_B",
+      "mode": "trusted",
+      "success": false,
+      "steps": 298,
+      "turns": 83,
+      "wall": 2400.039
+    },
+    {
+      "episode": "capbench_nut_s0_A",
+      "mode": "legacy",
+      "success": false,
+      "steps": 609,
+      "turns": 68,
+      "wall": 1292.092
+    }
+  ],
+  "infra_rows": [
+    {
+      "episode": "capbench_restack_s0_A",
+      "termination": "agent_exit_1",
+      "wall": 441.955
+    },
+    {
+      "episode": "capbench_nut_s3_B",
+      "termination": "agent_exit_1",
+      "wall": 195.319
+    },
+    {
+      "episode": "capbench_nut_s2_B",
+      "termination": "agent_exit_1",
+      "wall": 196.477
+    },
+    {
+      "episode": "capbench_nut_s4_A",
+      "termination": "agent_exit_1",
+      "wall": 200.496
+    },
+    {
+      "episode": "capbench_nut_s4_B",
+      "termination": "agent_exit_1",
+      "wall": 60.4
+    },
+    {
+      "episode": "capbench_nut_s1_A",
+      "termination": "agent_exit_1",
+      "wall": 282.119
+    }
+  ]
+}

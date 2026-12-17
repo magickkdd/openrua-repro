@@ -1,0 +1,92 @@
+{
+  "task_suite": "capbench_lift",
+  "task_id": 0,
+  "init_state_id": 0,
+  "task_language": "Pick up the red cube and lift it.",
+  "success": false,
+  "success_end_state": false,
+  "success_at": null,
+  "steps_total": 0,
+  "success_latched": false,
+  "wall_seconds": 250.299,
+  "agent_wall_seconds": 240.032,
+  "bridge_start_seconds": 3.001,
+  "termination": "wall_clock",
+  "agent_rc": 0,
+  "agent_final_message": "Live sensing is healthy and exposes multiple fixed views plus a wrist view. I’ve captured synchronized RGB/depth frames; next I’m extracting the cube’s red pixels and world coordinates from the best view.",
+  "operator_meta": {
+    "operator": "agent",
+    "agent": "codex",
+    "provider": "spacetime",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "medium",
+    "num_turns": 15,
+    "turn_completed": 0,
+    "num_commands": 5,
+    "num_file_changes": 0,
+    "num_agent_messages": 3,
+    "usage": {},
+    "rollout": {
+      "exists": true,
+      "lines": 46,
+      "token_count_events": 15,
+      "token_usage_records": 0,
+      "usage": {
+        "input_tokens": 76640,
+        "cached_input_tokens": 60106,
+        "output_tokens": 1374,
+        "reasoning_output_tokens": 222,
+        "total_tokens": 78014
+      }
+    },
+    "max_wall_min": 4.0
+  },
+  "preflight": {
+    "task_info": {
+      "ok": true,
+      "language": "Pick up the red cube and lift it.",
+      "name": "lift",
+      "id": 1
+    },
+    "checks": {
+      "nodes": {
+        "rc": 0,
+        "missing": [],
+        "count": 6
+      },
+      "topics": {
+        "rc": 0,
+        "missing": [],
+        "count": 36
+      },
+      "actions": {
+        "rc": 0,
+        "missing": [],
+        "count": 5
+      },
+      "services": {
+        "rc": 0,
+        "missing": [],
+        "count": 43
+      },
+      "joint_states_probe": {
+        "rc": 0
+      },
+      "camera_probe": {
+        "rc": 0
+      }
+    },
+    "reset": {
+      "ok": true,
+      "id": 2
+    },
+    "steps_after_reset": {
+      "ok": true,
+      "steps": 0,
+      "success_latched": false,
+      "id": 3
+    }
+  },
+  "native": true,
+  "backend": "native ROS 2 Humble + robosuite 1.5.1 + capx (no Docker)"
+}

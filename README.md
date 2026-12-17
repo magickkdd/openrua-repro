@@ -63,6 +63,47 @@ Two fresh independent Responses sessions per newly recorded video (pass 1 and pa
 
 Full report with per-event timestamps and evidence frames: [expanded_eval/review/behavior_review.md](expanded_eval/review/behavior_review.md) / [expanded_eval/review/behavior_review.json](expanded_eval/review/behavior_review.json). Scope: actual counts for these seven recorded videos only; no extrapolation to the full benchmark and no paper cross-configuration percentages.
 
+## P1 Improvement Results (guarded_move / trusted gripper)
+
+P1 adds `tools/action/guarded_move.py`, `tools/lib/robot_client.py`, real gripper-width readback, and updated action docs (`docs/30-action.md`, `docs/40-patterns.md`, `tools/README.md`). The stage-2 paired A/B plan was cut short by repeated provider 503/overload outages; the final B-only round ran each of the three previously-failing tasks once with the full P1 path (`gripper_mode=trusted`), one scene each.
+
+### B-only runs (P1 full, trusted)
+
+| Task | Result | Steps | Turns | Wall (s) | Tokens | Termination | guarded_move calls |
+|---|---|---|---|---|---|---|---|
+| `capbench_restack` | Fail | 0 | 26 | 200 | 277,081 | agent_finished | 0 |
+| `capbench_twoarm_lift` | Fail | 0 | 26 | 140 | 257,395 | agent_finished | 0 |
+| `capbench_handover` | Fail | 0 | 16 | 87 | 121,678 | agent_finished | 0 |
+
+All three runs had `readback_match=true`, a consistent model hash, a clean workspace-leak check, and no infra failure. **`guarded_move.py` was never actually invoked** (0 executions in `ops.jsonl`); the counts that appear in the logs are documentation/text mentions only.
+
+### Why the agent stopped before motion
+
+Each run stopped at perception: the agent could capture images but had no way to turn them into usable geometry (no `chafa`/`jp2`/`tesseract`, no inline image viewer in the agent's terminal). It declined to move because it could not reliably locate the target and feared a collision or a drop.
+
+### Comparison with original harness (expanded_eval)
+
+| Task | Original harness | P1 B-only |
+|---|---|---|
+| `restack` | Fail, 2690 steps, 131 turns, 1982 s | Fail, 0 steps, 26 turns, 200 s |
+| `twoarm_lift` | Fail, 1706 steps, 104 turns, 1973 s | Fail, 0 steps, 26 turns, 140 s |
+| `handover` | Fail (wall_clock), 20 steps, 99 turns, 2410 s | Fail, 0 steps, 16 turns, 87 s |
+
+The original harness also failed all three, but it did enter physical motion (20-2690 steps); the P1 runs stopped in perception and produced no motion, so P1's guarded motion path was not exercised on these tasks. This does not show a success improvement; it shows the perception bottleneck is upstream of the P1 motion tools.
+
+### Nut paired A/B (5 scenes)
+
+The 5 Nut scenes were paired within one bridge process (A=legacy, B=trusted). All five failed on both sides: b=0, c=0, b-c=0. Table: [nut_summary.md](p1_results/ab_runs/nut_summary.md).
+
+### Files
+
+- `p1_results/b_only/` - three task directories with `result.json`, `transcript.jsonl`, `ops.jsonl`, `rollout.jsonl`, `commands.sh`, `agent_command.json` and two keyframes each; plus `b_all_results.json`, `run.log`, `driver.log`.
+- `p1_results/ab_runs/` - `CHECKPOINT.json`, `STOP_CHECKPOINT.md`, `nut_ab_results.json`, `nut_summary.md`.
+- `p1_results/selftest/` - guarded-move receipts and plans from `p1_selftest` (single-arm), `p1_selftest_twoarm` (two-arm sync) and `p1_smoke` (lift).
+
+This is engineering evidence, not a claim of improved task success. The full 46-run formal A/B was not completed (provider outages); the paired-scene infrastructure is documented locally in `artifacts/p1c_final_v2/REPORT.md` and is not committed here.
+
+
 ## Environment and Versions
 
 - Workstation: Ubuntu 22.04.5 LTS, kernel 6.2.0-37-generic, NVIDIA GeForce RTX 4090 D 24 GB, driver 535.309.01, ROS 2 Humble (378 packages).

@@ -1,0 +1,6 @@
+{"episode": "capbench_restack_s0_B", "jitter_s": 107.8}
+{"episode": "capbench_restack_s0_B", "success": false, "steps_total": 0, "num_turns": 26, "wall_seconds": 200.082}
+{"episode": "capbench_twoarm_lift_s0_B", "jitter_s": 51.6}
+{"episode": "capbench_twoarm_lift_s0_B", "success": false, "steps_total": 0, "num_turns": 26, "wall_seconds": 140.087}
+{"episode": "capbench_handover_s0_B", "jitter_s": 57.8}
+{"episode": "capbench_handover_s0_B", "success": false, "steps_total": 0, "num_turns": 16, "wall_seconds": 86.948}

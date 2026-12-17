@@ -1,0 +1,1 @@
+{"steps": [{"type": "sync_delta", "arms": ["left", "right"], "frame": "world", "delta_world": [0, 0, 0.01], "max_step_m": 0.005, "seconds_per_step": 0.2, "guards": {"relative_drift_m": 0.05, "min_gap_m": 0.0, "max_wrench_delta_N": 10000}, "checkpoint_cameras": ["agentview"]}]}
