@@ -1,0 +1,49 @@
+{
+  "episode": "capbench_restack_s0_B_p2force",
+  "suite": "capbench_restack",
+  "scene_id": "scene_0",
+  "mode": "trusted",
+  "forced_p2": true,
+  "scene_sha256": "bbb7bf7f97157241b22224c15fe14c0677d18e5ee8dc05b1f6a5c8ecc05f222f",
+  "model_sha256_spec": "6fdf55bb2ffb5e192b21c391b60fcf4df7cac7a35e6bb971e473c49f5f48d70a",
+  "model_sha256_obs": "6fdf55bb2ffb5e192b21c391b60fcf4df7cac7a35e6bb971e473c49f5f48d70a",
+  "readback_sha256": "bbb7bf7f97157241b22224c15fe14c0677d18e5ee8dc05b1f6a5c8ecc05f222f",
+  "readback_match": true,
+  "success": true,
+  "success_end_state": true,
+  "steps_total": 2020,
+  "wall_seconds": 740.722,
+  "agent_wall_seconds": 740.698,
+  "termination": "agent_finished",
+  "num_turns": 112,
+  "num_commands": 42,
+  "tokens": {
+    "input_tokens": 3331642,
+    "cached_input_tokens": 3223362,
+    "output_tokens": 21605,
+    "reasoning_output_tokens": 11967,
+    "total_tokens": 3353247
+  },
+  "first_motion_seconds": null,
+  "guarded": {
+    "present": false,
+    "rows": 0,
+    "statuses": [],
+    "guard_stops": []
+  },
+  "tools": {
+    "skill_runner_exec": 15,
+    "guarded_move_exec": 26,
+    "rgbd_measure_exec": 7,
+    "ik_move_exec": 4,
+    "gripper_cmd_exec": 6,
+    "blocked_count": 0
+  },
+  "workspace_leak": {
+    "clean": true,
+    "hits": []
+  },
+  "infra_failed": false,
+  "infra_attempts": 0,
+  "jitter_s": 71.6
+}

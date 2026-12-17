@@ -1,0 +1,20 @@
+[
+ {
+  "name": "restack",
+  "rc": 0,
+  "view_image_calls": 0,
+  "answer": "{\"red_cube\":{\"pixel\":[307,310]},\"green_cube\":{\"pixel\":[307,307]},\"relationship\":\"green_on_top_of_red\",\"stack_pixel\":[307,309],\"free_table_bbox\":[340,330,410,385]}"
+ },
+ {
+  "name": "twoarm_lift",
+  "rc": 0,
+  "view_image_calls": 0,
+  "answer": "{\"pot_body\":{\"pixel\":[323,291]},\"handle_1\":{\"pixel\":[305,261],\"color\":\"green\"},\"handle_2\":{\"pixel\":[341,325],\"color\":\"blue\"}}"
+ },
+ {
+  "name": "handover",
+  "rc": 0,
+  "view_image_calls": 0,
+  "answer": "{\"hammer_head\":{\"pixel\":[89,280],\"image\":\"agentview\"},\"hammer_handle\":{\"pixel\":[111,249],\"image\":\"agentview\"}}"
+ }
+]

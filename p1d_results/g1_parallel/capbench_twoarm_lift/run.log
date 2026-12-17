@@ -1,0 +1,2 @@
+{"episode": "capbench_twoarm_lift_s0_B", "jitter_s": 75.9}
+{"episode": "capbench_twoarm_lift_s0_B", "success": false, "steps_total": 850, "num_turns": 146, "wall_seconds": 2003.625}

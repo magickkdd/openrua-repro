@@ -2,7 +2,7 @@
 
 Cross-cutting habits that save turns and time.
 
-## P0. Start with the guarded plan
+## P0. Start with one short guarded stage
 
 The first physical motion command in a task should be:
 
@@ -10,9 +10,17 @@ The first physical motion command in a task should be:
 python3 tools/action/guarded_move.py plan.json
 ```
 
-Read the JSONL receipt before planning the next step. A plan failure or
-`GUARD_ABORT` is an execution failure, not evidence that the task object is
-held; take a new camera/TF/joint-state measurement first.
+Write a plan for ONE short stage (an approach, a short move, a gripper
+command) — not the whole task. After it, read the JSONL receipt, take a
+fresh camera frame, view it with `view_image`, and decide the next short
+stage. A plan failure or `GUARD_ABORT` is an execution failure, not
+evidence that the task object is held; take a new camera/TF/joint-state
+measurement first.
+
+Perception loop: `cam_snap → view_image → pick a pixel/region → px2world
+or rgbd_measure`. If a frame is unclear, change camera (birdview /
+frontview / sideview / agentview / wrist) or make an RGB-D measurement;
+do not stop just because the first view was ambiguous.
 
 ## P1. Act → verify, every time
 
@@ -104,3 +112,14 @@ and returns `uncertain` when a target is occluded or ambiguous.
 These are aids, not proofs. Do not use a point count or a color mask as
 evidence the task is done; use `guarded_move.py` for motion and verify
 with fresh geometry plus the evaluator's own predicate.
+
+## P8. Skill-runner-only mode
+
+If `require_skill_runner` is present at the workspace root, do not call
+`guarded_move.py`, `ik_move.py`, `gripper_cmd.py`, `rgbd_measure.py` or
+`checkpoint_compare.py` directly: they return `BLOCKED`. Write one skill
+JSON with every perceive -> move -> readback -> correct stage and run
+`python3 tools/skill_runner.py skill.json`. It reuses a single ROS client,
+enforces `max_wall_s` and `max_motion_stages`, honors a cancel file and
+saves checkpoints. This is the only path that will actually move the
+robot in this mode.

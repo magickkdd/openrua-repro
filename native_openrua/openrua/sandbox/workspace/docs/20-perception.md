@@ -69,10 +69,15 @@ section: what → port → CLI → rclpy → tool → notes.
 - A `camera_set` entry instead gives a topic pattern and a command that
   lists the cameras the scene has.
 
-### B2. Grab a color frame
+### B2. Grab a color frame and actually look at it
 
-- **Tool**: `python3 tools/perception/cam_snap.py <name>` → `<name>.png`,
-  then open the PNG (read the file).
+- **Tool**: `python3 tools/perception/cam_snap.py <name>` → `<name>.png`.
+- **Then view it with the `view_image` tool** (call `view_image` with the
+  PNG path). The terminal cannot show a PNG; `cat`/text tools only give
+  you bytes. `view_image` returns the image to your own visual input, so
+  use it for every camera frame you need to reason about.
+- **Closed loop**: `cam_snap → view_image → choose a pixel or region →
+  px2world / rgbd_measure`. Only public camera images are passed.
 - **rclpy**: subscribe to the entry's `color` topic, convert with
   `cv_bridge.CvBridge().imgmsg_to_cv2(msg, "bgr8")`.
 

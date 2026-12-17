@@ -1,0 +1,1 @@
+{"pot_body":{"pixel":[323,291]},"handle_1":{"pixel":[305,261],"color":"green"},"handle_2":{"pixel":[341,325],"color":"blue"}}

@@ -14,6 +14,20 @@ agent-owned `plan.json`. Execute it with:
 python3 tools/action/guarded_move.py plan.json
 ```
 
+**One plan = one short stage.** Write a small plan for the next short
+action (for example: approach pose, or one short move, or one gripper
+command), run it, read `guarded_move_receipts/receipt.jsonl`, observe
+again with a fresh camera frame, then write the next plan. Do not try to
+encode the whole task in one long plan: a short stage keeps the receipt
+attributable and lets you correct between stages.
+
+Plan step types: `ik_fjt` (multi-seed IK → trajectory → FK check),
+`sync_delta` (two-arm coordinated delta with guards), `gripper`
+(generic open/close/part-way command; records target position, measured
+finger gap and checkpoints; optional `min_gap_m`/`max_gap_m` guards) and
+`release` (open after a DONE step). See the header of
+`tools/action/guarded_move.py` for the exact fields.
+
 Do not begin the task with `ik_move.py`, `fjt_send.py`, shell background
 clients, or a raw gripper action. Those commands are diagnostic/recovery
 interfaces. The guarded tool is the only path that produces an auditable

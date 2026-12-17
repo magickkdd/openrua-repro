@@ -67,3 +67,33 @@ It tracks the named targets, measures relative displacement and reports
 These tools never decide task success; they only produce geometry and
 tool-stage statuses. `guarded_move.py` remains the required task-motion
 entry point.
+
+## Skill-runner-only mode (require_skill_runner)
+
+When a file named `require_skill_runner` exists at the workspace root,
+this workspace is in skill-runner-only mode. In that mode the only
+authorized task entry point is:
+
+```bash
+python3 tools/skill_runner.py skill.json
+```
+
+`guarded_move.py`, `ik_move.py`, `gripper_cmd.py`, `fjt_send.py`,
+`base_goto.py`, `rgbd_measure.py` and `checkpoint_compare.py` refuse to
+run directly and print `{"status":"BLOCKED",...}`. Put every
+perceive/move/readback/correct step into one skill JSON and run it once;
+the skill runner reuses one ROS client and enforces the wall-clock and
+motion-stage budgets.
+
+## Looking at camera images
+
+`cam_snap.py` saves a PNG; the terminal cannot display pixels. Call the
+**`view_image`** tool on the saved path to bring the frame into your
+visual input, then choose a pixel or region and use `px2world.py` /
+`rgbd_measure.py` for geometry. Closed loop: `cam_snap → view_image →
+pixel/region → px2world / rgbd_measure`. Only public camera images are
+passed.
+
+`guarded_move.py` accepts `ik_fjt`, `sync_delta`, `gripper` and
+`release` steps. Use one short stage per plan; the `gripper` step records
+its target position, the measured finger gap and checkpoints.

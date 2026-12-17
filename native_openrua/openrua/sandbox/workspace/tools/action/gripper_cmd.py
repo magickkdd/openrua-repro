@@ -26,6 +26,10 @@ from sensor_msgs.msg import JointState
 
 
 def main() -> None:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
+    from robot_client import skill_runner_required
+    if skill_runner_required():
+        raise SystemExit('{"status":"BLOCKED","reason":"skill_runner required"}')
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("target", help="open, closed, or a position in the entry's unit")

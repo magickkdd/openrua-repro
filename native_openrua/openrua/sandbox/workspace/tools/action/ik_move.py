@@ -35,6 +35,10 @@ def parse_args(argv=None):
 
 
 def main(argv=None) -> None:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
+    from robot_client import skill_runner_required
+    if skill_runner_required():
+        raise SystemExit('{"status":"BLOCKED","reason":"skill_runner required"}')
     args = parse_args(argv)
     x, y, z, qx, qy, qz, qw = (getattr(args, name)
                                for name in ("x", "y", "z", "qx", "qy", "qz", "qw"))

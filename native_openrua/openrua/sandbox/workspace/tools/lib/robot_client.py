@@ -317,3 +317,12 @@ class RobotClient:
     def close(self):
         self.node.destroy_node()
         rclpy.shutdown()
+
+
+def skill_runner_required() -> bool:
+    """True when this workspace is in skill-runner-only mode."""
+    try:
+        root = resolve_workspace_root()
+    except FileNotFoundError:
+        return False
+    return (root / "require_skill_runner").exists()

@@ -52,6 +52,10 @@ def positional_last(argv: list[str]) -> list[str]:
 
 
 def main() -> int:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
+    from robot_client import skill_runner_required
+    if skill_runner_required():
+        raise SystemExit('{"status":"BLOCKED","reason":"skill_runner required"}')
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("positions", help="comma-separated joint positions, radians")

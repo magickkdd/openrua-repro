@@ -1,0 +1,1 @@
+{"red_cube":{"pixel":[307,310]},"green_cube":{"pixel":[307,307]},"relationship":"green_on_top_of_red","stack_pixel":[307,309],"free_table_bbox":[340,330,410,385]}

@@ -146,6 +146,82 @@ With P1 alone the agent stopped at perception (0 `guarded_move` executions, 0 st
 - `native_openrua/openrua/sandbox/workspace/tools/skill_runner.py`, `tools/perception/rgbd_measure.py`, `tools/perception/checkpoint_compare.py` and updated `docs/30-action.md`, `docs/40-patterns.md`, `tools/README.md` - the P3 workspace state used for these runs.
 
 
+
+## P1d / G1 / P2-forced results (2026-12-18)
+
+### P1d changes
+
+- **`view_image` channel**: Codex CLI 0.116.0 has a built-in `view_image` tool; with the `spacetime` Responses provider it returns the PNG to the model as an `input_image` content block (verified offline and in the four G1 runs). No proxy or adapter was needed. Workspace docs now describe the loop `cam_snap -> view_image -> pixel/region -> px2world / rgbd_measure` (`docs/20-perception.md`, `docs/40-patterns.md`, `tools/README.md`).
+- **`guarded_move.py` gripper step**: generic `gripper` step `{arm, position, effort, min_gap_m, max_gap_m}` records the commanded target position, the measured finger gap from `/joint_states`, checkpoints and optional gap guards; `release` also records the measured gap. Docs now state "one plan = one short stage" (`docs/30-action.md`, `docs/40-patterns.md`).
+- **P2-forced mode** (used for the `p2force` runs only): a `require_skill_runner` marker in the workspace root makes the direct CLIs (`guarded_move.py`, `ik_move.py`, `gripper_cmd.py`, `fjt_send.py`, `base_goto.py`, `rgbd_measure.py`, `checkpoint_compare.py`) print `{"status":"BLOCKED"}`; only `skill_runner.py` executes. Without the marker the template behaves as before.
+
+### G0 offline vision gate (no simulation)
+
+Three first frames of Restack / Two-arm Lift / Handover, fresh session each, `gpt-6-luna` / medium, only public camera images: **3/3 correct** (`view_image` called 1 / 1 / 2 times).
+
+| Task | Answer (pixels in the given view) |
+|---|---|
+| `restack` | `green_on_top_of_red`, red [307,310], green [307,307], free table bbox [340,330,410,385] |
+| `twoarm_lift` | pot [323,291], green handle [305,261], blue handle [341,325] |
+| `handover` | hammer head [89,280], handle [111,249] (agentview) |
+
+### G1 runs (P1d, one scene per task, `scene_0`, trusted, 40 min)
+
+| Run | Task | Success | Steps | Turns | Wall (s) | guarded_move exec | Receipt | Termination | Tokens |
+|---|---|---:|---:|---:|---:|---:|---|---|---:|
+| G1 parallel | `capbench_restack` | **True** | 1760 | 168 | 921 | 36 | yes (DONE) | agent_finished | 4,550,547 |
+| G1 parallel | `capbench_nut` | False | 1100 | 165 | 2400 | 20 | yes (DONE) | wall_clock | 3,962,655 |
+| G1 parallel | `capbench_twoarm_lift` | False | 850 | 146 | 2004 | 25 | yes (DONE) | agent_finished | 3,552,701 |
+| G1 parallel | `capbench_handover` | False | 954 | 179 | 2400 | 23 | yes (DONE) | wall_clock | 5,166,472 |
+| G1 serial | `capbench_restack` | **True** | 1160 | 106 | 992 | 19 | yes (DONE) | agent_finished | 1,839,916 |
+
+`first_motion_seconds` is **不可得** for all runs: this runner's `ops.jsonl` rows carry `t0=null`.
+
+### P2-forced runs (`require_skill_runner`, one scene per task, trusted, 40 min)
+
+| Task | Success | Steps | Turns | Wall (s) | skill_runner exec | guarded_move direct exec | Termination | Tokens |
+|---|---:|---:|---:|---:|---:|---:|---|---:|
+| `capbench_restack` | **True** | 2020 | 112 | 741 | 12 | 0 (via skill_runner) | agent_finished | 3,353,247 |
+| `capbench_nut` | False | 0 | 66 | 395 | 4 | 0 (via skill_runner) | agent_finished | 1,159,611 |
+| `capbench_twoarm_lift` | False | 1318 | 210 | 2400 | 22 | 0 (via skill_runner) | wall_clock | 6,757,453 |
+| `capbench_handover` | False | 33 | 70 | 423 | 6 | 0 (via skill_runner) | agent_finished | 1,517,034 |
+
+### Complete four-task table (all rounds)
+
+`guarded_move exec` is the exact count of executed `python3 tools/action/guarded_move.py` commands in `ops.jsonl` (text mentions excluded). "P3" is `rgbd_measure.py` executions / guarded checkpoint PNGs.
+
+| Round | Task | Success | Steps | Turns | Wall (s) | guarded_move exec | guarded_move really called | P1d (view_image / gripper step) | P3 (rgbd_measure / checkpoints) |
+|---|---|---:|---:|---:|---:|---:|---|---|---|
+| P1 B-only | `capbench_restack` | False | 0 | 26 | 200 | 0 | no | no | - |
+| P1 B-only | `capbench_twoarm_lift` | False | 0 | 26 | 140 | 0 | no | no | - |
+| P1 B-only | `capbench_handover` | False | 0 | 16 | 87 | 0 | no | no | - |
+| P3 (P2+P3) | `capbench_nut` | False | 710 | 109 | 718 | 14 | yes | no | 11 / 34 |
+| P3 (P2+P3) | `capbench_restack` | False | 300 | 44 | 272 | 3 | yes | no | 10 / 14 |
+| P3 (P2+P3) | `capbench_twoarm_lift` | False | 153 | 70 | 521 | 5 | yes | no | 8 / 18 |
+| P3 (P2+P3) | `capbench_handover` | False | 0 | 12 | 56 | 0 | no | no | 0 / 0 |
+| P1d G1 | `capbench_restack` | **True** | 1760 | 168 | 921 | 36 | yes | yes | 22 / 36 |
+| P1d G1 | `capbench_nut` | False | 1100 | 165 | 2400 | 20 | yes | yes | 3 / 34 |
+| P1d G1 | `capbench_twoarm_lift` | False | 850 | 146 | 2004 | 25 | yes | yes | 0 / 0 |
+| P1d G1 | `capbench_handover` | False | 954 | 179 | 2400 | 23 | yes | yes | 0 / 0 |
+| P2-forced | `capbench_restack` | **True** | 2020 | 112 | 741 | 0 (12x via skill_runner) | yes (inside skill_runner) | yes | 0 / 62 |
+| P2-forced | `capbench_nut` | False | 0 | 66 | 395 | 0 (4x via skill_runner) | yes (inside skill_runner) | yes | 0 / 0 |
+| P2-forced | `capbench_twoarm_lift` | False | 1318 | 210 | 2400 | 0 (22x via skill_runner) | yes (inside skill_runner) | yes | 0 / 0 |
+| P2-forced | `capbench_handover` | False | 33 | 70 | 423 | 0 (6x via skill_runner) | yes (inside skill_runner) | yes | 0 / 2 |
+
+### Parallel run notes
+
+- Concurrency: two G1 runs in parallel (nut + restack) while p2force twoarm_lift was still active = 3 concurrent API sessions; after restack finished, two more G1 runs were added (twoarm_lift + handover). Peak 3 concurrent API sessions with distinct `ROS_DOMAIN_ID` (225 p2force; 226-229 G1) and isolated output directories.
+- API errors: 0 (no 503/concurrency/auth). 3 transient `Reconnecting 1/5 (Transport error: timeout)` events (nut 2, handover 1) recovered.
+- Resources: each bridge about 1.1-1.3 GB RSS (3 bridges ~3.5 GB); host RAM used 13-14 / 125 GB. GPU VRAM (18.5 GB) belongs to `hf_openai_server.py`, not the OpenRUA bridges (CPU/EGL rendering).
+- Speed: G1 restack parallel 921 s vs serial 992 s (-7%); four-task G1 parallel span 57.6 min vs the sum of serial agent wall times 128.8 min (~2.2x faster).
+
+### Files
+
+- `p1d_results/g0/` - G0 answers and `g0_results.json`.
+- `p1d_results/g1_serial/` and `p1d_results/g1_parallel/` - per task `result.json`, `transcript.jsonl`, `ops.jsonl`, `rollout.jsonl`, `receipt.jsonl`, `run.log`, `b_all_results.json`/`b_results.json` and 3 keyframes (agentview initial/mid/final).
+- `p2force_results/` - per task the same set plus `p2force_results.json`, `p2force_all_results.json`, `run.log`, `driver.log`, `receipts/` (skill_run receipts) and 2-3 keyframes.
+- `native_openrua/openrua/sandbox/workspace/` - P1d and P2-forced updates (`guarded_move.py` gripper step, `robot_client.py` `skill_runner_required`, CLI guards, updated docs, P3 tools).
+
 ## Environment and Versions
 
 - Workstation: Ubuntu 22.04.5 LTS, kernel 6.2.0-37-generic, NVIDIA GeForce RTX 4090 D 24 GB, driver 535.309.01, ROS 2 Humble (378 packages).
@@ -181,6 +257,8 @@ runs/                          # selected configs/results/commands/videos for of
 review/                        # behavior_review.md/json, pass1/pass2 outputs
 expanded_eval/                 # 7-run summary tables and expanded behavior review
 p3_results/                    # P3 four-task runs (result/transcript/ops/rollout + checkpoints)
+p1d_results/                   # P1d G0 vision answers, G1 serial/parallel runs (result/transcript/ops/rollout + keyframes)
+p2force_results/               # P2-forced skill_runner-only runs (result/transcript/ops/rollout/receipts + keyframes)
 ```
 
 Full trajectories, transcripts, rollout logs, camera frames, workspaces, complete logs, contact sheets and behavior-review evidence frames are in the Hugging Face dataset: **https://huggingface.co/datasets/A2bao/openrua-repro-artifacts** (private; mirror: https://hf-mirror.com/datasets/A2bao/openrua-repro-artifacts).

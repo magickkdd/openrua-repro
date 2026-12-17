@@ -359,6 +359,8 @@ def spec_from_args(args) -> dict:
 
 
 def main() -> None:
+    if (workspace_root() / "require_skill_runner").exists():
+        raise SystemExit('{"status":"BLOCKED","reason":"skill_runner required"}')
     if disabled("OPENRUA_P3"):
         print(json.dumps({"status": "DISABLED", "tool": "rgbd_measure"}))
         return

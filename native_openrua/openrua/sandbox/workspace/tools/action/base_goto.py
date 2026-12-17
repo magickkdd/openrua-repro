@@ -39,6 +39,10 @@ def _read_odom(node, odom, timeout=10.0):
 
 
 def main() -> None:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
+    from robot_client import skill_runner_required
+    if skill_runner_required():
+        raise SystemExit('{"status":"BLOCKED","reason":"skill_runner required"}')
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     if len(args) not in (2, 3):
         raise SystemExit(__doc__)

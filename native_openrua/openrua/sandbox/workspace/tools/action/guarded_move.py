@@ -16,6 +16,11 @@ Plan steps (type):
               seconds_per_step, frame}
              One process sends both arms before waiting, then checks
              public state; violation stops both and returns GUARD_ABORT.
+  gripper:  {arm, position, effort, min_gap_m, max_gap_m}
+             Generic gripper command (close, open, or a part-way position).
+             Records the commanded target, the action result and the measured
+             finger gap from /joint_states. Agent-chosen min_gap_m/max_gap_m
+             abort the step (GUARD_ABORT) when the measured gap is outside.
   release:  {arm, position, effort}
              Requires the previous step status DONE; open the gripper.
 """
@@ -29,7 +34,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
-from robot_client import RobotClient, resolve_workspace_root
+from robot_client import RobotClient, resolve_workspace_root, skill_runner_required
 
 
 def write_receipt(path, rows):
@@ -164,13 +169,35 @@ def run(plan, client, out_dir):
                 if not aborted:
                     row["pair_drift_final"] = row["steps"][-1].get("pair_drift") if row["steps"] else None
 
+            elif typ == "gripper":
+                res = client.gripper_command(step["position"], step.get("effort"), step.get("arm"))
+                row["target_position"] = float(step["position"])
+                row["gripper"] = res
+                meas = res.get("measured") or {}
+                row["measured_per_finger"] = meas.get("measured_per_finger")
+                row["measured_gap_m"] = meas.get("gap_m")
+                if res.get("status") != "DONE":
+                    row.update(status="GRIPPER_FAIL", stop="gripper action failed")
+                else:
+                    gap = row.get("measured_gap_m")
+                    lo_gap = step.get("min_gap_m")
+                    hi_gap = step.get("max_gap_m")
+                    if gap is not None and lo_gap is not None and gap < float(lo_gap):
+                        row.update(status="GUARD_ABORT", stop="gap_below_min")
+                    elif gap is not None and hi_gap is not None and gap > float(hi_gap):
+                        row.update(status="GUARD_ABORT", stop="gap_above_max")
+
             elif typ == "release":
                 if last_status != "DONE":
                     row.update(status="BLOCKED", stop="previous step did not complete")
                     receipts.append(row)
                     break
                 res = client.gripper_command(step["position"], step.get("effort"), step.get("arm"))
+                row["target_position"] = float(step["position"])
                 row["gripper"] = res
+                meas = res.get("measured") or {}
+                row["measured_per_finger"] = meas.get("measured_per_finger")
+                row["measured_gap_m"] = meas.get("gap_m")
                 if res.get("status") != "DONE":
                     row.update(status="RELEASE_FAIL", stop="gripper action failed")
 
@@ -194,6 +221,8 @@ def run(plan, client, out_dir):
 
 
 def main():
+    if skill_runner_required():
+        raise SystemExit('{"status":"BLOCKED","reason":"skill_runner required"}')
     if len(sys.argv) < 2:
         raise SystemExit("usage: python3 tools/action/guarded_move.py plan.json")
     plan_path = Path(sys.argv[1]).resolve()

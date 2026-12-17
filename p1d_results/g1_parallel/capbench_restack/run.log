@@ -1,0 +1,2 @@
+{"episode": "capbench_restack_s0_B", "jitter_s": 43.2}
+{"episode": "capbench_restack_s0_B", "success": true, "steps_total": 1760, "num_turns": 168, "wall_seconds": 921.127}

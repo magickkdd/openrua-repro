@@ -1,0 +1,2 @@
+{"episode": "capbench_handover_s0_B", "jitter_s": 37.5}
+{"episode": "capbench_handover_s0_B", "success": false, "steps_total": 954, "num_turns": 179, "wall_seconds": 2400.111}
