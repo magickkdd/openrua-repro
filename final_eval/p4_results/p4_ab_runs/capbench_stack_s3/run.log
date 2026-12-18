@@ -1,0 +1,1 @@
+{"tag": "P4_geometry_v1", "suite": "capbench_stack", "task": "stack", "scene_idx": 3, "success": true, "steps_total": 799, "wall_seconds": 37.532, "termination": "agent_finished"}

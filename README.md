@@ -8,6 +8,30 @@ Native (no-Docker) reproduction of the OpenRUA zero-abstraction **workspace-as-h
 - Full artifact dataset (private): [https://huggingface.co/datasets/A2bao/openrua-repro-artifacts](https://huggingface.co/datasets/A2bao/openrua-repro-artifacts) - mirror used from the workstation: [https://hf-mirror.com/datasets/A2bao/openrua-repro-artifacts](https://hf-mirror.com/datasets/A2bao/openrua-repro-artifacts)
 - Behavior review (independent-session re-review, same model): [review/behavior_review.md](review/behavior_review.md) / [review/behavior_review.json](review/behavior_review.json)
 
+## P4 — Geometry-Guided Closed-Loop Manipulation (2026-12-19, `P4_geometry_v1`)
+
+P4 replaces the ad-hoc per-step agent motion loop with a deterministic Python skill
+(`tools/skills/p4_manipulate.py`) that does camera RGB-D geometry, multi-seed IK, gripper
+control, closed-loop verification and retry in one process; the agent (`gpt-6-luna`,
+spacetime responses, medium, seed 0, 20 min) calls the skill once per episode.
+
+Formal 11-episode result on the same scenes as the A/B evaluation:
+
+| Task | scene | A (orig) | B (P1d G1) | P4 |
+|---|---:|---|---|---|
+| nut | 0-4 | 0/5 | 0/5 | 0/5 |
+| restack | 0, 2 | 2/2 | 0/2 | 1/2 |
+| stack | 0, 3 | 2/2 | 1/2 | 2/2 |
+| wipe | 3, 4 | 0/2 | 0/2 | 0/2 |
+| **total** | 11 | **4/11** | **1/11** | **3/11** |
+
+The P4 target (Nut >=4/5, total >=9/11) was **not met**. Full per-episode table,
+failure analysis and boundary: `final_eval/P4_RESULTS.md`; design: `OPENRUA_P4_GEOMETRY_CONTROL.md`.
+Code: `final_eval/p4_code/`; demos: `final_eval/p4_demos/`; raw runs/transcripts:
+`final_eval/p4_results/`. Large frames and workspaces are in the HF dataset
+`A2bao/openrua-repro-artifacts` under `p4/`.
+
+
 ## 数据与产物
 
 - Hugging Face（正式）: https://huggingface.co/datasets/A2bao/openrua-repro-artifacts

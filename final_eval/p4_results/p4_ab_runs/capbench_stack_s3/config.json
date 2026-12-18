@@ -1,0 +1,604 @@
+{
+  "task": {
+    "benchmark": "capbench",
+    "loader": "openrua.robot.sim.bridge.environments.capbench",
+    "suites": [
+      "capbench_lift",
+      "capbench_stack",
+      "capbench_nut",
+      "capbench_restack",
+      "capbench_wipe",
+      "capbench_twoarm_lift",
+      "capbench_handover"
+    ],
+    "init_states": "random-reset",
+    "split": "target",
+    "task_language": {
+      "lift": "Pick up the red cube and lift it.",
+      "stack": "Pick up the red cube and gently stack it on top of the green cube, then release it.",
+      "nut": "Grasp and insert the square nut with its handle onto the small square peg.",
+      "restack": "Gently place the red cube on top of the green cube and then open the gripper. Nothing should be dropped from a height.",
+      "wipe": "Wipe up the brown spill.",
+      "twoarm_lift": "The two arms should coordinate to lift a pot. Arm 0 should grasp handle 0, and Arm 1 should grasp handle 1. Then both arms should lift the pot up at the same height.",
+      "handover": "Arm 0 should pick up the hammer, lift it, and hand it over to Arm 1. Arm 1 should then grasp the hammer handle (not hammer head). The z-value of hammer must be between 0.15 and 0.20 during the handover to count as a success."
+    }
+  },
+  "protocol": {
+    "trials_per_task": 100,
+    "max_turns": 500,
+    "active_wall_clock_minutes": 240.0,
+    "resume_on_quota_wall": true,
+    "max_quota_wait_minutes": 360.0,
+    "max_suspensions": 4,
+    "clock": {
+      "mode": "paused"
+    },
+    "horizon": 1000000000,
+    "base_cmd_policy": "queue",
+    "base_cmd_queue": 4,
+    "stall_probe_timeout_s": 600.0,
+    "limits": {
+      "internet": "model-only",
+      "web_search": false,
+      "account_connectors": false
+    }
+  },
+  "agent": {
+    "auth": {
+      "mode": "native"
+    },
+    "name": "claude-code",
+    "model": "claude-opus-5",
+    "options": {
+      "effort": "high"
+    }
+  },
+  "machine": {
+    "backend": {
+      "kind": "sim",
+      "ros_distro": "humble",
+      "image": "openrua-sim-robosuite",
+      "sandbox_image": "openrua-sandbox-humble",
+      "gpus": false,
+      "simulator": {
+        "engine": "openrua.robot.sim.bridge.engines.robosuite"
+      }
+    },
+    "workspace_template": "workspace",
+    "engine_model": "Panda",
+    "controller": "JOINT_POSITION",
+    "controller_kp_scale": 1.0,
+    "cameras": {
+      "resolution": [
+        640,
+        480
+      ],
+      "types": {
+        "openrua-sim": {
+          "model": "OpenRUA simulation camera",
+          "driver": "the OpenRUA simulation bridge",
+          "topics": {
+            "color": "/{name}/color/image_raw",
+            "info": "/{name}/color/camera_info",
+            "depth": "/{name}/depth/image_raw"
+          },
+          "depth": {
+            "encoding": "32FC1",
+            "aligned_to_color": true
+          }
+        }
+      },
+      "rate_hz": 2.0,
+      "render_mode": "on_demand",
+      "record": [
+        "agentview",
+        "robot0_eye_in_hand"
+      ]
+    },
+    "control": {
+      "gripper": {
+        "settle_steps": 10
+      },
+      "trajectory": {
+        "goal_tolerance_rad": 0.05,
+        "settle_steps": 20
+      }
+    },
+    "ports": {
+      "twist": "/servo_node/delta_twist_cmds",
+      "trajectory": "/panda_arm_controller/follow_joint_trajectory",
+      "gripper": "/franka_gripper/gripper_action",
+      "wrench": "/franka_robot_state_broadcaster/external_wrench"
+    },
+    "joint_name_map": {
+      "robot0_": "panda_",
+      "gripper0_": "panda_"
+    },
+    "robot": {
+      "model": "Franka Emika Panda",
+      "description": "7-joint robot arm with a parallel-jaw gripper"
+    },
+    "frames": {
+      "world": "world",
+      "base": "panda_link0",
+      "hand": "panda_hand"
+    },
+    "arm": {
+      "joints": [
+        "panda_joint1",
+        "panda_joint2",
+        "panda_joint3",
+        "panda_joint4",
+        "panda_joint5",
+        "panda_joint6",
+        "panda_joint7"
+      ],
+      "limits_rad": [
+        [
+          -2.9,
+          2.9
+        ],
+        [
+          -1.76,
+          1.76
+        ],
+        [
+          -2.9,
+          2.9
+        ],
+        [
+          -3.07,
+          -0.07
+        ],
+        [
+          -2.9,
+          2.9
+        ],
+        [
+          -0.02,
+          3.75
+        ],
+        [
+          -2.9,
+          2.9
+        ]
+      ]
+    },
+    "gripper": {
+      "joint": "panda_right_finger_joint1",
+      "unit": "m",
+      "open": 0.04,
+      "closed": 0.0,
+      "max_effort": 30.0,
+      "holds_partway": false,
+      "effort_honoured": false
+    },
+    "hand": {
+      "tcp_offset_m": 0.1034
+    },
+    "planning": {
+      "moveit": true,
+      "move_action": "/move_action",
+      "ik_service": "/compute_ik",
+      "group": "panda_arm",
+      "planning_frame": "world"
+    },
+    "tf": {
+      "hand": false,
+      "base_body": "robot0_base",
+      "hand_body": "robot0_right_hand"
+    },
+    "notes": {
+      "timing": [
+        "At the start of an episode the scene may not have settled; objects can sit slightly above their supports until commands run."
+      ],
+      "joint_trajectory": [
+        "Give large moves 2 to 4 s; shorter durations overshoot.",
+        "A tolerance violation at the end of a long goal is usually controller lag, not an obstruction; resending the same goal typically converges."
+      ],
+      "gripper": [
+        "The reported finger position takes a few ticks to settle, and the measured full opening sits slightly under open."
+      ],
+      "camera": [
+        "Side-view cameras overestimate the height of low, flat objects near their edges; cross-view disagreement on such objects usually traces to this."
+      ],
+      "odometry": [
+        "Arm contact and reaction forces can move the mobile base by centimetres; re-read odometry after arm work before trusting a stored base pose."
+      ],
+      "planning": [
+        "IK reads poses, and FK returns them, in planning.planning_frame whatever the message headers say; leave frame_id empty in IK requests.",
+        "Collision meshes carry about a centimetre of padding; trust measurements over nominals.",
+        "IK and FK requests hang when their robot_state carries joints outside the arm, finger joints included; seed them with the arm joints only."
+      ]
+    },
+    "arms": [
+      {
+        "label": "",
+        "joints": [
+          "panda_joint1",
+          "panda_joint2",
+          "panda_joint3",
+          "panda_joint4",
+          "panda_joint5",
+          "panda_joint6",
+          "panda_joint7"
+        ],
+        "limits_rad": [
+          [
+            -2.9,
+            2.9
+          ],
+          [
+            -1.76,
+            1.76
+          ],
+          [
+            -2.9,
+            2.9
+          ],
+          [
+            -3.07,
+            -0.07
+          ],
+          [
+            -2.9,
+            2.9
+          ],
+          [
+            -0.02,
+            3.75
+          ],
+          [
+            -2.9,
+            2.9
+          ]
+        ],
+        "gripper": {
+          "joint": "panda_right_finger_joint1",
+          "unit": "m",
+          "open": 0.04,
+          "closed": 0.0,
+          "max_effort": 30.0,
+          "holds_partway": false,
+          "effort_honoured": false
+        },
+        "ports": {
+          "trajectory": "/panda_arm_controller/follow_joint_trajectory",
+          "gripper": "/franka_gripper/gripper_action",
+          "twist": "/servo_node/delta_twist_cmds",
+          "wrench": "/franka_robot_state_broadcaster/external_wrench"
+        },
+        "hand_body": "robot0_right_hand",
+        "tf_base_body": "robot0_base",
+        "base_frame": "panda_link0",
+        "hand_frame": "panda_hand"
+      }
+    ]
+  },
+  "sandbox": {
+    "run_args": []
+  },
+  "suite_overrides": {
+    "capbench_wipe": {
+      "machine": {
+        "ports": {
+          "gripper": null
+        },
+        "gripper": null,
+        "hand": null,
+        "robot": {
+          "model": "Franka Emika Panda with fixed wiping tool",
+          "description": "7-joint robot arm with a rigidly mounted wiping pad (no gripper — the tool is pressed against surfaces to wipe them)"
+        }
+      }
+    },
+    "capbench_twoarm_lift": {
+      "machine": {
+        "planning": null,
+        "hand": null,
+        "tf": {
+          "hand": true
+        },
+        "ports": {
+          "twist": null,
+          "trajectory": null,
+          "gripper": null,
+          "wrench": null
+        },
+        "arm": null,
+        "gripper": null,
+        "joint_name_map": {
+          "robot0_": "left_panda_",
+          "gripper0_": "left_panda_",
+          "robot1_": "right_panda_",
+          "gripper1_": "right_panda_"
+        },
+        "frames": {
+          "world": "world",
+          "base": "left_panda_link0",
+          "hand": null
+        },
+        "robot": {
+          "model": "2x Franka Emika Panda (opposed)",
+          "description": "two 7-joint robot arms with parallel-jaw grippers facing each other across the table; the left arm is arm 0 (robot0), the right arm is arm 1 (robot1)"
+        },
+        "arms": [
+          {
+            "label": "left",
+            "joints": [
+              "left_panda_joint1",
+              "left_panda_joint2",
+              "left_panda_joint3",
+              "left_panda_joint4",
+              "left_panda_joint5",
+              "left_panda_joint6",
+              "left_panda_joint7"
+            ],
+            "limits_rad": [
+              [
+                -2.9,
+                2.9
+              ],
+              [
+                -1.76,
+                1.76
+              ],
+              [
+                -2.9,
+                2.9
+              ],
+              [
+                -3.07,
+                -0.07
+              ],
+              [
+                -2.9,
+                2.9
+              ],
+              [
+                -0.02,
+                3.75
+              ],
+              [
+                -2.9,
+                2.9
+              ]
+            ],
+            "gripper": {
+              "unit": "m",
+              "open": 0.04,
+              "closed": 0.0,
+              "max_effort": 30.0,
+              "holds_partway": false,
+              "effort_honoured": false
+            },
+            "hand_body": "robot0_right_hand",
+            "tf_base_body": "robot0_base",
+            "base_frame": "left_panda_link0",
+            "hand_frame": "left_panda_hand",
+            "ports": {
+              "trajectory": "/left_arm_controller/follow_joint_trajectory",
+              "gripper": "/left_gripper/gripper_action",
+              "twist": "/left_servo_node/delta_twist_cmds",
+              "wrench": "/left_state_broadcaster/external_wrench"
+            }
+          },
+          {
+            "label": "right",
+            "joints": [
+              "right_panda_joint1",
+              "right_panda_joint2",
+              "right_panda_joint3",
+              "right_panda_joint4",
+              "right_panda_joint5",
+              "right_panda_joint6",
+              "right_panda_joint7"
+            ],
+            "limits_rad": [
+              [
+                -2.9,
+                2.9
+              ],
+              [
+                -1.76,
+                1.76
+              ],
+              [
+                -2.9,
+                2.9
+              ],
+              [
+                -3.07,
+                -0.07
+              ],
+              [
+                -2.9,
+                2.9
+              ],
+              [
+                -0.02,
+                3.75
+              ],
+              [
+                -2.9,
+                2.9
+              ]
+            ],
+            "gripper": {
+              "unit": "m",
+              "open": 0.04,
+              "closed": 0.0,
+              "max_effort": 30.0,
+              "holds_partway": false,
+              "effort_honoured": false
+            },
+            "hand_body": "robot1_right_hand",
+            "tf_base_body": "robot1_base",
+            "base_frame": "right_panda_link0",
+            "hand_frame": "right_panda_hand",
+            "ports": {
+              "trajectory": "/right_arm_controller/follow_joint_trajectory",
+              "gripper": "/right_gripper/gripper_action",
+              "twist": "/right_servo_node/delta_twist_cmds",
+              "wrench": "/right_state_broadcaster/external_wrench"
+            }
+          }
+        ]
+      }
+    },
+    "capbench_handover": {
+      "machine": {
+        "planning": null,
+        "hand": null,
+        "tf": {
+          "hand": true
+        },
+        "ports": {
+          "twist": null,
+          "trajectory": null,
+          "gripper": null,
+          "wrench": null
+        },
+        "arm": null,
+        "gripper": null,
+        "joint_name_map": {
+          "robot0_": "left_panda_",
+          "gripper0_": "left_panda_",
+          "robot1_": "right_panda_",
+          "gripper1_": "right_panda_"
+        },
+        "frames": {
+          "world": "world",
+          "base": "left_panda_link0",
+          "hand": null
+        },
+        "robot": {
+          "model": "2x Franka Emika Panda (opposed)",
+          "description": "two 7-joint robot arms with parallel-jaw grippers facing each other across the table; the left arm is arm 0 (robot0), the right arm is arm 1 (robot1)"
+        },
+        "arms": [
+          {
+            "label": "left",
+            "joints": [
+              "left_panda_joint1",
+              "left_panda_joint2",
+              "left_panda_joint3",
+              "left_panda_joint4",
+              "left_panda_joint5",
+              "left_panda_joint6",
+              "left_panda_joint7"
+            ],
+            "limits_rad": [
+              [
+                -2.9,
+                2.9
+              ],
+              [
+                -1.76,
+                1.76
+              ],
+              [
+                -2.9,
+                2.9
+              ],
+              [
+                -3.07,
+                -0.07
+              ],
+              [
+                -2.9,
+                2.9
+              ],
+              [
+                -0.02,
+                3.75
+              ],
+              [
+                -2.9,
+                2.9
+              ]
+            ],
+            "gripper": {
+              "unit": "m",
+              "open": 0.04,
+              "closed": 0.0,
+              "max_effort": 30.0,
+              "holds_partway": false,
+              "effort_honoured": false
+            },
+            "hand_body": "robot0_right_hand",
+            "tf_base_body": "robot0_base",
+            "base_frame": "left_panda_link0",
+            "hand_frame": "left_panda_hand",
+            "ports": {
+              "trajectory": "/left_arm_controller/follow_joint_trajectory",
+              "gripper": "/left_gripper/gripper_action",
+              "twist": "/left_servo_node/delta_twist_cmds",
+              "wrench": "/left_state_broadcaster/external_wrench"
+            }
+          },
+          {
+            "label": "right",
+            "joints": [
+              "right_panda_joint1",
+              "right_panda_joint2",
+              "right_panda_joint3",
+              "right_panda_joint4",
+              "right_panda_joint5",
+              "right_panda_joint6",
+              "right_panda_joint7"
+            ],
+            "limits_rad": [
+              [
+                -2.9,
+                2.9
+              ],
+              [
+                -1.76,
+                1.76
+              ],
+              [
+                -2.9,
+                2.9
+              ],
+              [
+                -3.07,
+                -0.07
+              ],
+              [
+                -2.9,
+                2.9
+              ],
+              [
+                -0.02,
+                3.75
+              ],
+              [
+                -2.9,
+                2.9
+              ]
+            ],
+            "gripper": {
+              "unit": "m",
+              "open": 0.04,
+              "closed": 0.0,
+              "max_effort": 30.0,
+              "holds_partway": false,
+              "effort_honoured": false
+            },
+            "hand_body": "robot1_right_hand",
+            "tf_base_body": "robot1_base",
+            "base_frame": "right_panda_link0",
+            "hand_frame": "right_panda_hand",
+            "ports": {
+              "trajectory": "/right_arm_controller/follow_joint_trajectory",
+              "gripper": "/right_gripper/gripper_action",
+              "twist": "/right_servo_node/delta_twist_cmds",
+              "wrench": "/right_state_broadcaster/external_wrench"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

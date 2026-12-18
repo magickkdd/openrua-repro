@@ -1,0 +1,1 @@
+{"tag": "P4_geometry_v1", "suite": "capbench_wipe", "task": "wipe", "scene_idx": 4, "success": false, "steps_total": 10132, "wall_seconds": 141.458, "termination": "agent_finished"}

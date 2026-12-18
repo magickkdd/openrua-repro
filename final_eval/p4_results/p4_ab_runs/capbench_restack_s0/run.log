@@ -1,0 +1,1 @@
+{"tag": "P4_geometry_v1", "suite": "capbench_restack", "task": "restack", "scene_idx": 0, "success": true, "steps_total": 1500, "wall_seconds": 52.891, "termination": "agent_finished"}

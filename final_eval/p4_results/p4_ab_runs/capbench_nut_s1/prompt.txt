@@ -1,0 +1,17 @@
+You are controlling a Franka robot. This trial uses the P4 geometry-guided skill harness.
+
+Run EXACTLY ONE command to perform the task, then read its output:
+
+  python3 tools/skills/p4_manipulate.py --task nut --out results/p4
+
+That tool does all camera perception, geometric reconstruction, inverse kinematics,
+motion execution, gripper control, closed-loop verification and recovery. It writes
+results/p4/result.json and results/p4/receipt.jsonl.
+
+After it returns, read results/p4/result.json. If "ok" is true, the skill reports the
+task stage completed; reply concisely and finish. If "ok" is false, you may retry the
+same command at most once (a fresh skill run re-observes the scene), then finish.
+
+Do NOT move the robot manually. Do NOT write plan.json. Do NOT call guarded_move.py,
+ik_move.py, gripper_cmd.py, fjt_send.py, cam_snap.py or skill_runner.py. The only
+authorized motion path is the p4_manipulate.py skill above.

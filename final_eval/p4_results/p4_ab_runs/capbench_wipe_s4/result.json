@@ -1,0 +1,31 @@
+{
+ "tag": "P4_geometry_v1",
+ "suite": "capbench_wipe",
+ "task": "wipe",
+ "scene_idx": 4,
+ "scene_sha256": "ab5632eeb64b05e8ea414cb2e313ca3eba4a6a3ccaae9c65cffe9d058868db68",
+ "method": "P4_geometry",
+ "readback_match": true,
+ "success": false,
+ "success_at": null,
+ "steps_total": 10132,
+ "wall_seconds": 141.458,
+ "agent_wall_seconds": 141.454,
+ "termination": "agent_finished",
+ "num_turns": 28,
+ "num_commands": 3,
+ "tokens": {
+  "input_tokens": 139722,
+  "cached_input_tokens": 136148,
+  "output_tokens": 751,
+  "reasoning_output_tokens": 88,
+  "total_tokens": 140473
+ },
+ "skill_result": {
+  "ok": true,
+  "stage": "wipe",
+  "fail": 0,
+  "wall": 53.33,
+  "task": "wipe"
+ }
+}
