@@ -1,0 +1,842 @@
+[
+ {
+  "variant": "G1-1_tf_drift",
+  "suite": "capbench_nut",
+  "scene_id": "scene_1",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_nut/scene_1.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/G1-1_tf_drift/capbench_nut/scene_1",
+  "force_skill": false,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "G1_base",
+  "suite": "capbench_nut",
+  "scene_id": "scene_1",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_nut/scene_1.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/G1_base/capbench_nut/scene_1",
+  "force_skill": false,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "G1_base",
+  "suite": "capbench_nut",
+  "scene_id": "scene_2",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_nut/scene_2.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/G1_base/capbench_nut/scene_2",
+  "force_skill": false,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "G1-1_tf_drift",
+  "suite": "capbench_nut",
+  "scene_id": "scene_2",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_nut/scene_2.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/G1-1_tf_drift/capbench_nut/scene_2",
+  "force_skill": false,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "G1-1_tf_drift",
+  "suite": "capbench_nut",
+  "scene_id": "scene_3",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_nut/scene_3.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/G1-1_tf_drift/capbench_nut/scene_3",
+  "force_skill": false,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "G1_base",
+  "suite": "capbench_nut",
+  "scene_id": "scene_3",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_nut/scene_3.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/G1_base/capbench_nut/scene_3",
+  "force_skill": false,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "G1_base",
+  "suite": "capbench_nut",
+  "scene_id": "scene_4",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_nut/scene_4.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/G1_base/capbench_nut/scene_4",
+  "force_skill": false,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "G1-1_tf_drift",
+  "suite": "capbench_nut",
+  "scene_id": "scene_4",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_nut/scene_4.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/G1-1_tf_drift/capbench_nut/scene_4",
+  "force_skill": false,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "G1-1_tf_drift",
+  "suite": "capbench_twoarm_lift",
+  "scene_id": "scene_1",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_twoarm_lift/scene_1.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/G1-1_tf_drift/capbench_twoarm_lift/scene_1",
+  "force_skill": false,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "G1_base",
+  "suite": "capbench_twoarm_lift",
+  "scene_id": "scene_1",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_twoarm_lift/scene_1.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/G1_base/capbench_twoarm_lift/scene_1",
+  "force_skill": false,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "G1_base",
+  "suite": "capbench_twoarm_lift",
+  "scene_id": "scene_2",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_twoarm_lift/scene_2.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/G1_base/capbench_twoarm_lift/scene_2",
+  "force_skill": false,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "G1-1_tf_drift",
+  "suite": "capbench_twoarm_lift",
+  "scene_id": "scene_2",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_twoarm_lift/scene_2.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/G1-1_tf_drift/capbench_twoarm_lift/scene_2",
+  "force_skill": false,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "G1-1_tf_drift",
+  "suite": "capbench_twoarm_lift",
+  "scene_id": "scene_3",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_twoarm_lift/scene_3.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/G1-1_tf_drift/capbench_twoarm_lift/scene_3",
+  "force_skill": false,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "G1_base",
+  "suite": "capbench_twoarm_lift",
+  "scene_id": "scene_3",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_twoarm_lift/scene_3.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/G1_base/capbench_twoarm_lift/scene_3",
+  "force_skill": false,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "G1_base",
+  "suite": "capbench_twoarm_lift",
+  "scene_id": "scene_4",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_twoarm_lift/scene_4.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/G1_base/capbench_twoarm_lift/scene_4",
+  "force_skill": false,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "G1-1_tf_drift",
+  "suite": "capbench_twoarm_lift",
+  "scene_id": "scene_4",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_twoarm_lift/scene_4.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/G1-1_tf_drift/capbench_twoarm_lift/scene_4",
+  "force_skill": false,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "G1-1_tf_drift",
+  "suite": "capbench_handover",
+  "scene_id": "scene_1",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_handover/scene_1.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/G1-1_tf_drift/capbench_handover/scene_1",
+  "force_skill": false,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "G1_base",
+  "suite": "capbench_handover",
+  "scene_id": "scene_1",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_handover/scene_1.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/G1_base/capbench_handover/scene_1",
+  "force_skill": false,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "G1_base",
+  "suite": "capbench_handover",
+  "scene_id": "scene_2",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_handover/scene_2.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/G1_base/capbench_handover/scene_2",
+  "force_skill": false,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "G1-1_tf_drift",
+  "suite": "capbench_handover",
+  "scene_id": "scene_2",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_handover/scene_2.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/G1-1_tf_drift/capbench_handover/scene_2",
+  "force_skill": false,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "G1-1_tf_drift",
+  "suite": "capbench_handover",
+  "scene_id": "scene_3",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_handover/scene_3.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/G1-1_tf_drift/capbench_handover/scene_3",
+  "force_skill": false,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "G1_base",
+  "suite": "capbench_handover",
+  "scene_id": "scene_3",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_handover/scene_3.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/G1_base/capbench_handover/scene_3",
+  "force_skill": false,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "G1_base",
+  "suite": "capbench_handover",
+  "scene_id": "scene_4",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_handover/scene_4.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/G1_base/capbench_handover/scene_4",
+  "force_skill": false,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "G1-1_tf_drift",
+  "suite": "capbench_handover",
+  "scene_id": "scene_4",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_handover/scene_4.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/G1-1_tf_drift/capbench_handover/scene_4",
+  "force_skill": false,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "G1-3_ik_seed",
+  "suite": "capbench_nut",
+  "scene_id": "scene_1",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_nut/scene_1.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/G1-3_ik_seed/capbench_nut/scene_1",
+  "force_skill": false,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "G1-3_ik_seed",
+  "suite": "capbench_nut",
+  "scene_id": "scene_2",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_nut/scene_2.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/G1-3_ik_seed/capbench_nut/scene_2",
+  "force_skill": false,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "G1-3_ik_seed",
+  "suite": "capbench_nut",
+  "scene_id": "scene_3",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_nut/scene_3.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/G1-3_ik_seed/capbench_nut/scene_3",
+  "force_skill": false,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "G1-3_ik_seed",
+  "suite": "capbench_nut",
+  "scene_id": "scene_4",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_nut/scene_4.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/G1-3_ik_seed/capbench_nut/scene_4",
+  "force_skill": false,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "G1-3_ik_seed",
+  "suite": "capbench_twoarm_lift",
+  "scene_id": "scene_1",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_twoarm_lift/scene_1.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/G1-3_ik_seed/capbench_twoarm_lift/scene_1",
+  "force_skill": false,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "G1-3_ik_seed",
+  "suite": "capbench_twoarm_lift",
+  "scene_id": "scene_2",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_twoarm_lift/scene_2.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/G1-3_ik_seed/capbench_twoarm_lift/scene_2",
+  "force_skill": false,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "G1-3_ik_seed",
+  "suite": "capbench_twoarm_lift",
+  "scene_id": "scene_3",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_twoarm_lift/scene_3.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/G1-3_ik_seed/capbench_twoarm_lift/scene_3",
+  "force_skill": false,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "G1-3_ik_seed",
+  "suite": "capbench_twoarm_lift",
+  "scene_id": "scene_4",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_twoarm_lift/scene_4.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/G1-3_ik_seed/capbench_twoarm_lift/scene_4",
+  "force_skill": false,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "G1-3_ik_seed",
+  "suite": "capbench_handover",
+  "scene_id": "scene_1",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_handover/scene_1.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/G1-3_ik_seed/capbench_handover/scene_1",
+  "force_skill": false,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "G1-3_ik_seed",
+  "suite": "capbench_handover",
+  "scene_id": "scene_2",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_handover/scene_2.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/G1-3_ik_seed/capbench_handover/scene_2",
+  "force_skill": false,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "G1-3_ik_seed",
+  "suite": "capbench_handover",
+  "scene_id": "scene_3",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_handover/scene_3.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/G1-3_ik_seed/capbench_handover/scene_3",
+  "force_skill": false,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "G1-3_ik_seed",
+  "suite": "capbench_handover",
+  "scene_id": "scene_4",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_handover/scene_4.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/G1-3_ik_seed/capbench_handover/scene_4",
+  "force_skill": false,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2-1_sync_closed",
+  "suite": "capbench_nut",
+  "scene_id": "scene_1",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_nut/scene_1.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2-1_sync_closed/capbench_nut/scene_1",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2_base",
+  "suite": "capbench_nut",
+  "scene_id": "scene_1",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_nut/scene_1.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2_base/capbench_nut/scene_1",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2_base",
+  "suite": "capbench_nut",
+  "scene_id": "scene_2",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_nut/scene_2.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2_base/capbench_nut/scene_2",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2-1_sync_closed",
+  "suite": "capbench_nut",
+  "scene_id": "scene_2",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_nut/scene_2.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2-1_sync_closed/capbench_nut/scene_2",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2-1_sync_closed",
+  "suite": "capbench_nut",
+  "scene_id": "scene_3",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_nut/scene_3.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2-1_sync_closed/capbench_nut/scene_3",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2_base",
+  "suite": "capbench_nut",
+  "scene_id": "scene_3",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_nut/scene_3.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2_base/capbench_nut/scene_3",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2_base",
+  "suite": "capbench_nut",
+  "scene_id": "scene_4",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_nut/scene_4.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2_base/capbench_nut/scene_4",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2-1_sync_closed",
+  "suite": "capbench_nut",
+  "scene_id": "scene_4",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_nut/scene_4.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2-1_sync_closed/capbench_nut/scene_4",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2-1_sync_closed",
+  "suite": "capbench_twoarm_lift",
+  "scene_id": "scene_1",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_twoarm_lift/scene_1.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2-1_sync_closed/capbench_twoarm_lift/scene_1",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2_base",
+  "suite": "capbench_twoarm_lift",
+  "scene_id": "scene_1",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_twoarm_lift/scene_1.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2_base/capbench_twoarm_lift/scene_1",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2_base",
+  "suite": "capbench_twoarm_lift",
+  "scene_id": "scene_2",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_twoarm_lift/scene_2.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2_base/capbench_twoarm_lift/scene_2",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2-1_sync_closed",
+  "suite": "capbench_twoarm_lift",
+  "scene_id": "scene_2",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_twoarm_lift/scene_2.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2-1_sync_closed/capbench_twoarm_lift/scene_2",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2-1_sync_closed",
+  "suite": "capbench_twoarm_lift",
+  "scene_id": "scene_3",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_twoarm_lift/scene_3.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2-1_sync_closed/capbench_twoarm_lift/scene_3",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2_base",
+  "suite": "capbench_twoarm_lift",
+  "scene_id": "scene_3",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_twoarm_lift/scene_3.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2_base/capbench_twoarm_lift/scene_3",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2_base",
+  "suite": "capbench_twoarm_lift",
+  "scene_id": "scene_4",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_twoarm_lift/scene_4.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2_base/capbench_twoarm_lift/scene_4",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2-1_sync_closed",
+  "suite": "capbench_twoarm_lift",
+  "scene_id": "scene_4",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_twoarm_lift/scene_4.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2-1_sync_closed/capbench_twoarm_lift/scene_4",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2-1_sync_closed",
+  "suite": "capbench_handover",
+  "scene_id": "scene_1",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_handover/scene_1.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2-1_sync_closed/capbench_handover/scene_1",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2_base",
+  "suite": "capbench_handover",
+  "scene_id": "scene_1",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_handover/scene_1.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2_base/capbench_handover/scene_1",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2_base",
+  "suite": "capbench_handover",
+  "scene_id": "scene_2",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_handover/scene_2.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2_base/capbench_handover/scene_2",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2-1_sync_closed",
+  "suite": "capbench_handover",
+  "scene_id": "scene_2",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_handover/scene_2.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2-1_sync_closed/capbench_handover/scene_2",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2-1_sync_closed",
+  "suite": "capbench_handover",
+  "scene_id": "scene_3",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_handover/scene_3.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2-1_sync_closed/capbench_handover/scene_3",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2_base",
+  "suite": "capbench_handover",
+  "scene_id": "scene_3",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_handover/scene_3.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2_base/capbench_handover/scene_3",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2_base",
+  "suite": "capbench_handover",
+  "scene_id": "scene_4",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_handover/scene_4.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2_base/capbench_handover/scene_4",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2-1_sync_closed",
+  "suite": "capbench_handover",
+  "scene_id": "scene_4",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_handover/scene_4.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2-1_sync_closed/capbench_handover/scene_4",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2-2_ik_seed",
+  "suite": "capbench_nut",
+  "scene_id": "scene_1",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_nut/scene_1.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2-2_ik_seed/capbench_nut/scene_1",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2-2_ik_seed",
+  "suite": "capbench_nut",
+  "scene_id": "scene_2",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_nut/scene_2.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2-2_ik_seed/capbench_nut/scene_2",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2-2_ik_seed",
+  "suite": "capbench_nut",
+  "scene_id": "scene_3",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_nut/scene_3.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2-2_ik_seed/capbench_nut/scene_3",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2-2_ik_seed",
+  "suite": "capbench_nut",
+  "scene_id": "scene_4",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_nut/scene_4.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2-2_ik_seed/capbench_nut/scene_4",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2-2_ik_seed",
+  "suite": "capbench_twoarm_lift",
+  "scene_id": "scene_1",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_twoarm_lift/scene_1.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2-2_ik_seed/capbench_twoarm_lift/scene_1",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2-2_ik_seed",
+  "suite": "capbench_twoarm_lift",
+  "scene_id": "scene_2",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_twoarm_lift/scene_2.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2-2_ik_seed/capbench_twoarm_lift/scene_2",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2-2_ik_seed",
+  "suite": "capbench_twoarm_lift",
+  "scene_id": "scene_3",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_twoarm_lift/scene_3.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2-2_ik_seed/capbench_twoarm_lift/scene_3",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2-2_ik_seed",
+  "suite": "capbench_twoarm_lift",
+  "scene_id": "scene_4",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_twoarm_lift/scene_4.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2-2_ik_seed/capbench_twoarm_lift/scene_4",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2-2_ik_seed",
+  "suite": "capbench_handover",
+  "scene_id": "scene_1",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_handover/scene_1.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2-2_ik_seed/capbench_handover/scene_1",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2-2_ik_seed",
+  "suite": "capbench_handover",
+  "scene_id": "scene_2",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_handover/scene_2.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2-2_ik_seed/capbench_handover/scene_2",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2-2_ik_seed",
+  "suite": "capbench_handover",
+  "scene_id": "scene_3",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_handover/scene_3.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2-2_ik_seed/capbench_handover/scene_3",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2-2_ik_seed",
+  "suite": "capbench_handover",
+  "scene_id": "scene_4",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_handover/scene_4.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2-2_ik_seed/capbench_handover/scene_4",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2-3_gap_closed",
+  "suite": "capbench_nut",
+  "scene_id": "scene_1",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_nut/scene_1.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2-3_gap_closed/capbench_nut/scene_1",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2-3_gap_closed",
+  "suite": "capbench_nut",
+  "scene_id": "scene_2",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_nut/scene_2.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2-3_gap_closed/capbench_nut/scene_2",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2-3_gap_closed",
+  "suite": "capbench_nut",
+  "scene_id": "scene_3",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_nut/scene_3.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2-3_gap_closed/capbench_nut/scene_3",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2-3_gap_closed",
+  "suite": "capbench_nut",
+  "scene_id": "scene_4",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_nut/scene_4.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2-3_gap_closed/capbench_nut/scene_4",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2-3_gap_closed",
+  "suite": "capbench_twoarm_lift",
+  "scene_id": "scene_1",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_twoarm_lift/scene_1.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2-3_gap_closed/capbench_twoarm_lift/scene_1",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2-3_gap_closed",
+  "suite": "capbench_twoarm_lift",
+  "scene_id": "scene_2",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_twoarm_lift/scene_2.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2-3_gap_closed/capbench_twoarm_lift/scene_2",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2-3_gap_closed",
+  "suite": "capbench_twoarm_lift",
+  "scene_id": "scene_3",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_twoarm_lift/scene_3.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2-3_gap_closed/capbench_twoarm_lift/scene_3",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2-3_gap_closed",
+  "suite": "capbench_twoarm_lift",
+  "scene_id": "scene_4",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_twoarm_lift/scene_4.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2-3_gap_closed/capbench_twoarm_lift/scene_4",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2-3_gap_closed",
+  "suite": "capbench_handover",
+  "scene_id": "scene_1",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_handover/scene_1.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2-3_gap_closed/capbench_handover/scene_1",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2-3_gap_closed",
+  "suite": "capbench_handover",
+  "scene_id": "scene_2",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_handover/scene_2.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2-3_gap_closed/capbench_handover/scene_2",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2-3_gap_closed",
+  "suite": "capbench_handover",
+  "scene_id": "scene_3",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_handover/scene_3.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2-3_gap_closed/capbench_handover/scene_3",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ },
+ {
+  "variant": "P2-3_gap_closed",
+  "suite": "capbench_handover",
+  "scene_id": "scene_4",
+  "scene": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/p1_ab_scenes/capbench_handover/scene_4.json",
+  "out": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/var_runs/P2-3_gap_closed/capbench_handover/scene_4",
+  "force_skill": true,
+  "max_wall_min": 15,
+  "jitter": 0
+ }
+]

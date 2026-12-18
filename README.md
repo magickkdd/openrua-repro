@@ -222,6 +222,53 @@ Three first frames of Restack / Two-arm Lift / Handover, fresh session each, `gp
 - `p2force_results/` - per task the same set plus `p2force_results.json`, `p2force_all_results.json`, `run.log`, `driver.log`, `receipts/` (skill_run receipts) and 2-3 keyframes.
 - `native_openrua/openrua/sandbox/workspace/` - P1d and P2-forced updates (`guarded_move.py` gripper step, `robot_client.py` `skill_runner_required`, CLI guards, updated docs, P3 tools).
 
+
+## Parallel improvement variants (2026-12-18)
+
+Common observation fixes applied to all groups: `/clock` sim-time/sim-steps, `hand_frame(arm)` helper, `robot_client.wrench()` subscription bug fix (wrench entries live under `sensors`, the old loop over `actuators` meant force guards could never fire), per-execution receipt dirs `guarded_move_receipts/<stamp>_<planhash8>_<pid>/receipt.jsonl` (plus legacy latest copy) with `plan_sha256`, `call_source`, `sim_time_start/end_s`, `sim_steps_start/end`, and `view_image` call counts taken from `rollout.jsonl` `function_call(name=view_image)`.
+
+Parallel isolation: per-episode `ROS_DOMAIN_ID` (pool 150–220), `unshare -rm` private tmpfs `/tmp`, per-episode workspace / CODEX_HOME / output / ROS_LOG_DIR / TMPDIR; read-only shared scene specs; global API concurrency 3. 114 episodes ran with **0 infra failures** and no 503/concurrency errors.
+
+### Smoke gate (30 episodes: 3 failing tasks × scene_0 × 10 groups, 15 min)
+
+| Variant | nut steps | twoarm steps | handover steps | Gate |
+|---|---:|---:|---:|---|
+| G1-1_tf_drift | 20 | 0 | 130 | PASS (tf drift measured) |
+| G1-3_ik_seed | 190 | 327 | 76 | PASS (IK ok, 0 fail) |
+| P2-1_sync_closed | 730 | 1854 | 726 | PASS (ratio 0.82) |
+| P2-2_ik_seed | 320 | 275 | 0 | PASS (IK ok, 0 fail) |
+| P2-3_gap_closed | 470 | 295 | 4 | PASS (gap measured 295) |
+| G1_base | 970 | 33 | 12 | baseline |
+| P2_base | 0 | 558 | 0 | baseline |
+| G1-2_gap_closed | 792 | 0 | 0 | SKIP full: no two-arm guarded_move call in smoke |
+| G1-4_termination | 560 | 0 | 0 | SKIP full: no visible termination signal |
+| P2-4_batch_loop | 0 | 33 | 0 | SKIP full: steps 33 vs P2_base 558, no batch evidence |
+
+### Full 5-scene results (15 episodes per passing variant and baseline, 15 min each)
+
+**Task success: 0/114 episodes** (all variants and baselines). Under the 15-minute screening budget no variant or baseline succeeded on any of the 3 tasks, so no success-rate improvement can be claimed. What follows is mechanism-level evidence.
+
+| Variant | n | success | med steps | med turns | med wall (s) | sync tf rows | drift steps | med actual/requested | gap samples (sync) | IK ok | IK fail |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| G1_base | 15 | 0 | 33 | 68 | 618 | 0 | 0 | - | 0 | 52 | 8 |
+| G1-1_tf_drift | 15 | 0 | 25 | 46 | 294 | 12 | 222 | - | 0 | 30 | 9 |
+| G1-3_ik_seed | 15 | 0 | 36 | 52 | 372 | 0 | 0 | - | 0 | 28 | 7 |
+| P2_base | 15 | 0 | 224 | 93 | 908 | 0 | 0 | - | 0 | 26 | 9 |
+| P2-1_sync_closed | 15 | 0 | 730 | 89 | 719 | 40 | 498 | 0.82 | 0 | 34 | 8 |
+| P2-2_ik_seed | 15 | 0 | 54 | 75 | 539 | 0 | 0 | - | 0 | 28 | 5 |
+| P2-3_gap_closed | 15 | 0 | 122 | 92 | 908 | 0 | 0 | - | 459 | 23 | 5 |
+
+Mechanism findings:
+
+- **G1-1_tf_drift: effective mechanism** — sync_delta drift now comes from real hand TF (`drift_source=tf`, 12 receipts / 222 chunks with non-null drifts) instead of joint-norm proxy; no task success.
+- **P2-1_sync_closed: effective mechanism** — closed-loop sync_delta reaches median 0.82 of requested displacement (old open-loop ~0.05); force/drift guards retained (unit test GUARD_ABORT fires); no task success.
+- **P2-3_gap_closed: effective mechanism** — two-arm gripper gap measurement goes from null to real values (459 sync chunks), no task success.
+- **P2-2_ik_seed: partially effective** — IK fail rate 5/33 = 15.2% vs P2_base 9/35 = 25.7%; no task success.
+- **G1-3_ik_seed: not effective** — IK fail 7/35 = 20% vs G1_base 8/60 = 13.3%.
+- Skipped from full for lack of smoke signal: G1-2_gap_closed, G1-4_termination, P2-4_batch_loop.
+
+Files: [variants_results/SUMMARY.md](variants_results/SUMMARY.md), `variants_results/results_all.json` (114 episode summaries), `variants_results/metrics.txt`, `variants_results/scripts/` (runner/orchestrator/analysis), `variants_results/templates/` (10 variant workspace templates).
+
 ## Environment and Versions
 
 - Workstation: Ubuntu 22.04.5 LTS, kernel 6.2.0-37-generic, NVIDIA GeForce RTX 4090 D 24 GB, driver 535.309.01, ROS 2 Humble (378 packages).
@@ -259,6 +306,7 @@ expanded_eval/                 # 7-run summary tables and expanded behavior revi
 p3_results/                    # P3 four-task runs (result/transcript/ops/rollout + checkpoints)
 p1d_results/                   # P1d G0 vision answers, G1 serial/parallel runs (result/transcript/ops/rollout + keyframes)
 p2force_results/               # P2-forced skill_runner-only runs (result/transcript/ops/rollout/receipts + keyframes)
+variants_results/              # 2026-12-18 parallel improvement variants: summary, results_all.json, scripts, templates
 ```
 
 Full trajectories, transcripts, rollout logs, camera frames, workspaces, complete logs, contact sheets and behavior-review evidence frames are in the Hugging Face dataset: **https://huggingface.co/datasets/A2bao/openrua-repro-artifacts** (private; mirror: https://hf-mirror.com/datasets/A2bao/openrua-repro-artifacts).

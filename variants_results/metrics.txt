@@ -1,0 +1,10 @@
+G1-1_tf_drift        n=15 succ=0 med_steps=   25 med_turns=  46 med_wall=  294 vi= 53 gm= 77 sk=  1 tf_rows= 12 drift_steps= 222 med_ratio=None gap_sync=   0 gap_grip= 20 unav=0 ik_ok= 30 ik_fail= 9
+G1-2_gap_closed      n= 3 succ=0 med_steps=    0 med_turns=  38 med_wall=  278 vi=  4 gm= 14 sk=  0 tf_rows=  0 drift_steps=   0 med_ratio=None gap_sync=   1 gap_grip=  1 unav=0 ik_ok=  9 ik_fail= 2
+G1-3_ik_seed         n=15 succ=0 med_steps=   36 med_turns=  52 med_wall=  372 vi= 61 gm= 76 sk=  0 tf_rows=  0 drift_steps=   0 med_ratio=None gap_sync=   0 gap_grip= 16 unav=0 ik_ok= 28 ik_fail= 7
+G1-4_termination     n= 3 succ=0 med_steps=    0 med_turns=  40 med_wall=  268 vi= 14 gm=  9 sk=  0 tf_rows=  0 drift_steps=   0 med_ratio=None gap_sync=   0 gap_grip=  2 unav=0 ik_ok=  6 ik_fail= 1
+G1_base              n=15 succ=0 med_steps=   33 med_turns=  68 med_wall=  618 vi= 65 gm= 98 sk=  1 tf_rows=  0 drift_steps=   0 med_ratio=None gap_sync=   0 gap_grip= 13 unav=0 ik_ok= 52 ik_fail= 8
+P2-1_sync_closed     n=15 succ=0 med_steps=  730 med_turns=  89 med_wall=  719 vi= 79 gm=  1 sk=124 tf_rows= 40 drift_steps= 498 med_ratio=0.82 gap_sync=   0 gap_grip= 16 unav=0 ik_ok= 34 ik_fail= 8
+P2-2_ik_seed         n=15 succ=0 med_steps=   54 med_turns=  75 med_wall=  539 vi= 57 gm=  0 sk= 93 tf_rows=  0 drift_steps=   0 med_ratio=None gap_sync=   0 gap_grip= 16 unav=0 ik_ok= 28 ik_fail= 5
+P2-3_gap_closed      n=15 succ=0 med_steps=  122 med_turns=  92 med_wall=  908 vi=118 gm=  0 sk= 81 tf_rows=  0 drift_steps=   0 med_ratio=None gap_sync= 459 gap_grip= 16 unav=0 ik_ok= 23 ik_fail= 5
+P2-4_batch_loop      n= 3 succ=0 med_steps=    0 med_turns=  42 med_wall=  324 vi= 17 gm=  0 sk= 10 tf_rows=  0 drift_steps=   0 med_ratio=None gap_sync=   0 gap_grip=  0 unav=0 ik_ok=  0 ik_fail= 0
+P2_base              n=15 succ=0 med_steps=  224 med_turns=  93 med_wall=  908 vi= 97 gm=  0 sk= 94 tf_rows=  0 drift_steps=   0 med_ratio=None gap_sync=   0 gap_grip= 16 unav=0 ik_ok= 26 ik_fail= 9

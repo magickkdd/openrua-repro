@@ -23,6 +23,7 @@ from control_msgs.action import FollowJointTrajectory, GripperCommand
 from geometry_msgs.msg import TwistStamped
 from rclpy.action import ActionClient
 from rclpy.duration import Duration
+from rosgraph_msgs.msg import Clock
 from sensor_msgs.msg import Image, JointState
 from tf2_ros import Buffer, TransformListener
 
@@ -68,9 +69,10 @@ class RobotClient:
         if not rclpy.ok():
             rclpy.init()
         self.node = rclpy.create_node("robot_client")
-        self.state = {"joint": None, "wrench": {}, "image": {}}
+        self.state = {"joint": None, "wrench": {}, "image": {}, "clock_s": None}
+        self.node.create_subscription(Clock, "/clock", self._on_clock, 10)
         self.node.create_subscription(JointState, "/joint_states", self._on_joint, 10)
-        for arm in self.manifest.get("actuators", []):
+        for arm in list(self.manifest.get("actuators", [])) + list(self.manifest.get("sensors", [])):
             if arm.get("kind") == "wrench":
                 from geometry_msgs.msg import WrenchStamped
                 self.node.create_subscription(
@@ -100,6 +102,23 @@ class RobotClient:
             untagged = [a for a in rows if a.get("arm") is None]
             return untagged[0] if untagged else None
         return rows[0] if rows else None
+
+    def _on_clock(self, msg):
+        self.state["clock_s"] = float(msg.clock.sec) + float(msg.clock.nanosec) * 1e-9
+
+    def sim_time(self):
+        return self.state.get("clock_s")
+
+    def sim_steps(self, dt: float = 0.05):
+        c = self.state.get("clock_s")
+        return None if c is None else int(round(c / dt))
+
+    def hand_frame(self, arm=None):
+        if arm is not None:
+            e = self.manifest_entry("joint_trajectory", arm)
+            if e and e.get("hand_frame"):
+                return e["hand_frame"]
+        return (self.manifest.get("frames") or {}).get("hand") or ""
 
     def _on_joint(self, msg):
         self.state["joint"] = {

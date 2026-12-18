@@ -46,9 +46,15 @@ def fk_error(client, target, hand_frame):
     return client.fk_error(target, hand_frame)
 
 
-def run(plan, client, out_dir):
+def run(plan, client, out_dir, call_source="direct"):
+    import hashlib
     receipts = []
     last_status = "DONE"  # release requires a previously completed motion
+    _plan_sha = hashlib.sha256(json.dumps(plan, sort_keys=True, default=str).encode()).hexdigest()
+    try:
+        _sim0 = client.sim_time()
+    except Exception:
+        _sim0 = None
     for idx, step in enumerate(plan.get("steps", [])):
         row = {"step": idx, "type": step.get("type"), "status": "DONE",
                "started_utc": datetime.now(timezone.utc).isoformat()}
@@ -217,6 +223,17 @@ def run(plan, client, out_dir):
         row["checkpoints"] = saved
         if row["status"] != "DONE":
             break
+    try:
+        _sim1 = client.sim_time()
+    except Exception:
+        _sim1 = None
+    for _r in receipts:
+        _r["plan_sha256"] = _plan_sha
+        _r["call_source"] = call_source
+        _r["sim_time_start_s"] = _sim0
+        _r["sim_time_end_s"] = _sim1
+        _r["sim_steps_start"] = None if _sim0 is None else int(round(_sim0 / 0.05))
+        _r["sim_steps_end"] = None if _sim1 is None else int(round(_sim1 / 0.05))
     return receipts
 
 
@@ -227,13 +244,20 @@ def main():
         raise SystemExit("usage: python3 tools/action/guarded_move.py plan.json")
     plan_path = Path(sys.argv[1]).resolve()
     plan = json.loads(plan_path.read_text())
-    out_dir = plan_path.parent / "guarded_move_receipts"
+    import hashlib as _hl, os as _os
+    _stamp = time.strftime("%Y%m%dT%H%M%S", time.gmtime())
+    _sha = _hl.sha256(json.dumps(plan, sort_keys=True, default=str).encode()).hexdigest()[:8]
+    out_dir = plan_path.parent / "guarded_move_receipts" / f"{_stamp}_{_sha}_{_os.getpid()}"
     client = RobotClient()
     try:
         rows = run(plan, client, out_dir)
     finally:
         client.close()
     write_receipt(out_dir / "receipt.jsonl", rows)
+    try:
+        write_receipt(plan_path.parent / "guarded_move_receipts" / "receipt.jsonl", rows)
+    except Exception:
+        pass
     summary = {"status": rows[-1]["status"] if rows else "EMPTY_PLAN",
                "steps": len(rows), "stop": rows[-1].get("stop") if rows else None,
                "receipt": str(out_dir / "receipt.jsonl")}

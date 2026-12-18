@@ -216,9 +216,17 @@ class Runner:
         if st.get("checkpoint_cameras"):
             plan = dict(plan, checkpoint_cameras=st["checkpoint_cameras"])
         self.motion_stages += 1
-        rows = guarded_move.run(plan, self.client, self.out / "guarded_move_receipts")
-        receipt = self.out / "guarded_move_receipts" / "receipt.jsonl"
+        import hashlib as _hl
+        _stamp = time.strftime("%Y%m%dT%H%M%S", time.gmtime())
+        _sha = _hl.sha256(json.dumps(plan, sort_keys=True, default=str).encode()).hexdigest()[:8]
+        rdir = self.out / "guarded_move_receipts" / f"{_stamp}_{_sha}_{os.getpid()}"
+        rows = guarded_move.run(plan, self.client, rdir, call_source="skill_runner")
+        receipt = rdir / "receipt.jsonl"
         guarded_move.write_receipt(receipt, rows)
+        try:
+            guarded_move.write_receipt(self.out / "guarded_move_receipts" / "receipt.jsonl", rows)
+        except Exception:
+            pass
         last = rows[-1]["status"] if rows else "EMPTY_PLAN"
         status = "ok" if last == "DONE" else "stage_failed"
         return status, {"guarded_status": last,
