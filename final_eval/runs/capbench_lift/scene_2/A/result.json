@@ -1,0 +1,44 @@
+{
+ "tag": "A",
+ "method": "original_harness",
+ "suite": "capbench_lift",
+ "scene_idx": 2,
+ "scene_sha256": "37e462e33c45bc1a580f5077441f5f369156b3d4f0592c5d78f3ed6b43f65cb6",
+ "success": true,
+ "success_end_state": true,
+ "success_at": {
+  "step": 215,
+  "sim_time_s": 10.850000000000293,
+  "wall_unix": 1797567465.3878636
+ },
+ "steps_total": 300,
+ "wall_seconds": 180.986,
+ "agent_wall_seconds": 180.854,
+ "termination": "agent_finished",
+ "num_turns": 36,
+ "num_commands": 13,
+ "tokens": {
+  "input_tokens": 394909,
+  "cached_input_tokens": 373650,
+  "output_tokens": 3226,
+  "reasoning_output_tokens": 1037,
+  "total_tokens": 398135
+ },
+ "view_image_calls": 0,
+ "ops_counts": {
+  "guarded_move": 0,
+  "ik_move": 3,
+  "gripper_cmd": 2,
+  "fjt_send": 0,
+  "skill_runner": 0,
+  "rgbd_measure": 0,
+  "cam_snap": 3
+ },
+ "first_motion_seconds": 89.35,
+ "readback_match": true,
+ "workspace_leak": {
+  "clean": true,
+  "hits": []
+ },
+ "infra_failed": false
+}

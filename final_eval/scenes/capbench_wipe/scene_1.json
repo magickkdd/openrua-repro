@@ -1,0 +1,12 @@
+{
+ "ok": true,
+ "sha256": "23c0011e800eef1294a2d8f79886db1783655c4c9d059da8976372b3d11cae94",
+ "size": 15,
+ "signature": 4111,
+ "model_sha256": "2f825565114ba9ff2480ea700291ab3bb2ae87e62f7056f40032c7647f9676f5",
+ "id": 414,
+ "source_seed": 14,
+ "task_suite": "capbench_wipe",
+ "native_root": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/native_openrua",
+ "resample_attempts": 1
+}

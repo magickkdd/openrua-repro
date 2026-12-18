@@ -1,0 +1,40 @@
+{
+ "tag": "A",
+ "method": "original_harness",
+ "suite": "capbench_twoarm_lift",
+ "scene_idx": 0,
+ "scene_sha256": "de4d0b9967a8e2c41ab2561e8a7ea1752d1de56be7160376d88b46d2ff5d8f80",
+ "success": false,
+ "success_end_state": false,
+ "success_at": null,
+ "steps_total": 0,
+ "wall_seconds": 88.64,
+ "agent_wall_seconds": 88.388,
+ "termination": "agent_finished",
+ "num_turns": 20,
+ "num_commands": 8,
+ "tokens": {
+  "input_tokens": 167225,
+  "cached_input_tokens": 139526,
+  "output_tokens": 1582,
+  "reasoning_output_tokens": 438,
+  "total_tokens": 168807
+ },
+ "view_image_calls": 0,
+ "ops_counts": {
+  "guarded_move": 0,
+  "ik_move": 0,
+  "gripper_cmd": 0,
+  "fjt_send": 0,
+  "skill_runner": 0,
+  "rgbd_measure": 0,
+  "cam_snap": 3
+ },
+ "first_motion_seconds": 22.9,
+ "readback_match": true,
+ "workspace_leak": {
+  "clean": true,
+  "hits": []
+ },
+ "infra_failed": false
+}

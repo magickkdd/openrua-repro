@@ -1,0 +1,98 @@
+{
+ "suite": "capbench_restack",
+ "scene_idx": 4,
+ "scene_sha256": "2a1801f31ba5223b6362696611e16aa22f217cb4cea429e7a79255ddf741aaad",
+ "order": [
+  "A",
+  "B"
+ ],
+ "A": {
+  "tag": "A",
+  "method": "original_harness",
+  "suite": "capbench_restack",
+  "scene_idx": 4,
+  "scene_sha256": "2a1801f31ba5223b6362696611e16aa22f217cb4cea429e7a79255ddf741aaad",
+  "success": true,
+  "success_end_state": true,
+  "success_at": {
+   "step": 905,
+   "sim_time_s": 45.35000000000946,
+   "wall_unix": 1797564403.3705704
+  },
+  "steps_total": 1000,
+  "wall_seconds": 411.368,
+  "agent_wall_seconds": 411.262,
+  "termination": "agent_finished",
+  "num_turns": 80,
+  "num_commands": 30,
+  "tokens": {
+   "input_tokens": 1183476,
+   "cached_input_tokens": 1150677,
+   "output_tokens": 7605,
+   "reasoning_output_tokens": 3165,
+   "total_tokens": 1191081
+  },
+  "view_image_calls": 0,
+  "ops_counts": {
+   "guarded_move": 0,
+   "ik_move": 11,
+   "gripper_cmd": 8,
+   "fjt_send": 0,
+   "skill_runner": 0,
+   "rgbd_measure": 0,
+   "cam_snap": 13
+  },
+  "first_motion_seconds": 18.22,
+  "readback_match": true,
+  "workspace_leak": {
+   "clean": true,
+   "hits": []
+  },
+  "infra_failed": false
+ },
+ "B": {
+  "tag": "B",
+  "method": "P1d_G1",
+  "suite": "capbench_restack",
+  "scene_idx": 4,
+  "scene_sha256": "2a1801f31ba5223b6362696611e16aa22f217cb4cea429e7a79255ddf741aaad",
+  "success": true,
+  "success_end_state": false,
+  "success_at": {
+   "step": 207,
+   "sim_time_s": 10.45000000000016,
+   "wall_unix": 1797564725.2270334
+  },
+  "steps_total": 970,
+  "wall_seconds": 948.708,
+  "agent_wall_seconds": 948.451,
+  "termination": "agent_finished",
+  "num_turns": 134,
+  "num_commands": 43,
+  "tokens": {
+   "input_tokens": 3861048,
+   "cached_input_tokens": 3760060,
+   "output_tokens": 21675,
+   "reasoning_output_tokens": 12037,
+   "total_tokens": 3882723
+  },
+  "view_image_calls": 0,
+  "ops_counts": {
+   "guarded_move": 18,
+   "ik_move": 0,
+   "gripper_cmd": 1,
+   "fjt_send": 0,
+   "skill_runner": 0,
+   "rgbd_measure": 43,
+   "cam_snap": 3
+  },
+  "first_motion_seconds": 41.22,
+  "readback_match": true,
+  "workspace_leak": {
+   "clean": true,
+   "hits": []
+  },
+  "infra_failed": false
+ },
+ "pair_infra_failed": false
+}

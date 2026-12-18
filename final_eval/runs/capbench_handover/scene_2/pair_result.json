@@ -1,0 +1,90 @@
+{
+ "suite": "capbench_handover",
+ "scene_idx": 2,
+ "scene_sha256": "26fa698ebc98ad8734b153593a72f7b5a1e24a620067a5c42a39a7ffb891c4e0",
+ "order": [
+  "A",
+  "B"
+ ],
+ "A": {
+  "tag": "A",
+  "method": "original_harness",
+  "suite": "capbench_handover",
+  "scene_idx": 2,
+  "scene_sha256": "26fa698ebc98ad8734b153593a72f7b5a1e24a620067a5c42a39a7ffb891c4e0",
+  "success": false,
+  "success_end_state": false,
+  "success_at": null,
+  "steps_total": 0,
+  "wall_seconds": 201.285,
+  "agent_wall_seconds": 201.0,
+  "termination": "agent_finished",
+  "num_turns": 26,
+  "num_commands": 12,
+  "tokens": {
+   "input_tokens": 283906,
+   "cached_input_tokens": 254982,
+   "output_tokens": 3393,
+   "reasoning_output_tokens": 1734,
+   "total_tokens": 287299
+  },
+  "view_image_calls": 0,
+  "ops_counts": {
+   "guarded_move": 0,
+   "ik_move": 0,
+   "gripper_cmd": 0,
+   "fjt_send": 0,
+   "skill_runner": 0,
+   "rgbd_measure": 0,
+   "cam_snap": 7
+  },
+  "first_motion_seconds": 30.21,
+  "readback_match": true,
+  "workspace_leak": {
+   "clean": true,
+   "hits": []
+  },
+  "infra_failed": false
+ },
+ "B": {
+  "tag": "B",
+  "method": "P1d_G1",
+  "suite": "capbench_handover",
+  "scene_idx": 2,
+  "scene_sha256": "26fa698ebc98ad8734b153593a72f7b5a1e24a620067a5c42a39a7ffb891c4e0",
+  "success": false,
+  "success_end_state": false,
+  "success_at": null,
+  "steps_total": 0,
+  "wall_seconds": 107.735,
+  "agent_wall_seconds": 107.626,
+  "termination": "agent_finished",
+  "num_turns": 22,
+  "num_commands": 7,
+  "tokens": {
+   "input_tokens": 210907,
+   "cached_input_tokens": 182053,
+   "output_tokens": 1518,
+   "reasoning_output_tokens": 419,
+   "total_tokens": 212425
+  },
+  "view_image_calls": 0,
+  "ops_counts": {
+   "guarded_move": 0,
+   "ik_move": 0,
+   "gripper_cmd": 0,
+   "fjt_send": 0,
+   "skill_runner": 0,
+   "rgbd_measure": 0,
+   "cam_snap": 0
+  },
+  "first_motion_seconds": 31.32,
+  "readback_match": true,
+  "workspace_leak": {
+   "clean": true,
+   "hits": []
+  },
+  "infra_failed": false
+ },
+ "pair_infra_failed": false
+}

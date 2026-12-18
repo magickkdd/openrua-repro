@@ -1,0 +1,81 @@
+{
+ "ok": true,
+ "sha256": "45e4bb4e0a1f82111c5366cd7d36fd00199bec24e34e7746e54624db0ae49908",
+ "size": 45,
+ "signature": 4111,
+ "model_sha256": "4995af9a07780a75e8c9bac8d3b233196fd082f6209e266dc725da3ac5a0df58",
+ "id": 428,
+ "source_seed": 56,
+ "task_suite": "capbench_nut",
+ "native_root": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/native_openrua",
+ "resample_attempts": 29,
+ "direct_observe": {
+  "ok": true,
+  "cameras": {
+   "agentview": {
+    "rgb_sha256": "4d75bdf838c6490b8206d7f1f775d773526774322f2f0a442bb9d678997a21b9",
+    "depth_sha256": "d7b6a7c07f0ffe1cc7a9922294168a8304dcbd3f196695bf9935e6ee60135116"
+   },
+   "robot0_eye_in_hand": {
+    "rgb_sha256": "303140c56be769d827a6c81b982e72aed386c4f70f79792ee206afc575a4c7da",
+    "depth_sha256": "f69039de09cf9ac0c1cda104ce32d161b6ba83c8ab3281c014c71ad5bdf33e8f"
+   }
+  },
+  "render_warmup_frames": 64,
+  "render_call_count": 5986,
+  "render_thread_ids": [
+   139849929515008
+  ],
+  "model_sha256": "4995af9a07780a75e8c9bac8d3b233196fd082f6209e266dc725da3ac5a0df58",
+  "success": false,
+  "joint_state": {
+   "names": [
+    "robot0_joint1",
+    "robot0_joint2",
+    "robot0_joint3",
+    "robot0_joint4",
+    "robot0_joint5",
+    "robot0_joint6",
+    "robot0_joint7",
+    "gripper0_right_finger_joint1",
+    "gripper0_right_finger_joint2",
+    "SquareNut_joint0",
+    "RoundNut_joint0"
+   ],
+   "positions": [
+    1.5176936094792156e-07,
+    -1.5850007992632758,
+    -2.47692115949133e-07,
+    -2.6450011232629356,
+    -5.007546332139463e-07,
+    1.0000010315980232,
+    0.7850000489596056,
+    0.03997696629628329,
+    -0.03997685353830883,
+    -0.11373454249171097,
+    10.565140508610995
+   ]
+  },
+  "tf": {
+   "world": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "error": "KeyError: 'panda_link0'"
+  },
+  "camera_info": {
+   "agentview": null,
+   "robot0_eye_in_hand": null
+  },
+  "id": 500
+ }
+}

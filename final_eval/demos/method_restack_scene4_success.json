@@ -1,0 +1,15 @@
+{
+ "pair_dir": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/final_eval/runs/capbench_restack/scene_4",
+ "tag": "B",
+ "method": "P1d_G1",
+ "suite": "capbench_restack",
+ "scene_idx": 4,
+ "success": true,
+ "steps_total": 970,
+ "num_turns": 134,
+ "wall_seconds": 948.708,
+ "guarded_move": 18,
+ "frames_used": 243,
+ "fps": 12,
+ "note": "Composed from recorded camera frames and rollout log; simulation was not re-run."
+}

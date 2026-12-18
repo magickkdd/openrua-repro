@@ -1,0 +1,90 @@
+{
+ "suite": "capbench_wipe",
+ "scene_idx": 2,
+ "scene_sha256": "15a46a83deae840bb4ba64cf581ad5753ed2f818f99ec1e8deb0d07329b09b3f",
+ "order": [
+  "A",
+  "B"
+ ],
+ "A": {
+  "tag": "A",
+  "method": "original_harness",
+  "suite": "capbench_wipe",
+  "scene_idx": 2,
+  "scene_sha256": "15a46a83deae840bb4ba64cf581ad5753ed2f818f99ec1e8deb0d07329b09b3f",
+  "success": false,
+  "success_end_state": false,
+  "success_at": null,
+  "steps_total": 2032,
+  "wall_seconds": 680.448,
+  "agent_wall_seconds": 680.112,
+  "termination": "agent_finished",
+  "num_turns": 107,
+  "num_commands": 32,
+  "tokens": {
+   "input_tokens": 1559816,
+   "cached_input_tokens": 1525402,
+   "output_tokens": 9449,
+   "reasoning_output_tokens": 3840,
+   "total_tokens": 1569265
+  },
+  "view_image_calls": 0,
+  "ops_counts": {
+   "guarded_move": 0,
+   "ik_move": 27,
+   "gripper_cmd": 0,
+   "fjt_send": 0,
+   "skill_runner": 0,
+   "rgbd_measure": 0,
+   "cam_snap": 17
+  },
+  "first_motion_seconds": 29.42,
+  "readback_match": true,
+  "workspace_leak": {
+   "clean": true,
+   "hits": []
+  },
+  "infra_failed": false
+ },
+ "B": {
+  "tag": "B",
+  "method": "P1d_G1",
+  "suite": "capbench_wipe",
+  "scene_idx": 2,
+  "scene_sha256": "15a46a83deae840bb4ba64cf581ad5753ed2f818f99ec1e8deb0d07329b09b3f",
+  "success": false,
+  "success_end_state": false,
+  "success_at": null,
+  "steps_total": 0,
+  "wall_seconds": 214.97,
+  "agent_wall_seconds": 214.676,
+  "termination": "agent_finished",
+  "num_turns": 30,
+  "num_commands": 10,
+  "tokens": {
+   "input_tokens": 273723,
+   "cached_input_tokens": 256195,
+   "output_tokens": 1691,
+   "reasoning_output_tokens": 573,
+   "total_tokens": 275414
+  },
+  "view_image_calls": 2,
+  "ops_counts": {
+   "guarded_move": 0,
+   "ik_move": 0,
+   "gripper_cmd": 0,
+   "fjt_send": 0,
+   "skill_runner": 0,
+   "rgbd_measure": 1,
+   "cam_snap": 2
+  },
+  "first_motion_seconds": 36.8,
+  "readback_match": true,
+  "workspace_leak": {
+   "clean": true,
+   "hits": []
+  },
+  "infra_failed": false
+ },
+ "pair_infra_failed": false
+}

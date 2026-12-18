@@ -1,0 +1,94 @@
+{
+ "suite": "capbench_twoarm_lift",
+ "scene_idx": 3,
+ "scene_sha256": "da4849c3f109d5e417f9691c36d922ad34e95e9a8494f51815e68b421dc06e61",
+ "order": [
+  "B",
+  "A"
+ ],
+ "A": {
+  "tag": "A",
+  "method": "original_harness",
+  "suite": "capbench_twoarm_lift",
+  "scene_idx": 3,
+  "scene_sha256": "da4849c3f109d5e417f9691c36d922ad34e95e9a8494f51815e68b421dc06e61",
+  "success": false,
+  "success_end_state": false,
+  "success_at": null,
+  "steps_total": 1174,
+  "wall_seconds": 506.769,
+  "agent_wall_seconds": 506.657,
+  "termination": "agent_finished",
+  "num_turns": 54,
+  "num_commands": 23,
+  "tokens": {
+   "input_tokens": 777935,
+   "cached_input_tokens": 734733,
+   "output_tokens": 7614,
+   "reasoning_output_tokens": 3177,
+   "total_tokens": 785549
+  },
+  "view_image_calls": 0,
+  "ops_counts": {
+   "guarded_move": 0,
+   "ik_move": 0,
+   "gripper_cmd": 2,
+   "fjt_send": 0,
+   "skill_runner": 0,
+   "rgbd_measure": 0,
+   "cam_snap": 6
+  },
+  "first_motion_seconds": 24.68,
+  "readback_match": true,
+  "workspace_leak": {
+   "clean": true,
+   "hits": []
+  },
+  "infra_failed": false
+ },
+ "B": {
+  "tag": "B",
+  "method": "P1d_G1",
+  "suite": "capbench_twoarm_lift",
+  "scene_idx": 3,
+  "scene_sha256": "da4849c3f109d5e417f9691c36d922ad34e95e9a8494f51815e68b421dc06e61",
+  "success": true,
+  "success_end_state": true,
+  "success_at": {
+   "step": 353,
+   "sim_time_s": 17.650000000001096,
+   "wall_unix": 1797566484.8171666
+  },
+  "steps_total": 408,
+  "wall_seconds": 1196.47,
+  "agent_wall_seconds": 1196.17,
+  "termination": "agent_finished",
+  "num_turns": 75,
+  "num_commands": 26,
+  "tokens": {
+   "input_tokens": 1490949,
+   "cached_input_tokens": 1386722,
+   "output_tokens": 8290,
+   "reasoning_output_tokens": 2577,
+   "total_tokens": 1499239
+  },
+  "view_image_calls": 0,
+  "ops_counts": {
+   "guarded_move": 6,
+   "ik_move": 0,
+   "gripper_cmd": 0,
+   "fjt_send": 0,
+   "skill_runner": 1,
+   "rgbd_measure": 8,
+   "cam_snap": 15
+  },
+  "first_motion_seconds": 80.63,
+  "readback_match": true,
+  "workspace_leak": {
+   "clean": true,
+   "hits": []
+  },
+  "infra_failed": false
+ },
+ "pair_infra_failed": false
+}

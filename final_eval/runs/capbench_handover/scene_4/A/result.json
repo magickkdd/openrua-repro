@@ -1,0 +1,40 @@
+{
+ "tag": "A",
+ "method": "original_harness",
+ "suite": "capbench_handover",
+ "scene_idx": 4,
+ "scene_sha256": "93ee3f71b481bcfc1637bc7c3198fd4933c0eb17ae2f9a5548d7206da34cfb3d",
+ "success": false,
+ "success_end_state": false,
+ "success_at": null,
+ "steps_total": 0,
+ "wall_seconds": 323.103,
+ "agent_wall_seconds": 322.981,
+ "termination": "agent_finished",
+ "num_turns": 27,
+ "num_commands": 10,
+ "tokens": {
+  "input_tokens": 266538,
+  "cached_input_tokens": 245130,
+  "output_tokens": 3026,
+  "reasoning_output_tokens": 1525,
+  "total_tokens": 269564
+ },
+ "view_image_calls": 0,
+ "ops_counts": {
+  "guarded_move": 0,
+  "ik_move": 0,
+  "gripper_cmd": 0,
+  "fjt_send": 0,
+  "skill_runner": 0,
+  "rgbd_measure": 0,
+  "cam_snap": 3
+ },
+ "first_motion_seconds": 71.91,
+ "readback_match": true,
+ "workspace_leak": {
+  "clean": true,
+  "hits": []
+ },
+ "infra_failed": false
+}

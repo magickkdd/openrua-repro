@@ -1,0 +1,79 @@
+{
+ "ok": true,
+ "sha256": "885acb821448eef8ef89c3afb418ecdcdcfb3515ee58d42051d80465567267c7",
+ "size": 32,
+ "signature": 4111,
+ "model_sha256": "d6fc881ecfa9c4505c38bec154f3efc7f8482808aa6ad4a29dbae9dcf17914e0",
+ "id": 400,
+ "source_seed": 0,
+ "task_suite": "capbench_lift",
+ "native_root": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/native_openrua",
+ "resample_attempts": 1,
+ "direct_observe": {
+  "ok": true,
+  "cameras": {
+   "agentview": {
+    "rgb_sha256": "ac2370340169d6143a58769f40c549dd60585d94b94873bfe993718bbd01673e",
+    "depth_sha256": "3048411d79481dae524b19f0480fb027b4aae29d7d43a1cab9eae744be7e41e5"
+   },
+   "robot0_eye_in_hand": {
+    "rgb_sha256": "8326451ebedd0f9ff1a7c412585534b61105aee15ded33c579a73af940b74906",
+    "depth_sha256": "01e743bcaae446023805155b2ed57a0435568bd0eb994d605bc1169432e4ff9b"
+   }
+  },
+  "render_warmup_frames": 64,
+  "render_call_count": 130,
+  "render_thread_ids": [
+   140369967067136
+  ],
+  "model_sha256": "d6fc881ecfa9c4505c38bec154f3efc7f8482808aa6ad4a29dbae9dcf17914e0",
+  "success": false,
+  "joint_state": {
+   "names": [
+    "robot0_joint1",
+    "robot0_joint2",
+    "robot0_joint3",
+    "robot0_joint4",
+    "robot0_joint5",
+    "robot0_joint6",
+    "robot0_joint7",
+    "gripper0_right_finger_joint1",
+    "gripper0_right_finger_joint2",
+    "cube_joint0"
+   ],
+   "positions": [
+    -0.006957631844188062,
+    0.25225234053219975,
+    0.011474960746323292,
+    -2.6256089121213866,
+    0.026778660252191198,
+    2.935042685183825,
+    -2.3472172732416476,
+    0.008390120247116805,
+    -0.008387016855648155,
+    0.023051096626339893
+   ]
+  },
+  "tf": {
+   "world": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "error": "KeyError: 'panda_link0'"
+  },
+  "camera_info": {
+   "agentview": null,
+   "robot0_eye_in_hand": null
+  },
+  "id": 500
+ }
+}

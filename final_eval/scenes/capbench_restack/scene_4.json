@@ -1,0 +1,81 @@
+{
+ "ok": true,
+ "sha256": "2a1801f31ba5223b6362696611e16aa22f217cb4cea429e7a79255ddf741aaad",
+ "size": 45,
+ "signature": 4111,
+ "model_sha256": "6fdf55bb2ffb5e192b21c391b60fcf4df7cac7a35e6bb971e473c49f5f48d70a",
+ "id": 428,
+ "source_seed": 56,
+ "task_suite": "capbench_restack",
+ "native_root": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/native_openrua",
+ "resample_attempts": 29,
+ "direct_observe": {
+  "ok": true,
+  "cameras": {
+   "agentview": {
+    "rgb_sha256": "98408e9ee6a313c8dc788703c9e7141ea17642a24eabae0998caede53e071c88",
+    "depth_sha256": "1762955da66cef830ed7e41fc99fe0a155ac3a626075f929f2ca267d4c2da553"
+   },
+   "robot0_eye_in_hand": {
+    "rgb_sha256": "2f89cc7681ca13f79a3e793676cc17f6f1e996a9f9cd90cae264ca212b5706ba",
+    "depth_sha256": "83e8a48254efc056f2ee589252d72afc30a2d75f8170068ebac0218911e78b82"
+   }
+  },
+  "render_warmup_frames": 64,
+  "render_call_count": 186,
+  "render_thread_ids": [
+   139778893099008
+  ],
+  "model_sha256": "6fdf55bb2ffb5e192b21c391b60fcf4df7cac7a35e6bb971e473c49f5f48d70a",
+  "success": false,
+  "joint_state": {
+   "names": [
+    "robot0_joint1",
+    "robot0_joint2",
+    "robot0_joint3",
+    "robot0_joint4",
+    "robot0_joint5",
+    "robot0_joint6",
+    "robot0_joint7",
+    "gripper0_right_finger_joint1",
+    "gripper0_right_finger_joint2",
+    "cubeA_joint0",
+    "cubeB_joint0"
+   ],
+   "positions": [
+    -0.0276221656276881,
+    0.22531530080003623,
+    -0.041424862995412995,
+    -2.665411649557479,
+    0.026670211059851217,
+    2.9471621017444374,
+    -2.3712646016587513,
+    0.008396389650027765,
+    -0.008380671347564072,
+    0.03249178375161155,
+    0.022291553837707423
+   ]
+  },
+  "tf": {
+   "world": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "error": "KeyError: 'panda_link0'"
+  },
+  "camera_info": {
+   "agentview": null,
+   "robot0_eye_in_hand": null
+  },
+  "id": 500
+ }
+}

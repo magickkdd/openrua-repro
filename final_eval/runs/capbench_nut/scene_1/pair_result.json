@@ -1,0 +1,90 @@
+{
+ "suite": "capbench_nut",
+ "scene_idx": 1,
+ "scene_sha256": "8fb7421e9f8fda74a14e61b295caba7b1438b7c650999b8f9a20bbc1b9b281e5",
+ "order": [
+  "B",
+  "A"
+ ],
+ "A": {
+  "tag": "A",
+  "method": "original_harness",
+  "suite": "capbench_nut",
+  "scene_idx": 1,
+  "scene_sha256": "8fb7421e9f8fda74a14e61b295caba7b1438b7c650999b8f9a20bbc1b9b281e5",
+  "success": false,
+  "success_end_state": false,
+  "success_at": null,
+  "steps_total": 0,
+  "wall_seconds": 80.667,
+  "agent_wall_seconds": 80.394,
+  "termination": "agent_finished",
+  "num_turns": 18,
+  "num_commands": 7,
+  "tokens": {
+   "input_tokens": 131663,
+   "cached_input_tokens": 117125,
+   "output_tokens": 1385,
+   "reasoning_output_tokens": 502,
+   "total_tokens": 133048
+  },
+  "view_image_calls": 0,
+  "ops_counts": {
+   "guarded_move": 0,
+   "ik_move": 0,
+   "gripper_cmd": 0,
+   "fjt_send": 0,
+   "skill_runner": 0,
+   "rgbd_measure": 0,
+   "cam_snap": 2
+  },
+  "first_motion_seconds": null,
+  "readback_match": true,
+  "workspace_leak": {
+   "clean": true,
+   "hits": []
+  },
+  "infra_failed": false
+ },
+ "B": {
+  "tag": "B",
+  "method": "P1d_G1",
+  "suite": "capbench_nut",
+  "scene_idx": 1,
+  "scene_sha256": "8fb7421e9f8fda74a14e61b295caba7b1438b7c650999b8f9a20bbc1b9b281e5",
+  "success": false,
+  "success_end_state": false,
+  "success_at": null,
+  "steps_total": 1570,
+  "wall_seconds": 1200.471,
+  "agent_wall_seconds": 1200.016,
+  "termination": "wall_clock",
+  "num_turns": 189,
+  "num_commands": 63,
+  "tokens": {
+   "input_tokens": 6017902,
+   "cached_input_tokens": 5916060,
+   "output_tokens": 26851,
+   "reasoning_output_tokens": 13215,
+   "total_tokens": 6044753
+  },
+  "view_image_calls": 0,
+  "ops_counts": {
+   "guarded_move": 24,
+   "ik_move": 0,
+   "gripper_cmd": 0,
+   "fjt_send": 0,
+   "skill_runner": 0,
+   "rgbd_measure": 19,
+   "cam_snap": 6
+  },
+  "first_motion_seconds": 45.37,
+  "readback_match": true,
+  "workspace_leak": {
+   "clean": true,
+   "hits": []
+  },
+  "infra_failed": false
+ },
+ "pair_infra_failed": false
+}

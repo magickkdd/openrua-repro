@@ -1,0 +1,97 @@
+{
+ "ok": true,
+ "sha256": "496b9e85ecb3ab7eb7961af6b8501a0d454bf0c61cf2755237052f6632e831ff",
+ "size": 50,
+ "signature": 4111,
+ "model_sha256": "b740cc53785fb20f54241e446f231e0001f42ec8239154d30dbb7cb69bac3165",
+ "id": 414,
+ "source_seed": 28,
+ "task_suite": "capbench_twoarm_lift",
+ "native_root": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/native_openrua",
+ "resample_attempts": 15,
+ "direct_observe": {
+  "ok": true,
+  "cameras": {
+   "agentview": {
+    "rgb_sha256": "28aabf3587396327b1d78ef29d658add4c0d96d4f650619d1da92a4a05465b54",
+    "depth_sha256": "567bb390d1b0bd767ed123d1af3a2344bd424f26a5d4a1f113c7f1ec0ef5a454"
+   },
+   "robot0_eye_in_hand": {
+    "rgb_sha256": "969fde70aa2c7943ead827de4b834654fb7de44dd508d7ec452ada83177b95cf",
+    "depth_sha256": "013f05d983e66530ba14c6ab81f76e9ea3ce56b83d4d26e54ac7b50cf622ad7d"
+   }
+  },
+  "render_warmup_frames": 64,
+  "render_call_count": 158,
+  "render_thread_ids": [
+   140673150496768
+  ],
+  "model_sha256": "b740cc53785fb20f54241e446f231e0001f42ec8239154d30dbb7cb69bac3165",
+  "success": false,
+  "joint_state": {
+   "names": [
+    "robot0_joint1",
+    "robot0_joint2",
+    "robot0_joint3",
+    "robot0_joint4",
+    "robot0_joint5",
+    "robot0_joint6",
+    "robot0_joint7",
+    "gripper0_right_finger_joint1",
+    "gripper0_right_finger_joint2",
+    "robot1_joint1",
+    "robot1_joint2",
+    "robot1_joint3",
+    "robot1_joint4",
+    "robot1_joint5",
+    "robot1_joint6",
+    "robot1_joint7",
+    "gripper1_right_finger_joint1",
+    "gripper1_right_finger_joint2",
+    "pot_joint0"
+   ],
+   "positions": [
+    -0.023586626219020267,
+    0.2027424382417417,
+    0.002029460462565688,
+    -2.630817825443359,
+    -0.012502278231864955,
+    2.950872918066092,
+    0.805151395191859,
+    0.020833,
+    -0.020833,
+    -0.01731468324155528,
+    0.23280678827677603,
+    0.015108763585376463,
+    -2.609200093081657,
+    0.016035976500037834,
+    2.949204537325414,
+    0.7243199242964671,
+    0.020833,
+    -0.020833,
+    0.0008173458176210166
+   ]
+  },
+  "tf": {
+   "world": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "error": "KeyError: 'panda_link0'"
+  },
+  "camera_info": {
+   "agentview": null,
+   "robot0_eye_in_hand": null
+  },
+  "id": 500
+ }
+}

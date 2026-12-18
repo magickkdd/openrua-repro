@@ -1,0 +1,81 @@
+{
+ "ok": true,
+ "sha256": "bbb7bf7f97157241b22224c15fe14c0677d18e5ee8dc05b1f6a5c8ecc05f222f",
+ "size": 45,
+ "signature": 4111,
+ "model_sha256": "6fdf55bb2ffb5e192b21c391b60fcf4df7cac7a35e6bb971e473c49f5f48d70a",
+ "id": 400,
+ "source_seed": 0,
+ "task_suite": "capbench_restack",
+ "native_root": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/native_openrua",
+ "resample_attempts": 1,
+ "direct_observe": {
+  "ok": true,
+  "cameras": {
+   "agentview": {
+    "rgb_sha256": "d42d9421d0853d5deb15c885512e13f80e41ca5611374b875b295dcc1439bd5e",
+    "depth_sha256": "ec46009717cda897d695ef5367af745e6895d5a8fb3abfe02c7a79afe56803e8"
+   },
+   "robot0_eye_in_hand": {
+    "rgb_sha256": "43a3b7dcc780589c6210bbfbdbf75469a0087e08de7b0bfdb81d8dac901bc402",
+    "depth_sha256": "f5ce238cfa4ac9b2493e7b8cf4e603d08e98c90173d46cbf23ae9fabe377c319"
+   }
+  },
+  "render_warmup_frames": 64,
+  "render_call_count": 130,
+  "render_thread_ids": [
+   139834018619392
+  ],
+  "model_sha256": "6fdf55bb2ffb5e192b21c391b60fcf4df7cac7a35e6bb971e473c49f5f48d70a",
+  "success": false,
+  "joint_state": {
+   "names": [
+    "robot0_joint1",
+    "robot0_joint2",
+    "robot0_joint3",
+    "robot0_joint4",
+    "robot0_joint5",
+    "robot0_joint6",
+    "robot0_joint7",
+    "gripper0_right_finger_joint1",
+    "gripper0_right_finger_joint2",
+    "cubeA_joint0",
+    "cubeB_joint0"
+   ],
+   "positions": [
+    0.03595190766446555,
+    0.20538976677786525,
+    -0.003903339750412062,
+    -2.612523156041589,
+    -0.03156519719516452,
+    2.935534022924393,
+    -2.354609204929636,
+    0.008386927045285613,
+    -0.008390220001168725,
+    0.0589641124692782,
+    0.04877038078691211
+   ]
+  },
+  "tf": {
+   "world": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "error": "KeyError: 'panda_link0'"
+  },
+  "camera_info": {
+   "agentview": null,
+   "robot0_eye_in_hand": null
+  },
+  "id": 500
+ }
+}

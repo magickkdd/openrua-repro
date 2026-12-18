@@ -25,6 +25,62 @@ Native (no-Docker) reproduction of the OpenRUA zero-abstraction **workspace-as-h
 | Two-arm Lift | [result.json](runs/expanded_capbench_twoarm_lift/trials/capbench_twoarm_lift-0/seed0/result.json) | https://huggingface.co/datasets/A2bao/openrua-repro-artifacts/tree/main/runs/expanded_capbench_twoarm_lift |
 | Handover | [result.json](runs/expanded_capbench_handover/trials/capbench_handover-0/seed0/result.json) | https://huggingface.co/datasets/A2bao/openrua-repro-artifacts/tree/main/runs/expanded_capbench_handover |
 
+## Final Paired Evaluation (2026-12-18, 7 tasks x 5 scenes)
+
+Frozen strongest candidate from prior rounds = **P1d G1** (`view_image` channel + `guarded_move` gripper step + short-stage docs, with P2/P3 optional tools present), arm **B** (`gripper_mode=trusted`). Baseline arm **A** = original harness tools (`gripper_mode=legacy`, no `guarded_move`). Same native root, same bridge process sequentially per scene, order alternated AB/BA by scene, model `gpt-6-luna` Responses API `medium`, 20 min budget per episode, seed 0, 7 tasks x 5 distinct scene specs each (35 pairs, 70 episodes, 0 infra failures).
+
+**Outcome: no improvement; the frozen method is worse than the original harness in this paired evaluation.**
+
+| Task | A (baseline) | B (P1d G1) | diff | b (A fail->B success) | c (A success->B fail) | McNemar p |
+|---|---:|---:|---:|---:|---:|---:|
+| Nut | 0/5 | 0/5 | +0.00 | 0 | 0 | 1.000 |
+| Restack | 3/5 | 1/5 | -0.40 | 0 | 2 | 0.500 |
+| Two-arm Lift | 0/5 | 1/5 | +0.20 | 1 | 0 | 1.000 |
+| Handover | 0/5 | 0/5 | +0.00 | 0 | 0 | 1.000 |
+| Lift | 4/5 | 3/5 | -0.20 | 0 | 1 | 1.000 |
+| Stack | 5/5 | 1/5 | -0.80 | 0 | 4 | 0.125 |
+| Wipe | 0/5 | 0/5 | +0.00 | 0 | 0 | 1.000 |
+| **Total** | **12/35** | **6/35** | **-0.171** | **1** | **7** | **0.070** |
+
+- Paired difference B-A = -6/35 = -17.1 percentage points; paired bootstrap 95% CI [-31.4%, -2.9%] (10,000 resamples); exact McNemar two-sided p = 0.070.
+- Only one fail->success transition (Two-arm Lift scene 3); seven success->fail regressions (Restack scenes 0 and 2; Lift scene 1; Stack scenes 1, 2, 3, 4).
+- Cost: B used median 2.55x baseline tokens per pair, median per-turn model latency 14-16 s vs 5-6 s baseline, and 11/35 B runs hit the 20-minute wall clock (A: 0/35). `guarded_move` was actually invoked 254 times across the 35 B runs; `view_image` was actually invoked 230 times; A made 0 of each. All 70 episodes passed the workspace leak check and scene readback match.
+- Scope: 5 scenes per task, one model seed, 20 min budget. This is a paired comparison on this protocol only; it does not estimate full-benchmark performance. It does show the method cannot be claimed as an improvement on this evaluation.
+- Machine-readable: [final_eval/analysis/TABLES.md](final_eval/analysis/TABLES.md), [final_eval/analysis/RESULTS.md](final_eval/analysis/RESULTS.md), [final_eval/analysis/episodes.json](final_eval/analysis/episodes.json), [final_eval/analysis/summary.json](final_eval/analysis/summary.json).
+
+### Demo videos (replay from recorded frames, simulation not re-run)
+
+All under `final_eval/demos/` (each has a sidecar `.json` with metrics):
+
+| File | Task / scene | Arm | Verdict |
+|---|---|---|---|
+| `method_lift_scene0_success.mp4` | Lift scene 0 | B P1d G1 | SUCCESS |
+| `method_lift_scene2_success.mp4` | Lift scene 2 | B P1d G1 | SUCCESS |
+| `method_stack_scene0_success.mp4` | Stack scene 0 | B P1d G1 | SUCCESS |
+| `method_restack_scene4_success.mp4` | Restack scene 4 | B P1d G1 | SUCCESS |
+| `method_twoarm_lift_scene3_success.mp4` | Two-arm Lift scene 3 | B P1d G1 | SUCCESS |
+| `baseline_restack_scene0_success.mp4` | Restack scene 0 | A baseline | SUCCESS (B failed same scene) |
+| `baseline_stack_scene2_success.mp4` | Stack scene 2 | A baseline | SUCCESS (B failed same scene) |
+| `method_nut_scene0_failure.mp4` | Nut scene 0 | B P1d G1 | FAILURE |
+| `method_wipe_scene1_failure.mp4` | Wipe scene 1 | B P1d G1 | FAILURE |
+
+Handover has no demo video: both arms made 0 simulation steps on every scene (only 1-2 post-restore frames), so a video would be a single still. Full per-episode data, frames, transcripts, ops, receipt files and the unmodified scene specs are in the HF dataset under `final_eval/`.
+
+### Reproduction
+
+```bash
+# Generate scene specs and run one pair directly (API key via stdin into SPACETIME_API_KEY only)
+/home/czx/venvs/spar-l0/bin/python artifacts/final_eval/final_ab_runner.py --suite capbench_lift --scene-idx 0 --out artifacts/final_eval/runs/capbench_lift/scene_0 --domain 150 --max-wall-min 20
+# Full 35-pair orchestrator (global concurrency 3, isolated ROS_DOMAIN_ID/private /tmp per pair)
+/home/czx/venvs/spar-l0/bin/python artifacts/final_eval/final_orchestrator.py --max-parallel 3 --wall-min 20 --log artifacts/final_eval/orch.log
+# Analysis and demo composition
+/home/czx/venvs/spar-l0/bin/python artifacts/final_eval/analyze_final_eval.py
+/home/czx/venvs/spar-l0/bin/python artifacts/final_eval/render_tables.py
+/home/czx/venvs/spar-l0/bin/python artifacts/final_eval/compose_final_demo.py --pair-dir artifacts/final_eval/runs/capbench_lift/scene_0 --tag B --out deliverables/final_eval_demos/method_lift_scene0_success.mp4
+```
+
+---
+
 ## Results (formal runs, one per task)
 
 The three quick-version runs (`runs/official_*`) were reused as-is; the four expanded runs (`runs/expanded_*`) were added afterwards without rerunning the old ones. All seven use seed 0, `gpt-6-luna` via the `spacetime` Responses endpoint (`medium`), the same harness and `--max-wall-min 40` / `--record-every 4`.

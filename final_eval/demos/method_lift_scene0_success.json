@@ -1,0 +1,15 @@
+{
+ "pair_dir": "/media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/artifacts/final_eval/runs/capbench_lift/scene_0",
+ "tag": "B",
+ "method": "P1d_G1",
+ "suite": "capbench_lift",
+ "scene_idx": 0,
+ "success": true,
+ "steps_total": 760,
+ "num_turns": 146,
+ "wall_seconds": 800.206,
+ "guarded_move": 15,
+ "frames_used": 191,
+ "fps": 12,
+ "note": "Composed from recorded camera frames and rollout log; simulation was not re-run."
+}
