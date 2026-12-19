@@ -16,111 +16,136 @@
   "A": {
    "capbench_nut": [
     0,
-    5
+    5,
+    0
    ],
    "capbench_restack": [
     2,
-    2
+    2,
+    0
    ],
    "capbench_stack": [
     2,
-    2
+    2,
+    0
    ],
    "capbench_wipe": [
     0,
-    2
+    2,
+    0
    ],
    "TOTAL": [
     4,
-    11
+    11,
+    0
    ]
   },
   "G1": {
    "capbench_nut": [
     0,
-    5
+    5,
+    0
    ],
    "capbench_restack": [
     0,
-    2
+    2,
+    0
    ],
    "capbench_stack": [
     1,
-    2
+    2,
+    0
    ],
    "capbench_wipe": [
     0,
-    2
+    2,
+    0
    ],
    "TOTAL": [
     1,
-    11
+    11,
+    0
    ]
   },
   "R1": {
    "capbench_nut": [
     0,
-    5
+    5,
+    0
    ],
    "capbench_restack": [
     0,
-    2
+    2,
+    0
    ],
    "capbench_stack": [
     0,
-    2
+    2,
+    0
    ],
    "capbench_wipe": [
+    0,
     0,
     2
    ],
    "TOTAL": [
     0,
-    11
+    9,
+    2
    ]
   },
   "R2": {
    "capbench_nut": [
     0,
-    5
+    5,
+    0
    ],
    "capbench_restack": [
     0,
-    2
+    2,
+    0
    ],
    "capbench_stack": [
     1,
-    2
+    2,
+    0
    ],
    "capbench_wipe": [
     0,
-    2
+    1,
+    1
    ],
    "TOTAL": [
     1,
-    11
+    10,
+    1
    ]
   },
   "P4": {
    "capbench_nut": [
     5,
-    5
+    5,
+    0
    ],
    "capbench_restack": [
     2,
-    2
+    2,
+    0
    ],
    "capbench_stack": [
     2,
-    2
+    2,
+    0
    ],
    "capbench_wipe": [
     0,
-    2
+    2,
+    0
    ],
    "TOTAL": [
     9,
-    11
+    11,
+    0
    ]
   }
  },

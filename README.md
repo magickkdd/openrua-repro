@@ -465,7 +465,7 @@ for the A/G1/R1/R2/P4 same-scene table, per-episode metrics and failure analysis
 
 `final_eval/P4_FINAL_STATS.md` / `p4_final_stats.json` summarize all five methods on the same
 11 scenes: P4 **9/11** (Nut 5/5, Restack 2/2, Stack 2/2, Wipe 0/2), A 4/11, G1 1/11,
-R1 0/11, R2 1/11. The report includes per-episode success/steps/wall/turns/tokens/
+R1 0/9 (2 missing), R2 1/10 (1 missing). The report includes per-episode success/steps/wall/turns/tokens/
 termination, P4 grasp/insertion/recovery/failure-stage metrics, engineering metrics
 (decisions, tool calls, steps per 1000 s, infra errors) and same-scene deltas.
 

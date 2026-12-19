@@ -12,8 +12,8 @@ different method class from A/G1; the comparison is same-scene, not same-policy.
 | nut | 0/5 | 0/5 | 0/5 | 0/5 | **5/5** |
 | restack | 2/2 | 0/2 | 0/2 | 0/2 | **2/2** |
 | stack | 2/2 | 1/2 | 0/2 | 1/2 | **2/2** |
-| wipe | 0/2 | 0/2 | 0/2 | 0/2 | **0/2** |
-| **Total** | 4/11 | 1/11 | 0/11 | 1/11 | **9/11** |
+| wipe | 0/2 | 0/2 | — (2 missing) | 0/1 (1 missing) | **0/2** |
+| **Total** | 4/11 | 1/11 | 0/9 (2 missing) | 1/10 (1 missing) | **9/11** |
 
 ## 2. Per-episode results
 

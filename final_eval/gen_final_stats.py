@@ -60,10 +60,12 @@ def rate(key):
     out = {}
     for suite, _ in SCENES:
         vals = [r for r in rows if r["suite"] == suite]
-        n = len(vals); s = sum(1 for r in vals if r[key] and r[key]["success"])
-        out[suite] = (s, n)
+        avail = [r for r in vals if r[key]]
+        n = len(avail); s = sum(1 for r in avail if r[key]["success"])
+        out[suite] = (s, n, len(vals) - n)
     tot_n = sum(v[1] for v in out.values()); tot_s = sum(v[0] for v in out.values())
-    out["TOTAL"] = (tot_s, tot_n)
+    tot_m = sum(v[2] for v in out.values())
+    out["TOTAL"] = (tot_s, tot_n, tot_m)
     return out
 rates = {k: rate(k) for k in ("A", "G1", "R1", "R2", "P4")}
 lines = []
@@ -82,8 +84,9 @@ for suite in ("capbench_nut", "capbench_restack", "capbench_stack", "capbench_wi
     name = "**Total**" if suite == "TOTAL" else suite.replace("capbench_", "")
     cells = []
     for k in ("A", "G1", "R1", "R2", "P4"):
-        s, n = rates[k][suite]
-        cells.append(f"**{s}/{n}**" if k == "P4" else f"{s}/{n}")
+        s, n, m = rates[k][suite]
+        txt = f"{s}/{n}" + (f" ({m} missing)" if m else "")
+        cells.append(f"**{txt}**" if k == "P4" else txt)
     lines.append(f"| {name} | " + " | ".join(cells) + " |")
 lines.append("")
 lines.append("## 2. Per-episode results")
