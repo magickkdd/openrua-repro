@@ -25,15 +25,20 @@ def receipt_metrics(run, tag):
     if not ps: return {}
     ev = [json.loads(l) for l in open(ps[0])]
     keys = [e["k"] for e in ev]
-    grasps = sum(1 for k in keys if k.startswith("gap") and k[3:].isdigit())
+    gap_vals = [e["v"] for e in ev if e["k"] == "gap" or e["k"].startswith("gap_")]
+    grasps = len(gap_vals)
     holds = sum(1 for k in keys if k == "held")
+    if holds == 0:
+        holds = sum(1 for v in gap_vals if isinstance(v, (int, float)) and 0.012 <= v <= 0.075)
     slips = sum(1 for k in keys if k.startswith("slip"))
     retries = sum(1 for k in keys if k == "retry_insert")
     reworks = sum(1 for k in keys if k == "rework_detect")
     searches = sum(1 for k in keys if k.startswith("search") and k[6:].isdigit())
     rots = sum(1 for k in keys if k.startswith("rot") and k[3:].isdigit())
+    is_insert = any(k == "t_hole" for k in keys)
     return {"grasp_attempts": grasps, "grasp_verified": holds, "grasp_slips": slips,
-            "insert_attempts": holds + retries, "recoveries": reworks + slips + searches,
+            "insert_attempts": (holds + retries) if is_insert else 0,
+            "recoveries": reworks + slips + searches,
             "insert_retries": retries, "search_steps": searches, "yaw_steps": rots,
             "receipt_events": len(ev)}
 def base_row(e, method):

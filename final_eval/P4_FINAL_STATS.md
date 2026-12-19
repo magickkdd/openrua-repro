@@ -40,10 +40,10 @@ different method class from A/G1; the comparison is same-scene, not same-policy.
 | nut | 2 | 1 | 1 | 0 | 1 | 0 | 1 | 0 | 1 | success |
 | nut | 3 | 1 | 1 | 0 | 1 | 0 | 1 | 2 | 1 | success |
 | nut | 4 | 1 | 1 | 0 | 1 | 0 | 1 | 4 | 1 | success |
-| restack | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | success |
-| restack | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | success |
-| stack | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | success |
-| stack | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | success |
+| restack | 0 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | success |
+| restack | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | success |
+| stack | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | success |
+| stack | 3 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | success |
 | wipe | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | wipe |
 | wipe | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | wipe |
 
