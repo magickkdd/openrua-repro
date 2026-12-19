@@ -460,3 +460,17 @@ fallback for Stack. Same 11 scenes as A/G1 (identical scene_sha256, readback_mat
 G1 1/11). Wipe is not achieved and is reported as such. See `final_eval/P4_RESULTS_V4.md`
 for the A/G1/R1/R2/P4 same-scene table, per-episode metrics and failure analysis; runs in
 `final_eval/p4_results_v4/`; demos in `final_eval/p4_demos_v4/`.
+
+### Final round: A/G1/R1/R2/P4 same-scene stats + 22 demos (2026-12-19)
+
+`final_eval/P4_FINAL_STATS.md` / `p4_final_stats.json` summarize all five methods on the same
+11 scenes: P4 **9/11** (Nut 5/5, Restack 2/2, Stack 2/2, Wipe 0/2), A 4/11, G1 1/11,
+R1 0/11, R2 1/11. The report includes per-episode success/steps/wall/turns/tokens/
+termination, P4 grasp/insertion/recovery/failure-stage metrics, engineering metrics
+(decisions, tool calls, steps per 1000 s, infra errors) and same-scene deltas.
+
+`final_eval/p4_demos_final/` contains 22 videos: for each of the 11 scenes one A baseline
+(original harness) and one P4 run. A videos are composed from the three saved keyframes per
+run and are labeled `RECORDED KEYFRAME REPLAY` (full A frame dumps were not saved); P4 videos
+use the full recorded frame sequences. Both show task, method, success/failure, steps, turns,
+wall time, `agentview` and wrist views, and are recorded replays (no re-simulation).

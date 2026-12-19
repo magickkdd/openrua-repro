@@ -1,0 +1,925 @@
+{
+ "scenes": [
+  "capbench_nut:0",
+  "capbench_nut:1",
+  "capbench_nut:2",
+  "capbench_nut:3",
+  "capbench_nut:4",
+  "capbench_restack:0",
+  "capbench_restack:2",
+  "capbench_stack:0",
+  "capbench_stack:3",
+  "capbench_wipe:3",
+  "capbench_wipe:4"
+ ],
+ "rates": {
+  "A": {
+   "capbench_nut": [
+    0,
+    5
+   ],
+   "capbench_restack": [
+    2,
+    2
+   ],
+   "capbench_stack": [
+    2,
+    2
+   ],
+   "capbench_wipe": [
+    0,
+    2
+   ],
+   "TOTAL": [
+    4,
+    11
+   ]
+  },
+  "G1": {
+   "capbench_nut": [
+    0,
+    5
+   ],
+   "capbench_restack": [
+    0,
+    2
+   ],
+   "capbench_stack": [
+    1,
+    2
+   ],
+   "capbench_wipe": [
+    0,
+    2
+   ],
+   "TOTAL": [
+    1,
+    11
+   ]
+  },
+  "R1": {
+   "capbench_nut": [
+    0,
+    5
+   ],
+   "capbench_restack": [
+    0,
+    2
+   ],
+   "capbench_stack": [
+    0,
+    2
+   ],
+   "capbench_wipe": [
+    0,
+    2
+   ],
+   "TOTAL": [
+    0,
+    11
+   ]
+  },
+  "R2": {
+   "capbench_nut": [
+    0,
+    5
+   ],
+   "capbench_restack": [
+    0,
+    2
+   ],
+   "capbench_stack": [
+    1,
+    2
+   ],
+   "capbench_wipe": [
+    0,
+    2
+   ],
+   "TOTAL": [
+    1,
+    11
+   ]
+  },
+  "P4": {
+   "capbench_nut": [
+    5,
+    5
+   ],
+   "capbench_restack": [
+    2,
+    2
+   ],
+   "capbench_stack": [
+    2,
+    2
+   ],
+   "capbench_wipe": [
+    0,
+    2
+   ],
+   "TOTAL": [
+    9,
+    11
+   ]
+  }
+ },
+ "rows": [
+  {
+   "suite": "capbench_nut",
+   "scene": 0,
+   "A": {
+    "method": "A",
+    "success": false,
+    "steps": 2660,
+    "wall": 662.332,
+    "turns": 140,
+    "decisions": 69,
+    "commands": 44,
+    "tokens": 3045937,
+    "termination": "agent_finished",
+    "infra_failed": false
+   },
+   "G1": {
+    "method": "G1",
+    "success": false,
+    "steps": 610,
+    "wall": 1200.35,
+    "turns": 120,
+    "decisions": 60,
+    "commands": 35,
+    "tokens": 2234860,
+    "termination": "wall_clock",
+    "infra_failed": false
+   },
+   "R1": {
+    "method": "R1",
+    "success": false,
+    "steps": 1236,
+    "wall": 1209.099,
+    "turns": 115,
+    "decisions": 115,
+    "commands": 51,
+    "tokens": 2875190,
+    "termination": "wall_clock",
+    "infra_failed": false
+   },
+   "R2": {
+    "method": "R2",
+    "success": false,
+    "steps": 480,
+    "wall": 1153.319,
+    "turns": 105,
+    "decisions": 105,
+    "commands": 29,
+    "tokens": 1689889,
+    "termination": "agent_finished",
+    "infra_failed": false
+   },
+   "P4": {
+    "method": "P4",
+    "success": true,
+    "steps": 1388,
+    "wall": 56.44,
+    "turns": 12,
+    "decisions": 12,
+    "commands": 2,
+    "tokens": 58917,
+    "termination": "agent_finished",
+    "infra_failed": false,
+    "grasp_attempts": 1,
+    "grasp_verified": 1,
+    "grasp_slips": 0,
+    "insert_attempts": 1,
+    "recoveries": 1,
+    "insert_retries": 0,
+    "search_steps": 1,
+    "yaw_steps": 0,
+    "receipt_events": 37,
+    "skill_ok": true,
+    "stage": "insert"
+   }
+  },
+  {
+   "suite": "capbench_nut",
+   "scene": 1,
+   "A": {
+    "method": "A",
+    "success": false,
+    "steps": 0,
+    "wall": 80.667,
+    "turns": 18,
+    "decisions": 8,
+    "commands": 7,
+    "tokens": 133048,
+    "termination": "agent_finished",
+    "infra_failed": false
+   },
+   "G1": {
+    "method": "G1",
+    "success": false,
+    "steps": 1570,
+    "wall": 1200.471,
+    "turns": 189,
+    "decisions": 94,
+    "commands": 63,
+    "tokens": 6044753,
+    "termination": "wall_clock",
+    "infra_failed": false
+   },
+   "R1": {
+    "method": "R1",
+    "success": false,
+    "steps": 0,
+    "wall": 151.507,
+    "turns": 26,
+    "decisions": 26,
+    "commands": 10,
+    "tokens": 270963,
+    "termination": "agent_finished",
+    "infra_failed": false
+   },
+   "R2": {
+    "method": "R2",
+    "success": false,
+    "steps": 810,
+    "wall": 1209.055,
+    "turns": 112,
+    "decisions": 112,
+    "commands": 25,
+    "tokens": 1964841,
+    "termination": "wall_clock",
+    "infra_failed": false
+   },
+   "P4": {
+    "method": "P4",
+    "success": true,
+    "steps": 1248,
+    "wall": 54.083,
+    "turns": 12,
+    "decisions": 12,
+    "commands": 2,
+    "tokens": 58931,
+    "termination": "agent_finished",
+    "infra_failed": false,
+    "grasp_attempts": 1,
+    "grasp_verified": 1,
+    "grasp_slips": 0,
+    "insert_attempts": 1,
+    "recoveries": 1,
+    "insert_retries": 0,
+    "search_steps": 1,
+    "yaw_steps": 0,
+    "receipt_events": 36,
+    "skill_ok": true,
+    "stage": "insert"
+   }
+  },
+  {
+   "suite": "capbench_nut",
+   "scene": 2,
+   "A": {
+    "method": "A",
+    "success": false,
+    "steps": 2131,
+    "wall": 753.745,
+    "turns": 134,
+    "decisions": 66,
+    "commands": 48,
+    "tokens": 2624826,
+    "termination": "agent_finished",
+    "infra_failed": false
+   },
+   "G1": {
+    "method": "G1",
+    "success": false,
+    "steps": 700,
+    "wall": 1200.366,
+    "turns": 116,
+    "decisions": 58,
+    "commands": 32,
+    "tokens": 2275247,
+    "termination": "wall_clock",
+    "infra_failed": false
+   },
+   "R1": {
+    "method": "R1",
+    "success": false,
+    "steps": 1360,
+    "wall": 1209.077,
+    "turns": 179,
+    "decisions": 179,
+    "commands": 56,
+    "tokens": 5454255,
+    "termination": "wall_clock",
+    "infra_failed": false
+   },
+   "R2": {
+    "method": "R2",
+    "success": false,
+    "steps": 790,
+    "wall": 1207.743,
+    "turns": 132,
+    "decisions": 132,
+    "commands": 31,
+    "tokens": 2376057,
+    "termination": "wall_clock",
+    "infra_failed": false
+   },
+   "P4": {
+    "method": "P4",
+    "success": true,
+    "steps": 1388,
+    "wall": 52.64,
+    "turns": 12,
+    "decisions": 12,
+    "commands": 2,
+    "tokens": 58533,
+    "termination": "agent_finished",
+    "infra_failed": false,
+    "grasp_attempts": 1,
+    "grasp_verified": 1,
+    "grasp_slips": 0,
+    "insert_attempts": 1,
+    "recoveries": 1,
+    "insert_retries": 0,
+    "search_steps": 1,
+    "yaw_steps": 0,
+    "receipt_events": 36,
+    "skill_ok": true,
+    "stage": "insert"
+   }
+  },
+  {
+   "suite": "capbench_nut",
+   "scene": 3,
+   "A": {
+    "method": "A",
+    "success": false,
+    "steps": 2590,
+    "wall": 680.355,
+    "turns": 118,
+    "decisions": 58,
+    "commands": 40,
+    "tokens": 2087385,
+    "termination": "agent_finished",
+    "infra_failed": false
+   },
+   "G1": {
+    "method": "G1",
+    "success": false,
+    "steps": 609,
+    "wall": 1200.358,
+    "turns": 116,
+    "decisions": 58,
+    "commands": 30,
+    "tokens": 2434739,
+    "termination": "wall_clock",
+    "infra_failed": false
+   },
+   "R1": {
+    "method": "R1",
+    "success": false,
+    "steps": 630,
+    "wall": 1012.056,
+    "turns": 114,
+    "decisions": 114,
+    "commands": 30,
+    "tokens": 2165040,
+    "termination": "agent_finished",
+    "infra_failed": false
+   },
+   "R2": {
+    "method": "R2",
+    "success": false,
+    "steps": 1010,
+    "wall": 1208.688,
+    "turns": 119,
+    "decisions": 119,
+    "commands": 33,
+    "tokens": 2308439,
+    "termination": "wall_clock",
+    "infra_failed": false
+   },
+   "P4": {
+    "method": "P4",
+    "success": true,
+    "steps": 1506,
+    "wall": 55.871,
+    "turns": 12,
+    "decisions": 12,
+    "commands": 2,
+    "tokens": 59096,
+    "termination": "agent_finished",
+    "infra_failed": false,
+    "grasp_attempts": 1,
+    "grasp_verified": 1,
+    "grasp_slips": 0,
+    "insert_attempts": 1,
+    "recoveries": 1,
+    "insert_retries": 0,
+    "search_steps": 1,
+    "yaw_steps": 2,
+    "receipt_events": 38,
+    "skill_ok": true,
+    "stage": "insert"
+   }
+  },
+  {
+   "suite": "capbench_nut",
+   "scene": 4,
+   "A": {
+    "method": "A",
+    "success": false,
+    "steps": 2030,
+    "wall": 560.332,
+    "turns": 104,
+    "decisions": 51,
+    "commands": 35,
+    "tokens": 1549910,
+    "termination": "agent_finished",
+    "infra_failed": false
+   },
+   "G1": {
+    "method": "G1",
+    "success": false,
+    "steps": 520,
+    "wall": 1200.32,
+    "turns": 105,
+    "decisions": 52,
+    "commands": 26,
+    "tokens": 1974280,
+    "termination": "wall_clock",
+    "infra_failed": false
+   },
+   "R1": {
+    "method": "R1",
+    "success": false,
+    "steps": 0,
+    "wall": 164.261,
+    "turns": 24,
+    "decisions": 24,
+    "commands": 9,
+    "tokens": 228214,
+    "termination": "agent_finished",
+    "infra_failed": false
+   },
+   "R2": {
+    "method": "R2",
+    "success": false,
+    "steps": 780,
+    "wall": 1208.756,
+    "turns": 142,
+    "decisions": 142,
+    "commands": 37,
+    "tokens": 2799411,
+    "termination": "wall_clock",
+    "infra_failed": false
+   },
+   "P4": {
+    "method": "P4",
+    "success": true,
+    "steps": 1624,
+    "wall": 60.713,
+    "turns": 14,
+    "decisions": 14,
+    "commands": 2,
+    "tokens": 69363,
+    "termination": "agent_finished",
+    "infra_failed": false,
+    "grasp_attempts": 1,
+    "grasp_verified": 1,
+    "grasp_slips": 0,
+    "insert_attempts": 1,
+    "recoveries": 1,
+    "insert_retries": 0,
+    "search_steps": 1,
+    "yaw_steps": 4,
+    "receipt_events": 40,
+    "skill_ok": true,
+    "stage": "insert"
+   }
+  },
+  {
+   "suite": "capbench_restack",
+   "scene": 0,
+   "A": {
+    "method": "A",
+    "success": true,
+    "steps": 1330,
+    "wall": 312.056,
+    "turns": 64,
+    "decisions": 31,
+    "commands": 20,
+    "tokens": 739106,
+    "termination": "agent_finished",
+    "infra_failed": false
+   },
+   "G1": {
+    "method": "G1",
+    "success": false,
+    "steps": 1150,
+    "wall": 1200.269,
+    "turns": 115,
+    "decisions": 57,
+    "commands": 32,
+    "tokens": 2304038,
+    "termination": "wall_clock",
+    "infra_failed": false
+   },
+   "R1": {
+    "method": "R1",
+    "success": false,
+    "steps": 800,
+    "wall": 1208.133,
+    "turns": 138,
+    "decisions": 138,
+    "commands": 37,
+    "tokens": 3049510,
+    "termination": "wall_clock",
+    "infra_failed": false
+   },
+   "R2": {
+    "method": "R2",
+    "success": false,
+    "steps": 500,
+    "wall": 930.344,
+    "turns": 155,
+    "decisions": 155,
+    "commands": 47,
+    "tokens": 3820181,
+    "termination": "agent_finished",
+    "infra_failed": false
+   },
+   "P4": {
+    "method": "P4",
+    "success": true,
+    "steps": 1620,
+    "wall": 49.213,
+    "turns": 12,
+    "decisions": 12,
+    "commands": 2,
+    "tokens": 57408,
+    "termination": "agent_finished",
+    "infra_failed": false,
+    "grasp_attempts": 0,
+    "grasp_verified": 0,
+    "grasp_slips": 0,
+    "insert_attempts": 0,
+    "recoveries": 0,
+    "insert_retries": 0,
+    "search_steps": 0,
+    "yaw_steps": 0,
+    "receipt_events": 8,
+    "skill_ok": true,
+    "stage": "place"
+   }
+  },
+  {
+   "suite": "capbench_restack",
+   "scene": 2,
+   "A": {
+    "method": "A",
+    "success": true,
+    "steps": 1160,
+    "wall": 546.007,
+    "turns": 65,
+    "decisions": 31,
+    "commands": 19,
+    "tokens": 784495,
+    "termination": "agent_finished",
+    "infra_failed": false
+   },
+   "G1": {
+    "method": "G1",
+    "success": false,
+    "steps": 860,
+    "wall": 1200.323,
+    "turns": 112,
+    "decisions": 56,
+    "commands": 33,
+    "tokens": 2302693,
+    "termination": "wall_clock",
+    "infra_failed": false
+   },
+   "R1": {
+    "method": "R1",
+    "success": false,
+    "steps": 570,
+    "wall": 951.585,
+    "turns": 118,
+    "decisions": 118,
+    "commands": 32,
+    "tokens": 2354273,
+    "termination": "agent_finished",
+    "infra_failed": false
+   },
+   "R2": {
+    "method": "R2",
+    "success": false,
+    "steps": 1330,
+    "wall": 863.062,
+    "turns": 96,
+    "decisions": 96,
+    "commands": 26,
+    "tokens": 2092061,
+    "termination": "agent_finished",
+    "infra_failed": false
+   },
+   "P4": {
+    "method": "P4",
+    "success": true,
+    "steps": 1620,
+    "wall": 48.243,
+    "turns": 10,
+    "decisions": 10,
+    "commands": 2,
+    "tokens": 47570,
+    "termination": "agent_finished",
+    "infra_failed": false,
+    "grasp_attempts": 0,
+    "grasp_verified": 0,
+    "grasp_slips": 0,
+    "insert_attempts": 0,
+    "recoveries": 0,
+    "insert_retries": 0,
+    "search_steps": 0,
+    "yaw_steps": 0,
+    "receipt_events": 8,
+    "skill_ok": true,
+    "stage": "place"
+   }
+  },
+  {
+   "suite": "capbench_stack",
+   "scene": 0,
+   "A": {
+    "method": "A",
+    "success": true,
+    "steps": 550,
+    "wall": 471.652,
+    "turns": 55,
+    "decisions": 26,
+    "commands": 18,
+    "tokens": 617100,
+    "termination": "agent_finished",
+    "infra_failed": false
+   },
+   "G1": {
+    "method": "G1",
+    "success": true,
+    "steps": 560,
+    "wall": 1200.321,
+    "turns": 117,
+    "decisions": 58,
+    "commands": 33,
+    "tokens": 2243551,
+    "termination": "wall_clock",
+    "infra_failed": false
+   },
+   "R1": {
+    "method": "R1",
+    "success": false,
+    "steps": 607,
+    "wall": 1208.187,
+    "turns": 128,
+    "decisions": 128,
+    "commands": 28,
+    "tokens": 2757933,
+    "termination": "wall_clock",
+    "infra_failed": false
+   },
+   "R2": {
+    "method": "R2",
+    "success": true,
+    "steps": 530,
+    "wall": 273.105,
+    "turns": 38,
+    "decisions": 38,
+    "commands": 13,
+    "tokens": 491567,
+    "termination": "agent_finished",
+    "infra_failed": false
+   },
+   "P4": {
+    "method": "P4",
+    "success": true,
+    "steps": 939,
+    "wall": 42.334,
+    "turns": 8,
+    "decisions": 8,
+    "commands": 2,
+    "tokens": 38195,
+    "termination": "agent_finished",
+    "infra_failed": false,
+    "grasp_attempts": 0,
+    "grasp_verified": 0,
+    "grasp_slips": 0,
+    "insert_attempts": 0,
+    "recoveries": 0,
+    "insert_retries": 0,
+    "search_steps": 0,
+    "yaw_steps": 0,
+    "receipt_events": 5,
+    "skill_ok": true,
+    "stage": "place"
+   }
+  },
+  {
+   "suite": "capbench_stack",
+   "scene": 3,
+   "A": {
+    "method": "A",
+    "success": true,
+    "steps": 630,
+    "wall": 342.271,
+    "turns": 52,
+    "decisions": 25,
+    "commands": 16,
+    "tokens": 572839,
+    "termination": "agent_finished",
+    "infra_failed": false
+   },
+   "G1": {
+    "method": "G1",
+    "success": false,
+    "steps": 836,
+    "wall": 1200.297,
+    "turns": 139,
+    "decisions": 69,
+    "commands": 38,
+    "tokens": 2911443,
+    "termination": "wall_clock",
+    "infra_failed": false
+   },
+   "R1": {
+    "method": "R1",
+    "success": false,
+    "steps": 760,
+    "wall": 930.407,
+    "turns": 124,
+    "decisions": 124,
+    "commands": 39,
+    "tokens": 2981016,
+    "termination": "agent_finished",
+    "infra_failed": false
+   },
+   "R2": {
+    "method": "R2",
+    "success": false,
+    "steps": 660,
+    "wall": 718.39,
+    "turns": 90,
+    "decisions": 90,
+    "commands": 30,
+    "tokens": 1531282,
+    "termination": "agent_finished",
+    "infra_failed": false
+   },
+   "P4": {
+    "method": "P4",
+    "success": true,
+    "steps": 939,
+    "wall": 44.41,
+    "turns": 10,
+    "decisions": 10,
+    "commands": 2,
+    "tokens": 47284,
+    "termination": "agent_finished",
+    "infra_failed": false,
+    "grasp_attempts": 0,
+    "grasp_verified": 0,
+    "grasp_slips": 0,
+    "insert_attempts": 0,
+    "recoveries": 0,
+    "insert_retries": 0,
+    "search_steps": 0,
+    "yaw_steps": 0,
+    "receipt_events": 4,
+    "skill_ok": true,
+    "stage": "place"
+   }
+  },
+  {
+   "suite": "capbench_wipe",
+   "scene": 3,
+   "A": {
+    "method": "A",
+    "success": false,
+    "steps": 1412,
+    "wall": 441.989,
+    "turns": 82,
+    "decisions": 40,
+    "commands": 28,
+    "tokens": 1248411,
+    "termination": "agent_finished",
+    "infra_failed": false
+   },
+   "G1": {
+    "method": "G1",
+    "success": false,
+    "steps": 560,
+    "wall": 1200.317,
+    "turns": 99,
+    "decisions": 49,
+    "commands": 30,
+    "tokens": 1662131,
+    "termination": "wall_clock",
+    "infra_failed": false
+   },
+   "R1": null,
+   "R2": {
+    "method": "R2",
+    "success": false,
+    "steps": 1240,
+    "wall": 1208.21,
+    "turns": 122,
+    "decisions": 122,
+    "commands": 35,
+    "tokens": 2082442,
+    "termination": "wall_clock",
+    "infra_failed": false
+   },
+   "P4": {
+    "method": "P4",
+    "success": false,
+    "steps": 11870,
+    "wall": 188.911,
+    "turns": 42,
+    "decisions": 42,
+    "commands": 4,
+    "tokens": 225062,
+    "termination": "agent_finished",
+    "infra_failed": false,
+    "grasp_attempts": 0,
+    "grasp_verified": 0,
+    "grasp_slips": 0,
+    "insert_attempts": 0,
+    "recoveries": 0,
+    "insert_retries": 0,
+    "search_steps": 0,
+    "yaw_steps": 0,
+    "receipt_events": 8,
+    "skill_ok": false,
+    "stage": "wipe"
+   }
+  },
+  {
+   "suite": "capbench_wipe",
+   "scene": 4,
+   "A": {
+    "method": "A",
+    "success": false,
+    "steps": 0,
+    "wall": 148.143,
+    "turns": 26,
+    "decisions": 12,
+    "commands": 8,
+    "tokens": 224306,
+    "termination": "agent_finished",
+    "infra_failed": false
+   },
+   "G1": {
+    "method": "G1",
+    "success": false,
+    "steps": 840,
+    "wall": 1200.352,
+    "turns": 77,
+    "decisions": 38,
+    "commands": 21,
+    "tokens": 1203429,
+    "termination": "wall_clock",
+    "infra_failed": false
+   },
+   "R1": null,
+   "R2": null,
+   "P4": {
+    "method": "P4",
+    "success": false,
+    "steps": 11216,
+    "wall": 188.826,
+    "turns": 42,
+    "decisions": 42,
+    "commands": 4,
+    "tokens": 227277,
+    "termination": "agent_finished",
+    "infra_failed": false,
+    "grasp_attempts": 0,
+    "grasp_verified": 0,
+    "grasp_slips": 0,
+    "insert_attempts": 0,
+    "recoveries": 0,
+    "insert_retries": 0,
+    "search_steps": 0,
+    "yaw_steps": 0,
+    "receipt_events": 8,
+    "skill_ok": false,
+    "stage": "wipe"
+   }
+  }
+ ],
+ "bA": 5,
+ "cA": 0,
+ "bG": 8,
+ "cG": 0
+}
