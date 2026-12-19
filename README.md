@@ -439,3 +439,11 @@ Expanded round (new tasks only; old runs above are not repeated):
 /home/czx/venvs/spar-l0/bin/python run_review_api.py --task capbench_restack --pass 2 --input-root expanded_eval/review_inputs --out-root expanded_eval/review
 /home/czx/venvs/spar-l0/bin/python build_expanded_review.py && /home/czx/venvs/spar-l0/bin/python build_expanded_eval.py
 ```
+
+### P4 v2 update (2026-12-19, `P4_geometry_v2`)
+
+After fixing the Nut grasp (proper z-down rotation, data-driven handle point, candidate retries,
+lifted-top hold verification), the 11 formal scenes were rerun:
+**Nut 2/5, Restack 0/2, Stack 2/2, Wipe 0/2 => 4/11** (v1 was 3/11; A baseline 4/11).
+Per-episode table and analysis: `final_eval/P4_RESULTS_V2.md`; runs: `final_eval/p4_results_v2/`;
+demos: `final_eval/p4_demos/P4v2_*.mp4`. Nut/wipe targets remain unmet.

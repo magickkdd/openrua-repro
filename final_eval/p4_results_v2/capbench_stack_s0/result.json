@@ -1,0 +1,34 @@
+{
+ "tag": "P4_geometry_v2",
+ "suite": "capbench_stack",
+ "task": "stack",
+ "scene_idx": 0,
+ "scene_sha256": "add5c99d421b8a9999bf254f20bbabf64a9b7e57707093247645df98fadbd560",
+ "method": "P4_geometry",
+ "readback_match": true,
+ "success": true,
+ "success_at": {
+  "step": 706,
+  "sim_time_s": 35.3999999999973,
+  "wall_unix": 1797639209.4091585
+ },
+ "steps_total": 939,
+ "wall_seconds": 43.506,
+ "agent_wall_seconds": 43.502,
+ "termination": "agent_finished",
+ "num_turns": 10,
+ "num_commands": 2,
+ "tokens": {
+  "input_tokens": 46895,
+  "cached_input_tokens": 37113,
+  "output_tokens": 287,
+  "reasoning_output_tokens": 45,
+  "total_tokens": 47182
+ },
+ "skill_result": {
+  "ok": true,
+  "stage": "place",
+  "wall": 12.42,
+  "task": "stack"
+ }
+}
