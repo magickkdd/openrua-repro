@@ -1,0 +1,37 @@
+{
+ "tag": "P4_geometry_v4",
+ "suite": "capbench_nut",
+ "task": "nut",
+ "scene_idx": 4,
+ "scene_sha256": "45e4bb4e0a1f82111c5366cd7d36fd00199bec24e34e7746e54624db0ae49908",
+ "method": "P4_geometry",
+ "readback_match": true,
+ "success": true,
+ "success_at": {
+  "step": 1204,
+  "sim_time_s": 65.20000000002945,
+  "wall_unix": 1797645600.0892644
+ },
+ "steps_total": 1624,
+ "wall_seconds": 60.713,
+ "agent_wall_seconds": 60.709,
+ "termination": "agent_finished",
+ "num_turns": 14,
+ "num_commands": 2,
+ "tokens": {
+  "input_tokens": 68856,
+  "cached_input_tokens": 58187,
+  "output_tokens": 507,
+  "reasoning_output_tokens": 49,
+  "total_tokens": 69363
+ },
+ "skill_result": {
+  "ok": true,
+  "stage": "insert",
+  "err_xy": null,
+  "attempt": 0,
+  "on_peg_evidence": true,
+  "wall": 30.88,
+  "task": "nut"
+ }
+}

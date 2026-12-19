@@ -60,12 +60,15 @@ def move(c,pos,q,sec,label):
     tgt={"frame_id":"","position":[float(x) for x in pos],"orientation":[float(x) for x in q],"group":"panda_arm"}; ik=c.solve_ik(tgt,[])
     if ik.get("joints") is None: rec(label,"IK_FAIL"); return False
     s=c.send_trajectory(ik["joints"],sec,None); c.spin(0.3); return s.get("status")=="DONE"
+def ik_ok(c,pos,q):
+    tgt={"frame_id":"","position":[float(x) for x in pos],"orientation":[float(x) for x in q],"group":"panda_arm"}
+    return c.solve_ik(tgt,[]).get("joints") is not None
 def grip(c,pos,eff=30): return c.gripper_command(pos,eff,None)
 def down_q(yaw):
     c_,s_=math.cos(yaw),math.sin(yaw)
     return R_to_quat(np.array([[c_,s_,0.0],[s_,-c_,0.0],[0.0,0.0,-1.0]]))
 
-def do_nut(c,cam,attempt=0,corr=None):
+def do_nut(c,cam,attempt=0,corr=None,rework=0):
     if corr is None: corr=np.zeros(2)
     # from nut_insert.py (proven): detect nut+peg, grasp handle, insert
     def detect(f,lifted=False):
@@ -103,6 +106,17 @@ def do_nut(c,cam,attempt=0,corr=None):
                  "top":float(np.percentile(pts[:,2],99.5)),
                  "handle_width":float(np.percentile(np.linalg.norm(tab[:,:2]-hc,axis=1),90)*2) if len(tab)>5 else 0.0,"tz":tz}
         return nut,peg,tz
+    def peg_cnt(f):
+        pw=pw_of(f); hsv=cv2.cvtColor(f["rgb"],cv2.COLOR_BGR2HSV)
+        gold=(hsv[:,:,0]>=8)&(hsv[:,:,0]<=35)&(hsv[:,:,1]>70)&(hsv[:,:,2]>60)
+        near=((pw[:,:,0]-peg["center"][0])**2+(pw[:,:,1]-peg["center"][1])**2)<0.048**2
+        band=(pw[:,:,2]>tz+0.004)&(pw[:,:,2]<tz+0.095)
+        return {"n":int((gold&near&band).sum())}
+    def elev_gold(f):
+        pw=pw_of(f); hsv=cv2.cvtColor(f["rgb"],cv2.COLOR_BGR2HSV)
+        gold=(hsv[:,:,0]>=8)&(hsv[:,:,0]<=35)&(hsv[:,:,1]>70)&(hsv[:,:,2]>60)
+        m=gold&(pw[:,:,2]>tz+0.08)&(pw[:,:,2]<tz+0.35)&(np.abs(pw[:,:,0])<0.5)&(np.abs(pw[:,:,1])<0.5)
+        return int(m.sum())
     # retract hand to a clear pose; try several parks until both nut and peg are visible
     qr=down_q(0.0)
     nut=peg=tz=None
@@ -122,8 +136,17 @@ def do_nut(c,cam,attempt=0,corr=None):
     hole=nut["hole"]; ax=nut["axis"]; held=False; t_hole=None; qg=None
     rec("handle",nut.get("handle")); rec("handle_width",nut.get("handle_width"))
     base_off=a.z_offset-0.02
-    th0=math.atan2(ax[1],ax[0]); cands=[]
-    for dyaw in (0.0,math.pi/2):
+    th0=math.atan2(ax[1],ax[0]); hold_yaw=th0; cands=[]
+    pref=0.0
+    for dtest in (0.0,math.pi):
+        handle0=hole[:2]+ax*max(0.03,float(nut.get("handle_tip",0.06)))
+        qtest=down_q(th0+dtest); Rtest=quat_R(qtest); lxy=Rtest[:2,:2].T@(hole[:2]-handle0)
+        hz_est=float(tz)+(float(nut.get("top",tz+0.02))-float(tz))+0.1034+0.010
+        ht_est=np.array([peg["center"][0],peg["center"][1],hz_est])-Rtest@np.array([lxy[0],lxy[1],0.1034]); ht_est[2]=hz_est
+        if ik_ok(c,ht_est+np.array([0,0,0.06]),qtest) and ik_ok(c,ht_est,qtest):
+            pref=dtest; break
+    rec("pref_yaw",round(math.degrees(th0+pref)%360.0,2))
+    for dyaw in (pref,math.pi-pref if pref!=0.0 else math.pi,math.pi/2):
         for bk in (0.0,0.010,0.020):
             for zo in (0.0,-0.01):
                 cands.append((bk,zo,dyaw))
@@ -152,37 +175,104 @@ def do_nut(c,cam,attempt=0,corr=None):
         if nut_l:
             dn=float(np.linalg.norm(np.array(nut_l["hole"][:2])-hole[:2]))
             rec(f"follow{ci}",{"nut_dxy":round(dn,4),"hand_dxy":round(dh,4),"nut_top":round(float(nut_l.get("top",0)),4)})
-            lifted_ok=float(nut_l.get("top",0))>tz+0.09
-        else:
-            lifted_ok=n_gold>2500
+        g_now=c.gripper().get("gap_m"); rec(f"hold_gap{ci}",g_now)
+        gap_ok=(g_now is not None and 0.020<=g_now<=0.060)
+        n_elev=elev_gold(fw); rec(f"elev_wrist{ci}",n_elev)
+        lifted_ok=gap_ok and n_elev>=300
+        if not lifted_ok:
+            try:
+                fa=cam.grab("agentview",f"nut_lifted_agent{ci}"); na=elev_gold(fa); rec(f"elev_agent{ci}",na)
+                lifted_ok=gap_ok and na>=300
+            except Exception: rec(f"agentview_lift_fail{ci}",True)
         if lifted_ok:
-            t_hole=t_hole0; held=True; qg=qc; rec("held",ci); break
+            t_hole=t_hole0; held=True; qg=qc; hold_yaw=th0+dyaw; rec("held",ci); break
         else:
             rec(f"slip{ci}",True); grip(c,0.04); c.spin(0.4); move(c,preg,qc,3,f"reset{ci}")
-    if not held: return {"ok":False,"stage":"empty_grasp"}
+    if not held:
+        if rework<1 and attempt==0:
+            rec("rework_detect",True); return do_nut(c,cam,0,corr,rework+1)
+        return {"ok":False,"stage":"empty_grasp"}
     rec("t_hole",[round(float(x),4) for x in t_hole])
-    Rt=quat_R(down_q(math.pi)); qt=down_q(math.pi); hand_z=1.10
-    hand_target=np.array([peg["center"][0],peg["center"][1],hand_z])-Rt@t_hole; hand_target[2]=hand_z
-    hand_target[:2]=hand_target[:2]+corr
-    move(c,hand_target+np.array([0,0,0.08]),qt,6,"above_peg"); move(c,hand_target,qt,4,"at_release")
-    trr=c.transform("world","panda_hand"); rec("hand@rel",[round(float(v),4) for v in trr["translation"]]); rec("hand_target",[round(float(v),4) for v in hand_target])
-    grip(c,0.04); c.spin(0.6); rec("release_gap",c.gripper().get("gap_m"))
+    tool_off=float(hg0[2]-float(nut.get("top",hg0[2]-0.1034)))
+    rec("tool_off",round(tool_off,4))
+    hole_z_target=float(peg["top_z"])+0.025
+    hand_z=hole_z_target+(float(hg0[2])-float(hole[2]))
+    rec("release_hand_z",round(hand_z,4)); rec("hole_z_target",round(hole_z_target,4))
+    base=np.array([peg["center"][0],peg["center"][1],hand_z])
+    chosen=None
+    dlist=[0]+[sign*k for k in range(15,181,15) for sign in (1,-1)]
+    for ddeg in dlist:
+        qq=down_q(hold_yaw+math.radians(ddeg)); Rt_=quat_R(qq)
+        ht=base-Rt_@np.array([t_hole[0],t_hole[1],t_hole[2]]); ht[2]=hand_z; ht[:2]=ht[:2]+corr
+        if ik_ok(c,ht+np.array([0,0,0.06]),qq) and ik_ok(c,ht,qq): chosen=(ddeg,qq,Rt_,ht); break
+    if chosen is None:
+        rec("release_unreachable",True); return {"ok":False,"stage":"release_ik"}
+    ddeg,qt,Rt,hand_target=chosen
+    rec("release_yaw_delta_deg",ddeg); rec("release_yaw_deg",round(math.degrees(hold_yaw+math.radians(ddeg))%360.0,2))
+    rec("hand_target",[round(float(v),4) for v in hand_target])
+    if abs(ddeg)>0:
+        nsteps=max(1,int(math.ceil(abs(ddeg)/25.0)))
+        for si in range(1,nsteps+1):
+            ang_i=hold_yaw+math.radians(ddeg*si/nsteps); qs=down_q(ang_i)
+            hp=np.array(c.transform("world","panda_hand")["translation"])
+            okr=move(c,hp+np.array([0,0,0.03]),qs,2.0,f"rot{si}")
+            rec(f"rot{si}",{"deg":round(math.degrees(ang_i)%360.0,2),"ok":bool(okr)})
+    base_cnt={}
+    for cname in ("agentview","frontview","sideview"):
+        try: base_cnt[cname]=peg_cnt(cam.grab(cname,f"peg_base_{cname}"))
+        except Exception: base_cnt[cname]=None
+    rec("peg_base",base_cnt)
+    ok1=move(c,hand_target+np.array([0,0,0.06]),qt,5,"above_peg")
+    trr=c.transform("world","panda_hand"); hpos=np.array(trr["translation"]); fk_err=float(np.linalg.norm(hpos-hand_target))
+    rec("hand@rel",[round(float(v),4) for v in hpos]); rec("fk_err",round(fk_err,4))
+    if not ok1: rec("above_peg_move_failed",True)
+    if fk_err>0.010:
+        rec("insert_blocked",round(fk_err,4))
+        base_t=hand_target.copy(); found=False
+        for oi,(ox,oy) in enumerate(((0.0,0.0),(0.008,0.0),(-0.008,0.0),(0.0,0.008),(0.0,-0.008),(0.014,0.014),(-0.014,0.014),(0.014,-0.014),(-0.014,-0.014))):
+            tp=base_t+np.array([ox,oy,0.0])
+            move(c,tp+np.array([0,0,0.05]),qt,3.0,f"search_up{oi}")
+            r=move(c,tp,qt,3.0,f"search_down{oi}")
+            hp2=np.array(c.transform("world","panda_hand")["translation"]); e_try=float(np.linalg.norm(hp2-tp))
+            rec(f"search{oi}",{"off":[ox,oy],"fk":round(e_try,4),"z":round(float(hp2[2]),4),"status":str(r)})
+            if e_try<=0.010 and float(hp2[2])<hand_z+0.015:
+                hand_target=tp; fk_err=e_try; found=True; break
+        rec("search_found",found)
+        if not found:
+            hp2=np.array(c.transform("world","panda_hand")["translation"])
+            hand_target=hp2.copy(); fk_err=0.0; rec("release_at_last_pose",[round(float(v),4) for v in hp2])
+    grip(c,0.045); c.spin(1.6); rec("release_gap",c.gripper().get("gap_m")); rec("settle_spin",1.6)
     entry=c.manifest_entry("joint_trajectory"); names=entry.get("joints",[]); cur=[c.joint(n)["position"] for n in names]
     c.send_trajectory(cur,2.0,None); c.spin(0.5); c.send_trajectory(cur,2.0,None); c.spin(0.5)
     move(c,hand_target+np.array([0,0,0.10]),qt,3,"retreat"); move(c,hand_target+np.array([-0.12,0.08,0.10]),qt,4,"aside")
     move(c,np.array([0.10,-0.18,1.10]),qr,5,"verify_park")
     f2=cam.grab("birdview","nut_after"); nut2,peg2,_=detect(f2); rec("after_nut",nut2)
-    err=None
+    err=None; peg_ev=False
     if nut2 and peg2: err=round(float(np.linalg.norm(nut2["hole"][:2]-peg2["center"])),4); rec("err_xy",err)
-    if nut2 and peg2 and err is not None and err<0.03:
-        return {"ok":True,"stage":"insert","err_xy":err,"attempt":attempt}
+    for cname in ("agentview","frontview","sideview","birdview"):
+        try: fv=cam.grab(cname,f"after_{cname}")
+        except Exception: continue
+        st=peg_cnt(fv); bc=base_cnt.get(cname)
+        rec(f"peg_gold_{cname}",{"after":st,"base":bc})
+        if bc and st["n"]>bc["n"]+350: peg_ev=True
+    if (nut2 and peg2 and err is not None and err<0.03) or peg_ev:
+        return {"ok":True,"stage":"insert","err_xy":err,"attempt":attempt,"on_peg_evidence":peg_ev}
     if nut2 is None:
         rec("nut_hidden_after_release",True)
-        return {"ok":True,"stage":"insert","err_xy":None,"attempt":attempt,"note":"nut_not_detected_on_table"}
+        if peg_ev:
+            return {"ok":True,"stage":"insert_released","err_xy":None,"attempt":attempt,"on_peg_evidence":True}
+        if attempt<2:
+            rec("retry_insert",attempt+1)
+            return do_nut(c,cam,attempt+1,corr)
+        return {"ok":False,"stage":"insert_unverified","err_xy":None,"attempt":attempt}
     if attempt<2 and nut2 is not None and peg2 is not None:
-        rec("retry_insert",attempt+1)
         delta=np.array(nut2["hole"][:2])-np.array(peg2["center"])
-        return do_nut(c,cam,attempt+1,corr-delta)
+        newcorr=np.clip(corr-delta,-0.04,0.04)
+        trial=np.array([peg2["center"][0],peg2["center"][1],hand_z])-Rt@np.array([t_hole[0],t_hole[1],tool_off]); trial[2]=hand_z; trial[:2]=trial[:2]+newcorr
+        if ik_ok(c,trial,qt):
+            rec("retry_insert",attempt+1); rec("corr",[round(float(v),4) for v in newcorr])
+            return do_nut(c,cam,attempt+1,newcorr)
+        rec("retry_unreachable",True)
     return {"ok":False,"stage":"insert","err_xy":err,"attempt":attempt}
 
 def do_stack(c,cam):
@@ -208,6 +298,13 @@ def do_stack(c,cam):
     move(c,np.array([0.05,0.18,1.14]),qr,6,"retract")
     f=cam.grab("birdview","stack_before"); cb,tz=cubes(f); rec("cubes",cb); rec("tz",tz)
     red=cb.get("red"); green=cb.get("green")
+    if not red or not green:
+        for cname in ("agentview","frontview","sideview"):
+            try: fc=cam.grab(cname,f"stack_before_{cname}"); cb2,tz2=cubes(fc)
+            except Exception: continue
+            rec(f"cubes_{cname}",cb2)
+            if cb2.get("red") and cb2.get("green"):
+                cb,tz=cb2,tz2; red=cb.get("red"); green=cb.get("green"); break
     if not red or not green: return {"ok":False,"stage":"detect"}
     th=red["yaw"]; u=np.array([math.cos(th),math.sin(th),0]); v=np.array([-math.sin(th),math.cos(th),0]); R=np.column_stack([u,v,(0,0,-1)]); q=R_to_quat(R)
     half=red["ext"]/2; z=float(red["top"]-half+0.1034+a.z_offset); pre=np.array([red["xy"][0],red["xy"][1],z+0.08]); grasp=np.array([red["xy"][0],red["xy"][1],z])
@@ -245,7 +342,7 @@ def do_restack(c,cam):
     Rr=np.column_stack([np.array([1,0,0]),np.array([0,1,0]),np.array([0,0,-1.0])]); qr=R_to_quat(Rr)
     move(c,np.array([0.05,0.18,1.14]),qr,6,"retract")
     f=cam.grab("birdview","rs_before"); cb,tz=cubes(f); rec("cubes",cb); rec("tz",tz)
-    green=cb.get("green")
+    red=cb.get("red"); green=cb.get("green")
     if not green: return {"ok":False,"stage":"detect"}
     top=green; th=top["yaw"]; u=np.array([math.cos(th),math.sin(th),0]); v=np.array([-math.sin(th),math.cos(th),0]); Rg=np.column_stack([u,v,(0,0,-1)]); qg=R_to_quat(Rg)
     zg=float(top["top"]-top["ext"]/2+0.1034+a.z_offset); pre=np.array([top["xy"][0],top["xy"][1],zg+0.08]); grasp=np.array([top["xy"][0],top["xy"][1],zg])
@@ -253,9 +350,26 @@ def do_restack(c,cam):
     grip(c,0.0); c.spin(0.8); g=c.gripper().get("gap_m"); rec("gap_green",g)
     if g is None or g<0.012 or g>0.075: return {"ok":False,"stage":"empty_grasp_green","gap":g}
     move(c,grasp+np.array([0,0,0.08]),qg,4,"lift_green")
-    aside=np.array([0.112,0.080,0.0]); tz_center=tz+top["ext"]/2; tgt=np.array([aside[0],aside[1],tz_center])
-    move(c,np.array([aside[0],aside[1],tz_center+0.08]),qg,5,"above_aside"); move(c,tgt,qg,4,"aside_place")
-    grip(c,0.04); c.spin(0.8); rec("release_green",c.gripper().get("gap_m"))
+    off=float(zg-(top["top"]-top["ext"]/2))
+    dirs=[]
+    if red:
+        dv=np.array([top["xy"][0]-red["xy"][0],top["xy"][1]-red["xy"][1],0.0]); dv/= (np.linalg.norm(dv)+1e-9)
+        dirs=[dv,np.array([-dv[1],dv[0],0.0]),np.array([dv[1],-dv[0],0.0])]
+    else:
+        dirs=[np.array([1.0,0,0]),np.array([0,1.0,0]),np.array([-1.0,0,0])]
+    tgt=None; place_z=float(tz+top["ext"]/2+off)
+    for dv in dirs:
+        cand=np.array([top["xy"][0]+0.16*dv[0],top["xy"][1]+0.16*dv[1],place_z])
+        if abs(cand[0])>0.33 or abs(cand[1])>0.30: continue
+        if ik_ok(c,cand,qg): tgt=cand; break
+    if tgt is None: return {"ok":False,"stage":"no_aside_target"}
+    rec("aside_target",[round(float(v),4) for v in tgt])
+    mv1=move(c,tgt+np.array([0,0,0.08]),qg,5,"above_aside"); mv2=move(c,tgt,qg,4,"aside_place")
+    grip(c,0.05); c.spin(0.8); gopen=c.gripper().get("gap_m"); rec("release_green",gopen)
+    if gopen is not None and gopen<0.030:
+        grip(c,0.06); c.spin(0.6); gopen=c.gripper().get("gap_m"); rec("release_green_retry",gopen)
+    if not (mv1 and mv2) or (gopen is not None and gopen<0.030):
+        return {"ok":False,"stage":"release_aside_failed","gap":gopen}
     move(c,tgt+np.array([0,0,0.10]),qg,3,"retreat_green")
     qh=R_to_quat(np.column_stack([np.array([1,0,0]),np.array([0,1,0]),np.array([0,0,-1.0])]))
     move(c,np.array([0.02,0.20,1.02]),qh,5,"retract_high")
@@ -268,9 +382,15 @@ def do_restack(c,cam):
     grip(c,0.0); c.spin(0.8); g2=c.gripper().get("gap_m"); rec("gap_red",g2)
     if g2 is None or g2<0.012 or g2>0.075: return {"ok":False,"stage":"empty_grasp_red","gap":g2}
     move(c,grasp2+np.array([0,0,0.08]),qr,4,"lift_red")
-    tg=np.array([green["xy"][0],green["xy"][1],green["top"]+red["ext"]/2])
-    move(c,np.array([tg[0],tg[1],tg[2]+0.10]),qr,6,"above_green"); move(c,tg,qr,4,"place")
-    grip(c,0.04); c.spin(0.8); rec("release_red",c.gripper().get("gap_m"))
+    tr2=c.transform("world","panda_hand"); hg2=np.array(tr2["translation"]); Rg2=quat_R(tr2["rotation"])
+    red_center=np.array([red["xy"][0],red["xy"][1],red["top"]-red["ext"]/2]); t_red=Rg2.T@(red_center-hg2)
+    tg=np.array([green["xy"][0],green["xy"][1],green["top"]+red["ext"]/2])-Rg2@t_red
+    mv3=move(c,tg+np.array([0,0,0.10]),qr,5,"above_green"); mv4=move(c,tg,qr,4,"place")
+    if not (mv3 and mv4):
+        return {"ok":False,"stage":"place_motion_failed"}
+    grip(c,0.05); c.spin(0.8); gro=c.gripper().get("gap_m"); rec("release_red",gro)
+    if gro is not None and gro<0.030:
+        grip(c,0.06); c.spin(0.6); rec("release_red_retry",c.gripper().get("gap_m"))
     move(c,tg+np.array([0,0,0.12]),qr,3,"retreat_red"); move(c,tg+np.array([-0.12,0.08,0.12]),qr,4,"aside_red")
     return {"ok":True,"stage":"place"}
 
@@ -292,22 +412,25 @@ def do_wipe(c,cam):
     move(c,np.array([0.05,0.10,1.10]),q,6,"retract")
     f=cam.grab("birdview","wipe_before"); st,tz=stain(f); rec("stain",st); rec("tz",tz)
     if not st: return {"ok":False,"stage":"detect"}
-    hz=tz+0.188+a.z_offset; pad=0.030
-    xmin,xmax=st["min"][0]-pad,st["max"][0]+pad; ymin,ymax=st["min"][1]-pad,st["max"][1]+pad
-    rec("bbox",[round(xmin,3),round(xmax,3),round(ymin,3),round(ymax,3)])
-    fail=0
-    for yoff in [0.0,0.02]:
-        move(c,np.array([(xmin+xmax)/2,ymin,hz+0.10]),q,5,"approach")
+    hz=tz+0.020+a.z_offset; pad=0.030
+    rec("tool_plane_z",round(hz-0.107,4)); fail=0; st2=st
+    for p in range(2):
+        if not st2: break
+        xmin,xmax=st2["min"][0]-pad,st2["max"][0]+pad; ymin,ymax=st2["min"][1]-pad,st2["max"][1]+pad
+        rec(f"bbox{p}",[round(xmin,3),round(xmax,3),round(ymin,3),round(ymax,3)])
+        move(c,np.array([(xmin+xmax)/2,ymin,hz+0.06]),q,5,f"approach{p}")
         xs=np.arange(xmin,xmax+0.001,0.040)
         for i,x in enumerate(xs):
-            yarr=np.arange(ymin+yoff,ymax+0.001,0.040); yarr=yarr if i%2==0 else yarr[::-1]
-            move(c,np.array([x,yarr[0],hz+0.05]),q,3,"wipe_approach")
+            yarr=np.arange(ymin,ymax+0.001,0.030); yarr=yarr if i%2==0 else yarr[::-1]
+            move(c,np.array([x,yarr[0],hz+0.04]),q,3,f"wipe_approach{p}")
             for y in yarr:
                 ok=move(c,np.array([x,y,hz]),q,2.0,"wipe")
                 if not ok: fail+=1
-            move(c,np.array([x,yarr[-1],hz+0.05]),q,2.5,"wipe_up")
+            move(c,np.array([x,yarr[-1],hz+0.04]),q,2.5,f"wipe_up{p}")
+        f2=cam.grab("birdview",f"wipe_after{p}"); st2,tz2=stain(f2); rec(f"stain_after{p}",st2)
+        if st2 is not None and st2["area"]<=60: st2=None
     rec("fail",fail)
-    return {"ok":fail<5,"stage":"wipe","fail":fail}
+    return {"ok":(st2 is None and fail<10),"stage":"wipe","fail":fail,"remaining":st2 is not None}
 
 c=RobotClient(); cam=Cam(c,out); res={}
 try:

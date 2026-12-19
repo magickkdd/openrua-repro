@@ -49,6 +49,6 @@ for i,fp in enumerate(sel):
     dr.text((20,TOP+FH+44),f"agentview (left) + wrist camera (right)   |   frame {i+1}/{len(sel)}   |   agent command timeline in transcript.jsonl",font=f_sm,fill=(150,155,170))
     dr.text((20,H-BOT+6),"Recorded-frame replay; task/solution not re-simulated. P4 skill: tools/skills/p4_manipulate.py",font=f_sm,fill=(120,125,140))
     canvas.save(tmp/f"f_{i:04d}.png")
-subprocess.run(["ffmpeg","-y","-loglevel","error","-framerate",str(a.fps),"-i",str(tmp/"f_%04d.png"),
+subprocess.run(["ffmpeg","-nostdin","-y","-loglevel","error","-framerate",str(a.fps),"-i",str(tmp/"f_%04d.png"),
                 "-c:v","libx264","-pix_fmt","yuv420p","-movflags","+faststart",str(a.out)],check=True)
 print("wrote",a.out,len(sel),"frames")

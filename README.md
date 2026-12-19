@@ -447,3 +447,16 @@ lifted-top hold verification), the 11 formal scenes were rerun:
 **Nut 2/5, Restack 0/2, Stack 2/2, Wipe 0/2 => 4/11** (v1 was 3/11; A baseline 4/11).
 Per-episode table and analysis: `final_eval/P4_RESULTS_V2.md`; runs: `final_eval/p4_results_v2/`;
 demos: `final_eval/p4_demos/P4v2_*.mp4`. Nut/wipe targets remain unmet.
+
+### P4 v4 update (2026-12-19, `P4_geometry_v4`)
+
+Geometry-guided closed-loop manipulation skill (Nut/Stack/Restack/Wipe). Fixes over v2:
+release above the peg top instead of beside it (the peg is 13 cm tall), verified holds via
+finger gap + elevated gold pixels, release-yaw IK search with <=25 deg gradual wrist rotation,
+FK-checked insertion search, baseline-subtracted peg evidence, and an agentview detection
+fallback for Stack. Same 11 scenes as A/G1 (identical scene_sha256, readback_match=true).
+
+**Result: Nut 5/5, Restack 2/2, Stack 2/2, Wipe 0/2 => 9/11** (A on the same scenes 4/11,
+G1 1/11). Wipe is not achieved and is reported as such. See `final_eval/P4_RESULTS_V4.md`
+for the A/G1/R1/R2/P4 same-scene table, per-episode metrics and failure analysis; runs in
+`final_eval/p4_results_v4/`; demos in `final_eval/p4_demos_v4/`.

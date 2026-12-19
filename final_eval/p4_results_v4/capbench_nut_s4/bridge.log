@@ -1,0 +1,99 @@
+[robosuite WARNING] No private macro file found! (macros.py:57)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:58)
+[robosuite WARNING] To setup, run: python /media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/sources/cap-x/capx/third_party/robosuite/robosuite/scripts/setup_macros.py (macros.py:59)
+[robosuite WARNING] Could not import robosuite_models. Some robots may not be available. If you want to use these robots, please install robosuite_models from source (https://github.com/ARISE-Initiative/robosuite_models) or through pip install. (__init__.py:32)
+[robosuite WARNING] Could not load the mink-based whole-body IK. Make sure you install related import properly, otherwise you will not be able to use the default IK controller setting for GR1 robot. (__init__.py:42)
+LIBERO not installed!
+R1Pro not installed!
+[robosuite INFO] Loading controller configuration from: /media/ubuntu/504ff5d5-0368-471d-8c13-c62e40c733e71/czx-station/openrua_repro/sources/cap-x/capx/integrations/robosuite/controllers/config/robots/panda_joint_ctrl.json (composite_controller_factory.py:121)
+robot ready
+[fjt] names=['panda_joint1', 'panda_joint2', 'panda_joint3', 'panda_joint4', 'panda_joint5', 'panda_joint6', 'panda_joint7'] pts=120
+[fjt] times[0..2]=[0.   0.05 0.1 ] times[-3:]=[5.9  5.95 6.  ]
+[fjt] goal=[-0.599  0.877  1.024 -1.823 -0.901  2.149  1.601]
+[fjt] final=[-0.599  0.877  1.024 -1.823 -0.901  2.149  1.601]
+[fjt] err=[ 0. -0. -0. -0.  0. -0. -0.]
+[fjt] names=['panda_joint1', 'panda_joint2', 'panda_joint3', 'panda_joint4', 'panda_joint5', 'panda_joint6', 'panda_joint7'] pts=120
+[fjt] times[0..2]=[0.   0.05 0.1 ] times[-3:]=[5.9  5.95 6.  ]
+[fjt] goal=[-0.988  1.013  0.911 -1.596 -0.915  2.134  1.002]
+[fjt] final=[-0.988  1.013  0.911 -1.597 -0.915  2.134  1.002]
+[fjt] err=[ 0.    -0.     0.    -0.     0.     0.     0.001]
+[fjt] names=['panda_joint1', 'panda_joint2', 'panda_joint3', 'panda_joint4', 'panda_joint5', 'panda_joint6', 'panda_joint7'] pts=100
+[fjt] times[0..2]=[0.   0.05 0.1 ] times[-3:]=[4.9  4.95 5.  ]
+[fjt] goal=[-0.469  0.958  0.802 -2.015 -1.134  2.435  1.851]
+[fjt] final=[-0.469  0.958  0.802 -2.015 -1.134  2.435  1.85 ]
+[fjt] err=[-0.001  0.     0.     0.001  0.    -0.    -0.001]
+[fjt] names=['panda_joint1', 'panda_joint2', 'panda_joint3', 'panda_joint4', 'panda_joint5', 'panda_joint6', 'panda_joint7'] pts=60
+[fjt] times[0..2]=[0.   0.05 0.1 ] times[-3:]=[2.9  2.95 3.  ]
+[fjt] goal=[-0.366  1.12   0.671 -1.893 -1.243  2.51   1.902]
+[fjt] final=[-0.367  1.116  0.673 -1.895 -1.242  2.509  1.902]
+[fjt] err=[-0.001 -0.003  0.003 -0.002  0.001 -0.001  0.   ]
+[fjt] names=['panda_joint1', 'panda_joint2', 'panda_joint3', 'panda_joint4', 'panda_joint5', 'panda_joint6', 'panda_joint7'] pts=80
+[fjt] times[0..2]=[0.   0.05 0.1 ] times[-3:]=[3.9  3.95 4.  ]
+[fjt] goal=[-0.516  0.874  0.868 -2.061 -1.054  2.403  1.811]
+[fjt] final=[-0.516  0.875  0.868 -2.061 -1.054  2.403  1.811]
+[fjt] err=[ 0.  0. -0.  0. -0.  0.  0.]
+[fjt] names=['panda_joint1', 'panda_joint2', 'panda_joint3', 'panda_joint4', 'panda_joint5', 'panda_joint6', 'panda_joint7'] pts=60
+[fjt] times[0..2]=[0.   0.05 0.1 ] times[-3:]=[2.9  2.95 3.  ]
+[fjt] goal=[-0.423  1.006  0.866 -1.708 -0.955  2.233  1.618]
+[fjt] final=[-0.423  1.006  0.866 -1.708 -0.955  2.234  1.618]
+[fjt] err=[-0.    -0.     0.    -0.001 -0.     0.     0.   ]
+[fjt] names=['panda_joint1', 'panda_joint2', 'panda_joint3', 'panda_joint4', 'panda_joint5', 'panda_joint6', 'panda_joint7'] pts=40
+[fjt] times[0..2]=[0.   0.05 0.1 ] times[-3:]=[1.9  1.95 2.  ]
+[fjt] goal=[-0.418  0.924  0.86  -1.732 -0.869  2.227  1.974]
+[fjt] final=[-0.418  0.924  0.86  -1.731 -0.869  2.227  1.973]
+[fjt] err=[-0.     0.     0.     0.    -0.     0.    -0.001]
+[fjt] names=['panda_joint1', 'panda_joint2', 'panda_joint3', 'panda_joint4', 'panda_joint5', 'panda_joint6', 'panda_joint7'] pts=40
+[fjt] times[0..2]=[0.   0.05 0.1 ] times[-3:]=[1.9  1.95 2.  ]
+[fjt] goal=[-0.407  0.842  0.849 -1.748 -0.777  2.218  2.324]
+[fjt] final=[-0.407  0.842  0.849 -1.748 -0.778  2.218  2.323]
+[fjt] err=[-0.     0.     0.     0.    -0.     0.    -0.001]
+[fjt] names=['panda_joint1', 'panda_joint2', 'panda_joint3', 'panda_joint4', 'panda_joint5', 'panda_joint6', 'panda_joint7'] pts=40
+[fjt] times[0..2]=[0.   0.05 0.1 ] times[-3:]=[1.9  1.95 2.  ]
+[fjt] goal=[-0.39   0.76   0.83  -1.757 -0.683  2.203  2.669]
+[fjt] final=[-0.391  0.761  0.83  -1.757 -0.683  2.204  2.667]
+[fjt] err=[-0.     0.     0.     0.    -0.     0.    -0.001]
+[fjt] names=['panda_joint1', 'panda_joint2', 'panda_joint3', 'panda_joint4', 'panda_joint5', 'panda_joint6', 'panda_joint7'] pts=40
+[fjt] times[0..2]=[0.   0.05 0.1 ] times[-3:]=[1.9  1.95 2.  ]
+[fjt] goal=[-0.178  0.585  0.569 -1.774 -0.391  2.245  2.897]
+[fjt] final=[-0.178  0.586  0.57  -1.774 -0.392  2.244  2.896]
+[fjt] err=[-0.001  0.001  0.001  0.    -0.001 -0.    -0.001]
+[fjt] names=['panda_joint1', 'panda_joint2', 'panda_joint3', 'panda_joint4', 'panda_joint5', 'panda_joint6', 'panda_joint7'] pts=100
+[fjt] times[0..2]=[0.   0.05 0.1 ] times[-3:]=[4.9  4.95 5.  ]
+[fjt] goal=[-0.188  1.124  0.433 -0.883 -0.417  1.936  2.5  ]
+[fjt] final=[-0.188  1.123  0.433 -0.884 -0.417  1.937  2.501]
+[fjt] err=[ 0.    -0.001  0.    -0.001  0.     0.     0.001]
+[fjt] names=['panda_joint1', 'panda_joint2', 'panda_joint3', 'panda_joint4', 'panda_joint5', 'panda_joint6', 'panda_joint7'] pts=60
+[fjt] times[0..2]=[0.   0.05 0.1 ] times[-3:]=[2.9  2.95 3.  ]
+[fjt] goal=[-0.187  1.138  0.43  -0.882 -0.42   1.95   2.501]
+[fjt] final=[-0.187  1.138  0.43  -0.882 -0.42   1.95   2.501]
+[fjt] err=[-0. -0.  0. -0.  0. -0. -0.]
+[fjt] names=['panda_joint1', 'panda_joint2', 'panda_joint3', 'panda_joint4', 'panda_joint5', 'panda_joint6', 'panda_joint7'] pts=60
+[fjt] times[0..2]=[0.   0.05 0.1 ] times[-3:]=[2.9  2.95 3.  ]
+[fjt] goal=[-0.174  1.224  0.415 -0.849 -0.431  2.006  2.5  ]
+[fjt] final=[-0.174  1.224  0.415 -0.849 -0.431  2.006  2.5  ]
+[fjt] err=[-0. -0.  0. -0.  0. -0.  0.]
+[fjt] names=['panda_joint1', 'panda_joint2', 'panda_joint3', 'panda_joint4', 'panda_joint5', 'panda_joint6', 'panda_joint7'] pts=40
+[fjt] times[0..2]=[0.   0.05 0.1 ] times[-3:]=[1.9  1.95 2.  ]
+[fjt] goal=[-0.174  1.224  0.415 -0.849 -0.431  2.006  2.5  ]
+[fjt] final=[-0.174  1.224  0.415 -0.849 -0.431  2.006  2.5  ]
+[fjt] err=[-0. -0.  0. -0.  0. -0.  0.]
+[fjt] names=['panda_joint1', 'panda_joint2', 'panda_joint3', 'panda_joint4', 'panda_joint5', 'panda_joint6', 'panda_joint7'] pts=40
+[fjt] times[0..2]=[0.   0.05 0.1 ] times[-3:]=[1.9  1.95 2.  ]
+[fjt] goal=[-0.174  1.224  0.415 -0.849 -0.431  2.006  2.5  ]
+[fjt] final=[-0.174  1.224  0.415 -0.849 -0.431  2.006  2.5  ]
+[fjt] err=[-0. -0.  0. -0.  0. -0.  0.]
+[fjt] names=['panda_joint1', 'panda_joint2', 'panda_joint3', 'panda_joint4', 'panda_joint5', 'panda_joint6', 'panda_joint7'] pts=60
+[fjt] times[0..2]=[0.   0.05 0.1 ] times[-3:]=[2.9  2.95 3.  ]
+[fjt] goal=[-0.189  1.076  0.444 -0.866 -0.407  1.873  2.495]
+[fjt] final=[-0.189  1.076  0.444 -0.866 -0.407  1.874  2.495]
+[fjt] err=[ 0.  0. -0.  0. -0.  0.  0.]
+[fjt] names=['panda_joint1', 'panda_joint2', 'panda_joint3', 'panda_joint4', 'panda_joint5', 'panda_joint6', 'panda_joint7'] pts=80
+[fjt] times[0..2]=[0.   0.05 0.1 ] times[-3:]=[3.9  3.95 4.  ]
+[fjt] goal=[-0.304  0.647  0.535 -1.669 -0.392  2.208  2.712]
+[fjt] final=[-0.304  0.648  0.535 -1.668 -0.392  2.207  2.712]
+[fjt] err=[ 0.     0.001 -0.     0.001 -0.    -0.001 -0.   ]
+[fjt] names=['panda_joint1', 'panda_joint2', 'panda_joint3', 'panda_joint4', 'panda_joint5', 'panda_joint6', 'panda_joint7'] pts=100
+[fjt] times[0..2]=[0.   0.05 0.1 ] times[-3:]=[4.9  4.95 5.  ]
+[fjt] goal=[-0.804  0.859  0.643 -1.623 -0.632  2.265  0.874]
+[fjt] final=[-0.803  0.859  0.643 -1.623 -0.631  2.265  0.876]
+[fjt] err=[ 0.001 -0.    -0.    -0.     0.    -0.     0.002]
